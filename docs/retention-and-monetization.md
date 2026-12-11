@@ -1,6 +1,6 @@
 # Retention, sharing and monetization
 
-**Status: proposal for founder approval (Phase 2C, 2026-12-11). Nothing here is built.** Every price, rate and conversion figure is a **hypothesis** until measured with real people. No payments, subscriptions, accounts or fulfilment are implemented, and none should be until a phase for them is approved.
+**Status: approved with revisions (Phase 2C, 2026-12-11): R1, R3, R4 as proposed; R2, R5, R6, R7 revised; P4 added (§6). Nothing here is built.** Every price, rate and conversion figure is a **hypothesis** until measured with real people. No payments, subscriptions, accounts or fulfilment are implemented, and none should be until a phase for them is approved.
 
 ---
 
@@ -9,10 +9,10 @@
 Phase 2B gives a person a good reason to make one piece and export a wallpaper. It gives no reason to return (nothing accumulates), a weak reason to share (the share card shows a result, not the surprise), and nothing to buy. This document proposes, in order, how to fix each: **collections** for return visits, **the transformation itself** as the thing shared, and **editions** for revenue.
 
 Ground rules that come from the project's non-negotiables:
-- No streaks, badges, loss-aversion prompts, notification nagging or other engagement manipulation.
-- No account is needed to create, save or share.
+- No manipulative engagement mechanics, artificial scarcity or meaningless streaks (R2). Genuine recurring experiences are welcome: creative challenges, new mediums, monthly collections, annual retrospectives, and optional user-controlled reminders if later justified.
+- No account is needed to create, save or share. The core creation experience stays free (R6).
 - Original inputs never leave the device without an explicit, clearly described choice.
-- No client-side gating is presented as security. No fake buy buttons, fake scarcity or waitlists posing as stores.
+- Client-side restrictions are never presented as payment enforcement; paid entitlements are verified server-side where needed. No fake buy buttons, fake scarcity or waitlists posing as stores.
 
 ## 2. Local-first collections (retention)
 
@@ -26,7 +26,7 @@ Ground rules that come from the project's non-negotiables:
 | 4 | Reinterpret: re-render a saved piece in another medium, or, if the original was kept, re-analyse it with a newer adapter. The result is labelled as a new version. | 4A |
 | 5 | Combine saved Imprints into one composition (the `mix@1` mechanism; a saved Imprint is already a Signal). | 4A |
 | 6 | Monthly or yearly collections: a time-based view built from the saved dates, and a "year in Imprints" composition that combines a year's pieces. Generated when the person asks, never pushed. | 4A |
-| 7 | Discover new interpretations: when a new medium or engine version ships, a saved piece can be seen in it. This is a reason to return, offered in the library only, with no notifications. | 4A+ |
+| 7 | Discover new interpretations: when a new medium or engine version ships, a saved piece can be seen in it. Shown in the library; an optional, user-controlled reminder only if later justified (R2). | 4A+ |
 | 8 | Export a collection as an object: a contact-sheet PNG, a printable PDF book (our own PDF writer or a reviewed dependency), or a ZIP of wallpapers. | 4A |
 
 ### 2.2 Technical design
@@ -40,7 +40,7 @@ Ground rules that come from the project's non-negotiables:
 
 ## 3. Sharing and organic growth
 
-Shared content must sell *the transformation*, protect the original by default, and invite the recipient to make their own.
+Shared content must sell *the transformation*, protect the original by default, and invite the recipient to make their own. **Default (P4): image-only sharing.** A reproducible recipe link is an explicit choice, and the person is told what it can reveal (e.g. a data curve, an image's coarse structure, that a short word or date can be guessed). Sensitive features are coarsened or omitted in recipes where appropriate. The artwork itself may reveal aspects of its source, and we say so. Nothing is called encryption or anonymization.
 
 | Format | What it is | Privacy default | Phase / effort |
 |---|---|---|---|
@@ -48,31 +48,32 @@ Shared content must sell *the transformation*, protect the original by default, 
 | **Before / after** | Left: an abstracted *representation* of the input (word count and sentence bars for text, a 6×6 colour mosaic for a photo, a sparkline for data, a byte strip for a file). Right: the piece. | **Never the original content** unless the person explicitly includes it (e.g. their own name) | 4B |
 | **Reveal clip** | 3–6 s vertical video of the transformation, recorded locally with `canvas.captureStream()` and `MediaRecorder` (WebM; MP4 where Safari supports it). Needs a spike: codec support, file size, speed on phones. | As above | 4B spike, then build |
 | **Three mediums** | One input, Flow / Echo / Matter side by side | Kinds only | 3C |
-| **Challenge link** | "This is what my first sentence became. What does yours become?" The link carries the sealed piece (no input) and opens the Studio with an empty input ready. | Sealed, as P2 | 3C |
+| **Challenge link** | "This is what my first sentence became. What does yours become?" Opens the Studio with an empty input ready; carries the image, and a sealed recipe only if the sender chose recipe sharing. | Image only by default (P4) | 3C |
 | **Combined Imprints** | Two people's inputs in one piece (a couple, a family). Each person contributes on their own device. **Pairing:** person A shares a sealed piece; person B opens it and adds their own input locally; the result records both kinds and neither input. | Sealed | 4A/4B |
 
-**Growth hypothesis to test (3B and 4B):** the reveal clip and the challenge link produce more second-generation creators than a static wallpaper does. Measure with privacy-friendly, aggregate counts only (D6): links opened, and challenges that led to a creation. No user IDs and nothing about content.
+**Growth hypothesis to test (3B and 4B):** the reveal clip and the challenge link produce more second-generation creators than a static wallpaper does. Measure first through observed sessions, then with a few individually approved, privacy-conscious events (R7). Never inputs, file names, sensitive features or personal configs.
 
 **Risks:** people may share sensitive inputs by mistake (the before/after must make inclusion of the original an obvious, explicit choice); platform previews (Open Graph) need a server render, which would break "nothing leaves the device". Recommendation: no server-rendered previews of personal pieces in this stage, a generic Imprint preview image instead.
 
 ## 4. Commercial strategy
 
-All four categories are hypotheses. The most important constraint: **anything the browser generates, the browser can give away.** Because generation is local and the code is public, a "premium" resolution or bundle cannot be locked by client code (CLAUDE.md rule 3). Paid value must therefore come from what the browser cannot do on its own: physical objects, fulfilment, licences, hosted convenience, or curated content made by people.
+All offers are hypotheses. **No permanent revenue sequence is set before customer validation (R5).** The core creation experience stays free and compelling (R6). Paid offers may include browser-generated value (premium convenience, curated bundles, enhanced exports) as well as rights and optional server-side services. Where payment must be enforced, entitlements are verified server-side; client-side checks are never presented as security.
 
-| Category | What it would be | Enforceable? | Main risks | Suggested order |
-|---|---|---|---|---|
-| **1. Digital Editions** | Curated wallpaper bundles (one input across all formats and mediums, composed and signed), printable high-resolution files, a collection book PDF | Only by honour or convenience: the free Studio can make the same files | Low perceived value against a free tool; "why pay for what I can export?" | 3rd. Test as pay-what-you-want or a tip after export, never as a lock. |
-| **2. Living Editions** | Animated artwork: looping live wallpapers, motion exports (MP4/WebM), the reveal in high quality | Same problem, plus device support (iOS live photos, Android live wallpapers) is fragmented | Engineering cost per platform; battery and performance on phones | 4th, after the reveal-clip spike proves the quality |
-| **3. Physical Editions** | Posters, framed prints, gifts made from the recipe through a print-on-demand partner | **Yes.** Fulfilment is real value | Needs a server render (features sent with explicit consent), payments, a merchant of record, returns, print-colour accuracy and a legal review. If the founder is a minor, a parent or guardian owns the accounts and contracts | **1st pilot.** Most giftable, hardest to fake, clearest willingness-to-pay test |
-| **4. Creator Editions** | A commercial-use licence for artwork (album covers, merch, brand assets) plus asset bundles (transparent PNGs, palettes, sizes) | **Yes, legally.** A licence is a contract, not a file | Legal drafting; checking that every input's rights belong to the licensee (their own music or photos); the fingerprint mode used on someone else's files | 2nd, once a licence text is reviewed |
+| Offer | What it would be | Enforcement | Main costs and risks |
+|---|---|---|---|
+| **Premium digital editions** | Curated bundles across formats and mediums, enhanced exports, collection books | Verified entitlement for server-delivered files; otherwise value-based (people pay for curation and convenience) | Perceived value next to the free Studio; building entitlements |
+| **Fusion gift editions** | A combined piece for two people or a family, presented as a gift (digital, with an optional print) | Entitlement or fulfilment | Needs Fusion and gifting UX; the emotional case is untested |
+| **Animated editions** | Living wallpapers, motion exports, high-quality reveals | Entitlement; platform packaging | Fragmented platform support; phone performance (R4 spike first) |
+| **Creator bundles** | Commercial-use licence plus asset packs | A licence is a contract | Legal drafting; the licensee must own their inputs' rights |
+| **Physical prints** | Posters, framed prints, gifts via print-on-demand | Fulfilment | Server render from the config (explicit consent), merchant, returns, colour accuracy, operations. A parent or guardian owns accounts and contracts if required |
 
-### 4.1 Pilot design (Phase 5, needs separate approval)
+### 4.1 Purchase-interest experiments (Phase 5, needs separate approval)
 
-- One offer: a printed poster from a saved piece, in two sizes.
-- A hosted checkout (merchant of record or hosted payment links). No card data touches our code.
-- The order sends **only the config (quantized features, settings)** with explicit consent text; the server renders and sends it to the printer. The original input is never sent.
-- Success: real paid orders from people outside the founder's circle, plus a refunded end-to-end test purchase as evidence. Not page views, not sign-ups.
-- Prices: to be set from print cost plus margin and tested. No price in this document is a claim.
+- **Transparent:** any test of an offer that isn't built says so before payment details are asked for ("coming soon, leave your email" or a refundable pre-order). No fake checkout, no fake scarcity.
+- **Compare offers on four criteria (S7):** demonstrated demand (actual pre-orders or purchases, not clicks), contribution margin, implementation complexity, operational burden.
+- **Then one real offer:** hosted checkout or merchant of record (no card data in our code), verified entitlements where needed, a refunded end-to-end test purchase as evidence.
+- Server-side steps (print render, delivered files) send only what is needed, with explicit consent; private inputs stay local (R6).
+- Prices come from cost and margin and are tested; nothing here is a price claim.
 
 ## 5. Where this could fail
 
@@ -80,16 +81,8 @@ All four categories are hypotheses. The most important constraint: **anything th
 2. Shared reveals may read as "another generative toy": the art has to be striking on a phone screen in under a second.
 3. Physical prints of abstract art from a journal may matter only to a small, gift-driven audience. That can still be a business, but it is a niche until proven.
 4. Every server step (print rendering, previews, sync) weakens the "made on your device" story. Each one must be explicit and minimal.
-5. Without analytics (D6 is still unbuilt), none of the above can be measured. **Privacy-friendly aggregate analytics are a prerequisite for 3B onwards**, and each event needs founder approval.
+5. Without measurement none of the above can be proven. Start with observed sessions and a few individually approved events (R7); don't build an analytics platform before validation.
 
-## 6. Decisions requiring founder approval
+## 6. Founder decisions (final, 2026-12-11)
 
-| # | Decision | Recommendation |
-|---|---|---|
-| R1 | Local-first library in IndexedDB; originals not kept by default; export/import as the backup | Approve |
-| R2 | No streaks, notifications or engagement mechanics; "new interpretations" shown only in the library | Approve |
-| R3 | Before/after never shows original content by default | Approve |
-| R4 | Reveal-clip spike in 4B before committing to Living Editions | Approve |
-| R5 | First revenue pilot = Physical Editions (print), then Creator licence | Approve the direction; price, partner and legal review later |
-| R6 | Digital Editions only as pay-what-you-want or a tip, never a client-side lock | Approve |
-| R7 | Privacy-friendly aggregate analytics (D6) designed before Phase 3B | Approve the design work; each event needs separate approval |
+The full table of all 17 decisions is in `docs/imprint-2.0-strategy.md` §10. This document applies R1–R7 and P4 as approved there.

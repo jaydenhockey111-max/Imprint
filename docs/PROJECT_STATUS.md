@@ -1,8 +1,8 @@
 # Imprint: project status
 
-**Updated 2026-12-11 · Branch `claude/vibrant-wright-vvktsi` · Phase 2C (Imprint 2.0 strategy and Claude/Codex handoff) written, awaiting founder approval. Phase 2B is provisionally approved, pending independent QA (to be done in Codex) and founder visual review; its privacy and compatibility follow-ups (P1–P3) are done and re-verified. Phase 3A (universal transformation engine) is designed, not approved and not started. Monetization has not started.**
+**Updated 2026-12-11 · Branch `claude/vibrant-wright-vvktsi` · Phase 2C (Imprint 2.0 strategy and Claude/Codex handoff) approved by the founder with 17 final decisions. Phase 3A (universal transformation engine) awaits founder authorization and will run in a separate Codex session. Phase 2B is provisionally approved, pending independent QA and founder visual review; P1–P3 done. No commercial work has started.**
 
-## Phase 2C: Imprint 2.0 strategy and handoff (2026-12-11, awaiting approval)
+## Phase 2C: Imprint 2.0 strategy and handoff (approved 2026-12-11)
 
 **Proposed positioning:** *Everything leaves an imprint.* *Turn anything into something beautiful.* A universal personal art platform: text, images, audio, data, PDF text (later) and any file (labelled as a digital fingerprint), alone or combined, become deterministic art in Flow, Echo and Matter on the device. Statistics, never claimed meaning.
 
@@ -18,7 +18,9 @@
 - **Codex compatibility (done):** `.agents/skills/<name>` directory symlinks to the 40 vendored skills in `.claude/skills/` (Codex reads `.agents/skills`, not `.claude/skills`). Caveman's upstream Apache-2.0 LICENSE was added and the skill was pinned in `.claude/skills-lock.json`. All 41 skills meet Codex's frontmatter limits. The official Codex docs site was unreachable from this container, and Codex itself was not run here.
 - **No product code changed in 2C.** `npx vitest run`: 48/48 (includes the five P2 privacy tests).
 - **Phase 3A brief received during 2C:** it asks for the "approved" 2.0 strategy, which is exactly what 2C produces and the founder hasn't approved yet. Implementation is therefore paused at this gate. Its Step 1 (agent compatibility) was done as part of 2C. The 3A design and acceptance criteria are ready.
-- **Pending founder decisions:** S1–S9 (strategy), R1–R7 (retention and monetization).
+- **Final decisions (17):** approved as recommended: S1–S6, S8, S9, R1, R3, R4. Revised by the founder: **S7** (no commitment to prints first; test demand across premium digital, Fusion gift, animated, creator and print offers), **R2** (no manipulation, scarcity or meaningless streaks; genuine recurring experiences and optional user-controlled reminders allowed), **R5** (no fixed revenue sequence before validation; transparent purchase-interest experiments), **R6** (core creation free; premium convenience, bundles, enhanced exports, rights and optional server services are legitimate; verified entitlements, never client-side "security"), **R7** (no custom analytics platform; observed sessions first; each event approved; never inputs, file names, sensitive features or personal configs). New **P4**: image-only sharing by default; explicit recipe sharing with disclosed leakage; coarsen or omit sensitive features; never "encryption" or "anonymization"; the artwork may reveal aspects of its source; private metadata stripped; originals kept only with consent. Full table: `docs/imprint-2.0-strategy.md` §10.
+- **Added Phase 3A criteria:** quality, fidelity, structural differentiation and performance judged independently; no metric optimised at beauty's expense; blind matching where interpretable, reproducibility and provenance for arbitrary files; existing engines and skills first.
+- **Business principle:** acquisition by curiosity, activation by an immediate beautiful surprise, retention by experimentation, archives, reinterpretation and Fusion, virality by reveals, challenges and privacy-safe sharing, revenue by products people demonstrably buy. All commercial assumptions are hypotheses.
 
 ## Positioning (founder-approved, Phase 1.75 revisions; superseded by Phase 2C if approved)
 
@@ -72,7 +74,7 @@
 
 ## Next (each needs founder approval)
 
-0. **Founder review of Phase 2C** (decisions S1–S9, R1–R7). Then Phase 3A per `docs/roadmap.md`.
+0. **Founder authorization of Phase 3A** (separate Codex session; start from `AGENTS.md`, `docs/universal-input-architecture.md`, `docs/roadmap.md`).
 1. **Independent QA (Codex) and founder visual review of Phase 2B.**
 2. Real-device pass: iPhone and Android for Listen, export memory at poster size, layout.
 3. Licensed demo music (D4). Analytics plan (D6), privacy-friendly, not built.

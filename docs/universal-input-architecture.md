@@ -1,6 +1,6 @@
 # Universal input architecture
 
-**Status: proposed design for founder approval (Phase 2C, 2026-12-11). Not implemented.** It is built in Phase 3A as engine and creative-lab work only, after approval. Performance figures marked *target* are budgets, not measurements.
+**Status: approved by the founder (Phase 2C, 2026-12-11), including role-based Fusion (`mix@1`) and structural differentiation testing. Not implemented.** It is built in Phase 3A as engine and creative-lab work only, when the founder authorizes that phase. Performance figures marked *target* are budgets, not measurements.
 
 ## 1. Goal and principles
 
@@ -229,7 +229,16 @@ Averaging several Signals produces mud. Instead, each input gets a **role**, and
 - `features` hold the quantized `drive`, so every config is self-contained and private by default, like the sealed links from founder decision P2.
 - Bumping an adapter or mapping version changes new pieces' IDs, never old ones. A saved piece can be **reinterpreted** by re-analysing a kept original with a newer adapter. This is a retention feature, and the piece is then labelled as a new version.
 - **Provenance labels** (examples): "From text · 214 words · statistical reading, no meaning inferred"; "From an image · colours and structure"; "From data · 1 column, 365 rows"; "Digital fingerprint · a 2.3 MB file · no meaning read"; "Combined · text + image". Audio and composed labels are unchanged.
-- PNG metadata follows P3: kinds and sizes only, never content, file names or digests.
+- PNG metadata follows P3 and P4: kinds and sizes only, never content, file names or digests.
+
+### 6.1 Sharing and derived-feature privacy (decision P4)
+
+Derived features are not anonymous. Short text, names and dates can be guessed; a data series is its resampled curve; an image field keeps a coarse silhouette; a fingerprint's entropy profile can confirm a known file. Therefore:
+- **Default share = image only** (no recipe, no features).
+- **Recipe sharing is explicit** and the dialog states, per input kind, what the recipe could reveal.
+- In shared recipes, sensitive features are **coarsened or omitted** where appropriate (for example a lower-resolution data series or image field). A coarsened recipe is a distinct, labelled config that reproduces exactly *itself*; it does not have to match the private original.
+- Never call sealing, hashing or feature extraction encryption or anonymization. The artwork itself may reveal aspects of its source.
+- Exports carry no private source metadata by default; raw originals are kept only with explicit consent.
 
 ## 7. Safety, limits and failure
 
@@ -277,10 +286,16 @@ No new runtime dependency is needed for Phase 3A.
 
 ## 10. Phase 3A acceptance criteria
 
+Artistic quality, input fidelity, structural differentiation and performance are evaluated **independently**; passing one never compensates for failing another. Structural metrics must not be optimized at the expense of beautiful artwork. Use the existing engines and creative skills (`algorithmic-art`, `canvas-design`) wherever possible; avoid rewrites.
+
+**Structural differentiation** is measured on palette-neutral renders (each piece re-rendered with one fixed neutral palette): a 16×16 ink-coverage map, the edge-orientation histogram, the centre and spread of visual mass, and engine geometry (Flow spine path and curvature, vortex and strand counts; Echo layout and ring use; Matter form and creases). The baseline is **seed-only variation** of the same input; differences between inputs must clearly exceed it, and palette swaps must barely move the metric.
+
 1. **Determinism:** the same input gives the same config and artwork ID across 3 runs and across Worker and Node; snapshot tests for each adapter.
 2. **Backward compatibility:** every Phase 2B test passes, and the IDs of existing audio, mood, word and date pieces are unchanged.
 3. **Sensitivity:** the §4.5 cases pass, and trivial changes leave the ID unchanged.
-4. **Differentiation (the gate):** on a corpus of at least 40 inputs (10 each of text, image, data and fingerprint, plus 6 moods), compute a perceptual distance (downsampled OKLab plus edge-orientation histogram) between renders. Same medium, different inputs: the median distance between kinds must exceed the median within a kind, and every input pair must clear a floor calibrated on mood seeds. **Plus a blind review:** the founder matches 6 renders to their 6 inputs well above chance.
+4. **Differentiation (the gate):** on a corpus of at least 40 inputs (10 each of text, image, data and fingerprint, plus 6 moods), the structural distance above, between inputs of the same kind and between kinds, exceeds the seed-only baseline; between-kind medians exceed within-kind medians. **Blind matching** (the founder matches 6 renders to 6 inputs well above chance) is used where the input–artwork relationship is reasonably interpretable (text, images, data). **For arbitrary files**, test reproducibility, differentiation and honest provenance instead; no semantic recognition is expected.
+4b. **Artistic quality:** every corpus piece in every medium is reviewed by eye on a contact sheet; weak pieces are named and fixed or reported. A metric win that makes the art worse is a failure.
+4c. **Input fidelity:** the §4.5 sensitivity cases, plus the Discover readings matching the mapping exactly.
 5. **Combination:** leave-one-out changes the ID and passes the pixel-difference floor for every input in every combined test case.
 6. **Robustness:** every malformed, empty, oversized, uniform, noisy, constant and repeated-character case gives a defined result or a typed error, never a hang; cancellation is tested.
 7. **Privacy:** no network requests during analysis (browser QA); configs, links and PNG metadata contain no input text, file name or digest (unit tests grep for the corpus strings).

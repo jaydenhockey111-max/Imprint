@@ -1,6 +1,6 @@
 # Imprint 2.0 strategy: Everything leaves an imprint
 
-**Status: proposal for founder approval (Phase 2C, 2026-12-11). Nothing in this document is implemented. Nothing in it is validated with customers.** Where a statement rests on evidence, the evidence is named. Everything else is a hypothesis.
+**Status: approved by the founder (Phase 2C, 2026-12-11), with revisions to S7, R2, R5, R6 and R7 and the new decision P4 (§10). Nothing in this document is implemented. Nothing in it is validated with customers.** Where a statement rests on evidence, the evidence is named. Everything else is a hypothesis.
 
 Companion documents:
 - `docs/universal-input-architecture.md`: how any input becomes artwork.
@@ -37,7 +37,7 @@ The direction is reasonable. These are the places it can fail, stated plainly.
 4. **Meaningful inputs raise the privacy stakes.** Journals, conversations and photos are far more sensitive than a song. Any server step (print fulfilment, cloud sync, sharing previews) becomes a trust problem. Local-first is a strength only if it stays absolute by default.
 5. **Honesty limits the magic.** We will not claim to understand a journal's emotions or a photo's subject. Users of AI products now expect "it understood me". Statistical mappings can feel shallow next to that, unless the reveal makes the mapping itself delightful ("your longest sentence became this sweep"). That explanation layer is product work, not decoration.
 6. **The fingerprint mode can feel like a gimmick.** Turning any file into art from bytes is fun once. It also invites misreading ("my tax return looks sad"). It must be explicitly labelled as a fingerprint, with no meaning implied.
-7. **Monetization still has no evidence.** Four revenue categories are listed. None has a single data point. Because generation runs in the browser, no client-side gate can protect a "premium" export (CLAUDE.md rule 3). Paid value must come from things the browser cannot fake: printed objects, fulfilment, licences, and possibly convenience such as sync. Plan accordingly (see the retention and monetization doc).
+7. **Monetization still has no evidence.** Five candidate offers are listed. None has a single data point. Client-side code can't *enforce* payment (CLAUDE.md rule 3), so paid digital offers need verified entitlements (server-side) or must rest on value people choose to pay for. Purchase-interest experiments decide the first offer (decisions S7, R5, R6).
 8. **Scope risk for a small team.** Universal input, collections, video reveals, combinations and four revenue streams are several products. The sequence below builds them one gate at a time and kills ideas that fail their gate.
 
 ## 4. Positioning
@@ -84,31 +84,41 @@ Each phase needs founder approval to start. Acceptance criteria are in `docs/roa
 4. **Phase 3C: universal Studio.** One input surface, the reveal, Discover, and the existing Personalize controls. Studio and landing redesign happen here, not before.
 5. **Phase 4A: collections (local-first).** Save, organize, revisit, combine, yearly collections, export a collection as a contact sheet or PDF book.
 6. **Phase 4B: sharing.** Privacy-safe cards, before/after, reveal clips (a MediaRecorder spike first), challenge links.
-7. **Phase 5: monetization pilot.** One offer first: the printed edition, which is the hardest to fake on the client and the most giftable. Real checkout, refunded test purchase.
+7. **Phase 5: commercial validation.** Transparent purchase-interest experiments across premium digital editions, Fusion gift editions, animated editions, creator bundles and prints; then one real offer with a hosted checkout, verified entitlements where needed and a refunded test purchase.
 8. **Phase 6:** launch QA, real devices, performance, legal; then project skills from the established conventions.
 
 PDF input moves to Phase 3C or later, behind a security review (see the architecture doc §7).
 
-## 9. Success measures (hypotheses, measured only once analytics D6 exist)
+## 9. Business model and success measures
 
-- **Activation:** share of first-time visitors who reach a revealed piece. Target to be set after Phase 3B.
-- **Second input:** share who try a second, different input in the same visit. This is the direct test of the "what does it become?" hook.
-- **Return:** share who reopen a saved collection within 30 days.
-- **Voluntary share rate:** shares per revealed piece.
-- **Willingness to pay:** pre-orders or completed print purchases in the pilot. Not page views, not waitlist sign-ups.
+| Stage | Mechanism |
+|---|---|
+| Acquisition | Curiosity about transforming anything into art |
+| Activation | An immediate, surprising and beautiful result |
+| Retention | Experimentation, personal archives, reinterpretation and Fusion |
+| Virality | Transformation reveals, challenges and privacy-safe sharing |
+| Revenue | Valuable personalized products and services that customers demonstrate willingness to buy |
 
-No numbers are given because none have been measured. Analytics must stay privacy-friendly (D6): no input content, no fingerprints of inputs, no cross-site identifiers.
+All commercial assumptions remain hypotheses until tested. Measures (none measured yet): reach a revealed piece; try a second, different input; reopen the library within 30 days; voluntary shares per piece; completed purchases (not page views or sign-ups). Measurement starts with observed sessions and a few individually approved, privacy-conscious events (R7); never input content, file names, sensitive features or personal configs.
 
-## 10. Decisions requiring founder approval
+## 10. Founder decisions (final, 2026-12-11)
 
-| # | Decision | Recommendation |
-|---|---|---|
-| S1 | Adopt "Everything leaves an imprint" / "Turn anything into something beautiful" as the positioning, replacing "Art that feels like you" | Approve for the product. Test the landing headline in Phase 3B before committing marketing spend. |
-| S2 | Phase order: engine and lab (3A) and user evidence (3B) *before* the Studio and landing redesign (3C) | Approve. Building the UI first risks shipping a promise the engine can't keep. |
-| S3 | First input types for 3A: text, image, data/CSV, file fingerprint, plus audio | Approve. Defer PDF until 3C, behind a security review. |
-| S4 | Raw inputs (text, images, files) are **never stored** by default; collections keep derived features and settings | Approve. Offer "keep the original on this device" only as an explicit choice. |
-| S5 | Shared links and files never carry original text, images or data by default; disclosure is explicit (extends P2 and P3) | Approve. |
-| S6 | Fingerprint mode is always labelled "digital fingerprint · no meaning read" | Approve. |
-| S7 | First monetization pilot: printed edition | Approve the direction. Price and fulfilment partner are later decisions. |
-| S8 | Retire "music is the primary marketing angle" (Revision 3) | Founder's call. Music remains the most emotional single input; consider keeping it as one lead example. |
-| S9 | Codex and Claude Code both develop on the repository, with `AGENTS.md` and the shared skill tree | Approve. See `docs/agent-compatibility.md`. |
+| ID | Final decision (founder, 2026-12-11) |
+|---|---|
+| S1 | **Approved.** Positioning: *Everything leaves an imprint* / *Turn anything into something beautiful*. The landing headline is tested with users before marketing spend. |
+| S2 | **Approved.** Engine and lab (3A) → user evidence (3B) → universal Studio and landing (3C). |
+| S3 | **Approved.** 3A inputs: text, image, data/CSV, file fingerprint, plus the audio wrapper. PDF after a security review. |
+| S4 | **Approved.** Raw inputs are not stored by default; "keep the original on this device" is an explicit choice. |
+| S5 | **Approved.** No original content in shared links or files by default; disclosure is explicit. Tightened by P4. |
+| S6 | **Approved.** Fingerprint mode is always labelled "digital fingerprint · no meaning read". |
+| S7 | **Revised.** No commitment to prints as the first paid product. Test demand across premium digital editions, Fusion gift editions, animated editions, creator bundles and physical prints. Choose by demonstrated demand, contribution margin, implementation complexity and operational burden. |
+| S8 | **Approved.** Music stays as one of 3–4 lead examples, chosen after 3B. |
+| S9 | **Approved.** Claude Code and Codex share the repository through `CLAUDE.md`, `AGENTS.md` and `.agents/skills`. |
+| R1 | **Approved.** Local-first library in IndexedDB; export/import as the backup. |
+| R2 | **Revised.** Prohibited: manipulative engagement mechanics, artificial scarcity, meaningless streaks. Allowed: genuine recurring experiences, creative challenges, new mediums, monthly collections, annual retrospectives, and optional user-controlled reminders if later justified. |
+| R3 | **Approved.** Before/after shares show an abstracted input, never the content by default. |
+| R4 | **Approved.** Reveal-clip spike before committing to animated editions. |
+| R5 | **Revised.** No permanent revenue sequence before customer validation. Transparent purchase-interest experiments decide the first offer. Physical products are promising but carry fulfilment and operational complexity. |
+| R6 | **Revised.** The core creation experience stays free, accessible and compelling. There is **no** rule that everything browser-generated must be free: premium digital convenience, curated bundles, enhanced exports, commercial rights and optional server-side services are legitimate. Client-side restrictions are never presented as secure payment enforcement; verified entitlements are used where needed. Private inputs stay local unless the user explicitly authorizes otherwise. |
+| R7 | **Revised.** No custom analytics platform before validation. Start with observed user sessions and minimal, privacy-conscious measurement. Each event is approved before implementation. Analytics never collect raw inputs, private file names, sensitive derived features or personal artwork configurations. |
+| P4 | **New, approved.** Sharing defaults to **image only**. Reproducible recipe sharing is explicit and discloses possible information leakage. Sensitive features are coarsened or omitted where appropriate. Sealing, hashing and statistical extraction are never described as encryption or guaranteed anonymization. The artwork itself may reveal aspects of its source. Private source metadata is stripped from exports by default. Raw originals are kept only with explicit consent. |

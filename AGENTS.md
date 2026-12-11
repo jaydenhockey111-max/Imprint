@@ -16,6 +16,10 @@ Imprint is a browser-based, personalized generative art studio. Astro (static) +
 6. Accessibility and performance outrank spectacle. Reduced-motion and static fallbacks are required. Measure LCP/INP/CLS.
 7. Minimal dependencies, each recorded in `docs/architecture.md`. Licensed assets only.
 
+## Approved product direction (Phase 2C, 2026-12-11)
+
+Imprint 2.0: *Everything leaves an imprint.* Read `docs/imprint-2.0-strategy.md` §10 for the 17 final decisions. Binding for engineering: statistics, never claimed meaning; raw inputs not stored by default; **sharing is image-only by default**, recipe sharing explicit with disclosed leakage, never called encryption or anonymization (P4); no manipulative engagement mechanics (R2); core creation stays free, paid enforcement only via verified entitlements (R6); analytics minimal, each event approved, never inputs, file names, sensitive features or personal configs (R7). Phase 3A (`docs/universal-input-architecture.md`, criteria in `docs/roadmap.md`) starts only when the founder authorizes it.
+
 ## Skills
 
 Project skills are vendored in `.claude/skills/<name>/` and pinned in `.claude/skills-lock.json` (plus root `skills-lock.json` for skills installed with the `skills` CLI). Codex discovers repository skills in `.agents/skills/`; each entry there is a directory symlink to the vendored folder (Caveman is the reverse: its canonical copy is `.agents/skills/caveman`, linked from `.claude/skills/caveman`). Keep both trees in step when adding or updating a skill, and never install skills with unreviewed install scripts. Skill routing and precedence: see `CLAUDE.md`.
