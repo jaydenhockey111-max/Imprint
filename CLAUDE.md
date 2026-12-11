@@ -1,12 +1,12 @@
 # Imprint — permanent project instructions
 
-**Every memory has a shape.** Imprint is a browser-based generative art studio that turns recordings and personal milestones into collectible artwork.
+**Your music. Your masterpiece.** Imprint is a browser-based, personalized generative art studio. It starts by turning music and sound into customizable artwork for phone and desktop wallpapers, social posts and printable posters. Voice recordings remain a supported use case, not the brand.
 
 The full master specification is [`imprint-context.md`](./imprint-context.md). Read it in full at the start of any design, engine, or product task. It overrides anything below only where the owner has updated it.
 
 ## Status
 
-- Phase 0 (preparation) is done. See `docs/skill-readiness-report.md`, `docs/architecture.md`, `docs/visual-references.md` and `docs/roadmap.md`.
+- Phases 0, 1, 1.5 and 1.75 (music-first repositioning) are done. Read `docs/phase-1.75-repositioning.md` and `docs/roadmap.md` before product work. Earlier reports and the pre-repositioning spec (`docs/history/`) are historical records: don't rewrite them.
 - Phase 1 (creative exploration) and Phase 1.5 (creative refinement) are done; see `docs/phase-1-report.md` and `docs/phase-1.5-report.md`. Phase 2 has not started.
 - **No implementation starts without explicit owner approval** of the roadmap phase being started. The owner directs scope; never silently change it.
 
@@ -14,7 +14,7 @@ The full master specification is [`imprint-context.md`](./imprint-context.md). R
 
 1. **Zero runtime AI / paid APIs.** All artwork generation and audio analysis run locally in the browser. No runtime model calls, no paid data APIs, no external audio analysis, no per-generation inference cost. Never request paid API keys.
 2. **Privacy.** Raw audio and derived features never leave the device unless the user explicitly opts into a clearly described transfer. Don't store raw audio by default. Never imply audio can be recovered from the artwork.
-3. **Honesty.** Don't fabricate testimonials, sales, social proof, test results, install results, or research. Don't promise sales. Mark unavailable features as unavailable. Never claim client-side gating is secure. No fake payment flows.
+3. **Honesty.** Every artwork carries its provenance (`file`, `mic`, `demo` or `composed`). Never present composed or metadata-only art as derived from audio. Never pull audio from streaming services or capture a streaming player. Don't fabricate testimonials, sales, social proof, test results, install results, or research. Don't promise sales. Mark unavailable features as unavailable. Never claim client-side gating is secure. No fake payment flows.
 4. **Originality.** Reference sites, artists and the reference video (Driftwave) are for inspiration only. Never copy their brand, layout or artwork verbatim. Run `audit-reference-originality` before shipping any page.
 5. **Determinism.** Every artwork is a function of a canonical serialized config: `{ algorithmVersion, seed, features, palette, params }`. The same config must reproduce the same composition. Cross-device pixel-identical WebGL output is not guaranteed; say so.
 6. **Accessibility and performance outrank spectacle.** Reduced-motion and static fallbacks are required for every animated moment. No mandatory scroll lock. Measure LCP/INP/CLS and report measured conditions; never promise universal 60 fps.

@@ -144,3 +144,14 @@ No new dependencies.
 - `src/workers/flow.worker.ts` with `src/scripts/flow-client.ts`: FLOW generation and rasterization off the main thread, plus the transformation's data (strand midpoints, a time map, the spine).
 - `matter@2`: the MATTER generator changed in place. No orders exist yet, so old `matter@1` configs were not preserved; before launch, each algorithm version must stay renderable.
 - `src/pages/index.astro` and `src/components/Signature.astro`: the unified landing prototype and its signature sequence (three.js, lazy, with still frames as the fallback).
+
+## Phase 1.75 planned changes (proposed, not implemented)
+
+No new dependencies are planned. Details are in `docs/phase-1.75-repositioning.md` §8.
+
+- **Config:** add `source` (`file` | `mic` | `demo` | `composed`, with duration and an optional segment; no raw data) and `format` (preset, aspect, safe zones) to `ImprintConfig`. Both are part of the canonical serialization and the artwork ID. If safe-zone composition changes geometry, it ships as `flow@3` and `flow@2` stays renderable.
+- **Inputs:** `src/scripts/listen.ts` (microphone via `getUserMedia` with echo cancellation, noise suppression and auto gain off, then an `AudioWorklet` for PCM; no `MediaRecorder` and no file); `src/engine/features/compose.ts` (pure, non-audio feature vectors, always labelled `composed`); `decode.ts` cap raised from 180 s to about 10 min, plus a segment picker (iOS memory to be measured).
+- **Export:** `src/engine/png.ts`, our own streaming PNG encoder over the banded rasterizer using the platform `CompressionStream('deflate')`, CRC32 and a pHYs chunk. Posters up to 7200 × 10800 px without a full-size canvas.
+- **Sharing:** `src/engine/recipe.ts` puts quantized, deflated features plus params in the URL fragment (`#r=`), which browsers don't send to servers. Web Share Level 2 for image files where supported.
+- **Studio:** `src/components/Studio.tsx` (the React island stack already approved) on `src/pages/studio.astro`, reusing `flow-client.ts` and the Worker.
+- **Rejected input sources:** streaming-service APIs, tab/system audio capture of streaming players, song-recognition APIs, downloads from streaming or video sites (see the repositioning doc §3).
