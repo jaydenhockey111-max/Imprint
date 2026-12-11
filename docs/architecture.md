@@ -134,3 +134,13 @@ No audio, analysis, noise or random-number library was added: FFT, feature extra
 | Artwork images `public/art`, `public/lab` | Rendered by our engines (`tools/render-*.mjs`) | Our own output | All prototypes |
 
 No stock photographs, third-party images, icons or audio are used.
+
+## Phase 1.5 additions (2026-12-11)
+
+No new dependencies.
+
+- `src/engine/raster.ts`: our own ink rasterizer (about 200 lines). Strands deposit absorbance into a float buffer per colour channel; it is tone-mapped like translucent pigment (Beer–Lambert in linear light) on light grounds and like light on dark grounds. It renders in horizontal bands, so a 4800 × 6000 print file needs about 60 MB of buffer, not 350 MB. It is pure TypeScript and runs in Node, a Worker and the main thread.
+- `src/engine/families/flow2.ts` (`flow@2`): the strand geometry. `flow.ts` (`flow@1`) is kept for the older prototype pages and comparisons.
+- `src/workers/flow.worker.ts` with `src/scripts/flow-client.ts`: FLOW generation and rasterization off the main thread, plus the transformation's data (strand midpoints, a time map, the spine).
+- `matter@2`: the MATTER generator changed in place. No orders exist yet, so old `matter@1` configs were not preserved; before launch, each algorithm version must stay renderable.
+- `src/pages/index.astro` and `src/components/Signature.astro`: the unified landing prototype and its signature sequence (three.js, lazy, with still frames as the fallback).

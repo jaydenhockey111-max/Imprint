@@ -3,7 +3,7 @@ import type { AudioFeatures } from './features/analyze.ts';
 import { hashHex } from './prng.ts';
 
 export type Family = 'flow' | 'matter' | 'echo';
-export const ALGORITHM_VERSION: Record<Family, string> = { flow: 'flow@1', matter: 'matter@1', echo: 'echo@1' };
+export const ALGORITHM_VERSION: Record<Family, string> = { flow: 'flow@2', matter: 'matter@2', echo: 'echo@1' };
 
 export type ParamValue = number | string | boolean;
 export interface ImprintConfig {

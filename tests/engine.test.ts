@@ -4,7 +4,8 @@ import { readWav } from '../tools/wav.ts';
 import { analyzeSamples, AnalysisError } from '../src/engine/features/analyze.ts';
 import type { AudioFeatures } from '../src/engine/features/analyze.ts';
 import { ALGORITHM_VERSION, artworkId, parseConfig, serialize, type Family, type ImprintConfig } from '../src/engine/config.ts';
-import { generateFlow } from '../src/engine/families/flow.ts';
+import { generateFlow2 } from '../src/engine/families/flow2.ts';
+import { rasterize } from '../src/engine/raster.ts';
 import { generateEcho } from '../src/engine/families/echo.ts';
 import { generateMatter } from '../src/engine/families/matter.ts';
 import { hashHex } from '../src/engine/prng.ts';
@@ -18,14 +19,14 @@ function geometryHash(c: ImprintConfig): string {
   const fam = c.algorithmVersion.split('@')[0] as Family;
   const parts: string[] = [];
   const push = (a: ArrayLike<number>) => { let s = ''; for (let i = 0; i < a.length; i += Math.max(1, Math.floor(a.length / 4000))) s += a[i].toFixed(5) + ','; parts.push(String(a.length), s); };
-  if (fam === 'flow') { const s = generateFlow(c, 0.8); s.lines.forEach((l) => push(l.pts)); }
+  if (fam === 'flow') { const s = generateFlow2(c, 0.8); push(s.pts); push(s.alpha); }
   if (fam === 'echo') { const s = generateEcho(c, 0.8); push(s.dots); }
   if (fam === 'matter') { const s = generateMatter(c, 'preview'); push(s.positions); }
   return hashHex(parts.join('|'));
 }
 const hasNaN = (c: ImprintConfig) => {
   const fam = c.algorithmVersion.split('@')[0];
-  const arr = fam === 'flow' ? generateFlow(c, 0.8).lines.flatMap((l) => Array.from(l.pts)) : fam === 'echo' ? Array.from(generateEcho(c, 0.8).dots) : Array.from(generateMatter(c, 'preview').positions);
+  const arr = fam === 'flow' ? Array.from(generateFlow2(c, 0.8).pts) : fam === 'echo' ? Array.from(generateEcho(c, 0.8).dots) : Array.from(generateMatter(c, 'preview').positions);
   return arr.some((v) => !Number.isFinite(v));
 };
 
@@ -79,5 +80,24 @@ describe.each(['flow', 'echo', 'matter'] as Family[])('%s engine', (family) => {
   it('produces finite coordinates, including for silence', () => {
     expect(hasNaN(cfg(family, FEAT.rain, '5'))).toBe(false);
     expect(hasNaN(cfg(family, load('silence'), '5'))).toBe(false);
+  });
+});
+
+describe('flow@2 ink rasterizer', () => {
+  const c = cfg('flow', FEAT.voice, '11');
+  const scene = generateFlow2(c, 0.8);
+  it('gives identical pixels for an identical config', () => {
+    expect(hashHex(Array.from(rasterize(scene, 160, 200)).join(','))).toBe(hashHex(Array.from(rasterize(generateFlow2(parseConfig(serialize(c)), 0.8), 160, 200)).join(',')));
+  });
+  it('gives the same pixels whether rendered whole or in bands (print exports use bands)', () => {
+    const whole = rasterize(scene, 160, 200), banded = rasterize(scene, 160, 200, { bandRows: 37 });
+    expect(Buffer.from(banded).equals(Buffer.from(whole))).toBe(true);
+  });
+  it('leaves silence as bare paper', () => {
+    const quiet = generateFlow2(cfg('flow', load('silence'), '11'), 0.8);
+    const px = rasterize(quiet, 80, 100);
+    let inked = 0;
+    for (let i = 0; i < px.length; i += 4) if (Math.abs(px[i] - 236) > 12) inked++;
+    expect(inked / (px.length / 4)).toBeLessThan(0.05);
   });
 });

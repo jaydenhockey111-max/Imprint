@@ -7,6 +7,7 @@ The full master specification is [`imprint-context.md`](./imprint-context.md). R
 ## Status
 
 - Phase 0 (preparation) is done. See `docs/skill-readiness-report.md`, `docs/architecture.md`, `docs/visual-references.md` and `docs/roadmap.md`.
+- Phase 1 (creative exploration) and Phase 1.5 (creative refinement) are done; see `docs/phase-1-report.md` and `docs/phase-1.5-report.md`. Phase 2 has not started.
 - **No implementation starts without explicit owner approval** of the roadmap phase being started. The owner directs scope; never silently change it.
 
 ## Non-negotiable rules

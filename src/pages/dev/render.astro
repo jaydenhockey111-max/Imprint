@@ -15,6 +15,7 @@
     async render(job: any) {
       const f = job.features ?? (features as any)[job.recording];
       const cfg = makeConfig(job.family, f, String(job.seed), job.palette, job.params ?? {});
+      if (job.version) cfg.algorithmVersion = job.version;
       const res = await renderArtwork(cfg, canvas, job.width, job.height, { progress: job.progress, tiled: job.tiled });
       const url = job.noImage ? null : canvas.toDataURL('image/png');
       // pixel hash for determinism checks

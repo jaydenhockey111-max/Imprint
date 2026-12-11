@@ -90,8 +90,14 @@ export function generateMatter(cfg: ImprintConfig, quality: 'full' | 'preview' =
     const low = Math.pow(gWeight[0] / gMax, 0.8), mid = Math.pow((gWeight[1] + gWeight[2]) / 2 / gMax, 0.8), high = Math.pow(gWeight[3] / gMax, 0.8);
     const rhythm = Math.min(1, f.onsetRate / 5);
     const n = 2 + Math.round(2 * rhythm);
-    const ph = [0, 1, 2, 3, 4].map(() => rng.range(0, Math.PI * 2));
-    const sweep = 0.82 + 0.1 * rng(); // share of a full loop (open ends)
+    // matter@2: the path's phases come from the sound (brightness, pitch, band balance), the seed only nudges them
+    const TAU = Math.PI * 2;
+    const ph = [f.centroid * TAU, f.pitch * TAU + mid * 3, low * 4 + f.dynamics * 2, high * 5 + f.flatness * 3, f.loudness * TAU].map((v) => v + rng.range(-0.35, 0.35));
+    // longer recordings with fewer pauses close more of the loop
+    const sweep = 0.68 + 0.22 * (1 - f.silence) * Math.min(1, f.duration / 20) + rng.range(-0.02, 0.02);
+    // onsets become creases: the ribbon pinches and lifts at each strong attack
+    const creaseAt = [...f.onsets].map((o) => ({ o, e: env(o) })).sort((a, b) => b.e - a.e).slice(0, 14);
+    const crease = (t: number) => { let c = 0; for (const k of creaseAt) { const d = (t - k.o) / 0.009; if (d > -3 && d < 3) c += Math.exp(-d * d) * k.e; } return Math.min(1, c); };
     const A = 1, B = 0.18 + 0.3 * mid, C = 0.35 + 0.35 * low, D = 0.12 + 0.2 * high;
     const path = (t: number): [number, number, number] => {
       const u = 2 * Math.PI * t * sweep;
@@ -131,7 +137,8 @@ export function generateMatter(cfg: ImprintConfig, quality: 'full' | 'preview' =
       const t = j / VL;
       let e = 0; for (let d = -4; d <= 4; d++) e += env(Math.min(1, Math.max(0, t + d * 0.006))) / 9;
       const cap = Math.pow(Math.min(1, t / 0.05, (1 - t) / 0.05), 0.7);
-      const width = (0.04 + 0.4 * Math.pow(sculpt, 1.6) * Math.pow(e, 1.3 * sculpt)) * cap;
+      const cr = crease(t);
+      const width = (0.04 + 0.4 * Math.pow(sculpt, 1.6) * Math.pow(e, 1.3 * sculpt)) * cap * (1 - 0.32 * cr);
       twistAcc += ((cent(t) - cMean) * 16 * twistK + steadyTwist * Math.PI * 2 + twistK * 2.2) / VL;
       const tn = T[j], nn = N[j];
       const bn = [tn[1] * nn[2] - tn[2] * nn[1], tn[2] * nn[0] - tn[0] * nn[2], tn[0] * nn[1] - tn[1] * nn[0]];
@@ -144,7 +151,11 @@ export function generateMatter(cfg: ImprintConfig, quality: 'full' | 'preview' =
         const u = i / UW - 0.5;
         const pleat = pleatAmp * Math.sin((u + 0.5) * pleats * Math.PI * 2) * Math.cos(u * Math.PI);
         const curl = 0.18 * width * u * u * 4 * (0.5 + e); // gentle cupping across the width
-        const off = pleat + curl;
+        // bright, noisy moments frill the outer edges; creases lift a ridge across the width
+        const edge = Math.pow(Math.abs(u) * 2, 4);
+        const frill = edge * width * 0.07 * (group(t, 3) * 0.7 + f.flatness * 0.5) * Math.sin(t * 150 + u * 2);
+        const ridge = 0.05 * sculpt * cr * (1 - 4 * u * u) * width * 4;
+        const off = pleat + curl + frill + ridge;
         const k = j * (UW + 1) + i;
         const x = P[j][0] + side[0] * u * width + out[0] * off;
         const y = P[j][1] + side[1] * u * width + out[1] * off;

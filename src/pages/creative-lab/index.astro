@@ -20,6 +20,7 @@ const DEFAULTS: Record<string, { recording: string; palette: string; seed: strin
 const sheetsFor = (fam: string) => manifest.sheets.filter((s) => s.family === fam);
 const hiresFor = (fam: string) => manifest.hires.find((h) => h.family === fam)!;
 const detFor = (fam: string) => manifest.determinism.find((d) => d.family === fam)!;
+import p15 from '../../../public/lab/p15/manifest.json';
 const timing = manifest.timings as Record<string, { thumbMedianMs: number; thumbSize: string }>;
 ---
 <!doctype html>
@@ -37,13 +38,30 @@ const timing = manifest.timings as Record<string, { thumbMedianMs: number; thumb
     <h1>Three engines, three directions, one transformation</h1>
     <p class="lede">Everything here renders in your browser from synthetic test recordings or a file you choose. No artwork, audio or measurement leaves the device. Nothing on this page is a final identity.</p>
     <nav aria-label="Lab sections">
-      <a href="#directions">Landing directions</a><a href="#transformation">Transformation</a>
+      <a href="#p15">Phase 1.5</a><a href="#directions">Landing directions</a><a href="#transformation">Transformation</a>
       <a href="#flow">FLOW</a><a href="#matter">MATTER</a><a href="#echo">ECHO</a>
       <a href="#own">Your own file</a><a href="#method">Method and measurements</a>
     </nav>
   </header>
 
   <main id="main">
+    <section id="p15" aria-labelledby="p15-h">
+      <h2 id="p15-h">Phase 1.5: creative refinement</h2>
+      <p>One unified landing prototype, a rebuilt FLOW engine (<code>flow@2</code>, our own ink rasterizer), audio-driven MATTER (<code>matter@2</code>) and a new full-screen signature sequence. The FLOW and MATTER sheets further down this page are the Phase 1 record, kept for comparison.</p>
+      <p class="p15-links"><a href="/">Open the unified landing prototype</a> · <a href="/?motion=reduce">Reduced-motion version</a></p>
+      <h3>Before and after</h3>
+      {['before-after-hero', 'before-after-flow', 'before-after-flow-detail', 'before-after-matter'].map((n) => (
+        <figure class="sheet"><a href={`/lab/p15/${n}.webp`}><img src={`/lab/p15/${n}.webp`} alt={`Before and after comparison: ${n.replace('before-after-', '')}`} loading="lazy" decoding="async" /></a></figure>
+      ))}
+      <h3>FLOW v2 contact sheets (rendered in Node {p15.node} with the production engine)</h3>
+      {p15.sheets.map((s: { id: string; title: string }) => (
+        <figure class="sheet"><a href={`/lab/p15/${s.id}.webp`}><img src={`/lab/p15/${s.id}.webp`} alt={s.title} loading="lazy" decoding="async" /></a></figure>
+      ))}
+      <div class="hires">
+        <a href="/lab/p15/flow2-hires-full.webp"><img src="/lab/p15/flow2-hires-crop-100.webp" alt="FLOW v2 detail at 100% of a 4800 × 6000 render" loading="lazy" decoding="async" /></a>
+        <p>4800 × 6000 px (16 × 20 in at 300 ppi) in {(p15.hires.ms / 1000).toFixed(1)} s on one CPU core in Node, {p15.hires.stats.strands.toLocaleString('en-US')} strands, {(p15.hires.stats.points / 1e6).toFixed(1)} million points. Thumbnail (480 × 600) median {p15.thumbMedianMs} ms across all three styles. Determinism: same config twice gave pixel hash <code>{p15.determinism.a}</code> and <code>{p15.determinism.b}</code> ({p15.determinism.sameHash ? 'identical' : 'different'}); seed changed: <code>{p15.determinism.seedChange}</code>. FLOW v2 is pure JavaScript arithmetic, so it does not depend on the GPU; other JavaScript engines may still differ in the last bit of <code>Math.exp</code> or <code>Math.sin</code> (not tested). The crop is a 100% detail. <a href="/lab/p15/flow2-hires-full.webp">Whole piece, reduced</a>.</p>
+      </div>
+    </section>
     <section id="directions" aria-labelledby="dir-h">
       <h2 id="dir-h">Landing directions</h2>
       <p class="note">Screenshots are headless Chromium (SwiftShader WebGL) at 1440 × 900 and 390 × 844. Open each page for the live version.</p>

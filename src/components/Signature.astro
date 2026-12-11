@@ -1,0 +1,96 @@
+---
+// The signature sequence (Phase 1.5). Native scroll with a sticky full-screen stage: no scroll lock, a skip link,
+// and five still frames for reduced motion, no WebGL or a lost context.
+interface Props { recording?: string; seed?: string; palette?: string; id?: string; cta?: string }
+const { recording = 'voice', seed = '12', palette = 'nocturne', id = 'listen', cta = '/creative-lab/#own' } = Astro.props;
+const steps = [
+  { k: 'Recording', h: 'Eighteen seconds of a voice', p: 'A voice note, <span data-fact="duration">0:18</span> long. This demonstration uses a synthesized, speech-like sample.' },
+  { k: 'Waveform', h: 'Its loudness, moment by moment', p: 'Imprint reads the recording on your device. The loudest moment comes at <span data-fact="peak">0:07</span>. The sound itself is never kept.' },
+  { k: 'Gesture', h: 'Laid along one sweeping line', p: 'Time runs along a single curve; pitch spreads across it. <span data-fact="onsets">63</span> attacks become the eddies you will see.' },
+  { k: 'Artwork', h: 'Drawn as it was spoken', p: '<span data-fact="strands">9,800</span> hair-fine strands, inked in the order of the recording. The bright edge is the voice, playing.' },
+  { k: 'Artifact', h: 'Yours to hang', p: 'The same recording and settings always give this exact piece, up to 16 × 20 in at 300 ppi. Prints are not on sale yet.' },
+];
+---
+<section class="sg" id={id} data-recording={recording} data-seed={seed} data-palette={palette} aria-label="How a recording becomes an artwork, in five steps">
+  <a class="sg-skip" href={`#${id}-end`}>Skip the sequence</a>
+  <div class="sg-stage">
+    <div class="sg-frame" aria-hidden="true"></div>
+    <canvas class="sg-gl" aria-hidden="true"></canvas>
+    <ol class="sg-steps">
+      {steps.map((s, i) => (
+        <li class="sg-step" data-active={i === 0 ? '' : undefined}>
+          <span class="sg-k"><span class="sg-n">0{i + 1}</span> {s.k}</span>
+          <h3>{s.h}</h3>
+          <p set:html={s.p} />
+          {i === 0 && <button type="button" class="sg-play" aria-pressed="false">Play the sample</button>}
+          {i === 4 && <a class="btn btn-ink" href={cta}>Make one from your recording</a>}
+        </li>
+      ))}
+    </ol>
+    <div class="sg-progress" aria-hidden="true"><i></i></div>
+    <audio class="sg-audio" preload="none" src={`/audio/${recording}.wav`}></audio>
+  </div>
+  <ol class="sg-stills">
+    {steps.map((s, i) => (
+      <li>
+        <canvas aria-hidden="true" class={i === 4 ? 'framed' : ''}></canvas>
+        <div><span class="sg-k"><span class="sg-n">0{i + 1}</span> {s.k}</span><h3>{s.h}</h3><p set:html={s.p} /></div>
+      </li>
+    ))}
+  </ol>
+  <span id={`${id}-end`}></span>
+</section>
+
+<script>
+  import { mountSignature } from '../scripts/signature.ts';
+  document.querySelectorAll<HTMLElement>('.sg').forEach((root) => {
+    const audio = root.querySelector<HTMLAudioElement>('.sg-audio');
+    root.querySelectorAll<HTMLButtonElement>('.sg-play').forEach((b) => b.addEventListener('click', () => {
+      if (!audio) return;
+      const set = (on: boolean) => { b.setAttribute('aria-pressed', String(on)); b.textContent = on ? 'Pause the sample' : 'Play the sample'; };
+      if (audio.paused) { audio.play(); set(true); } else { audio.pause(); set(false); }
+      audio.onended = () => set(false);
+    }));
+    const io = new IntersectionObserver((e) => { if (e[0].isIntersecting) { io.disconnect(); mountSignature(root); } }, { rootMargin: '900px' });
+    io.observe(root);
+  });
+</script>
+
+<style>
+  .sg { position: relative; height: 640vh; --sg-paper: 0; background: color-mix(in oklab, var(--night) calc((1 - var(--sg-paper)) * 100%), var(--paper)); }
+  .sg-skip { position: absolute; left: 1.5rem; top: 1rem; z-index: 5; color: var(--mist); }
+  .sg-skip:not(:focus) { clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
+  .sg-stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+  .sg-gl { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .sg-frame { position: absolute; left: 0; top: 0; opacity: 0; background: #FBF8F2; box-shadow: 0 1px 0 rgb(0 0 0 / .04), 0 30px 60px -28px rgb(40 30 20 / .45), 0 0 0 1px rgb(40 30 20 / .08); }
+  .sg-steps { position: absolute; left: clamp(1.5rem, 5vw, 5rem); top: 50%; transform: translateY(-50%); width: min(30rem, 34vw); margin: 0; padding: 0; list-style: none; display: grid; }
+  .sg-step { grid-area: 1 / 1; opacity: 0; transform: translateY(14px); transition: opacity .5s ease, transform .6s cubic-bezier(.2,.7,.2,1); pointer-events: none; color: var(--mist); }
+  .sg-step[data-active] { opacity: 1; transform: none; pointer-events: auto; }
+  .sg-k { font: 500 .8rem/1 var(--text); letter-spacing: .14em; text-transform: uppercase; color: var(--gold); }
+  .sg-n { font-family: var(--display); font-size: 1.1rem; letter-spacing: 0; margin-right: .35rem; }
+  .sg-step h3 { font: 400 clamp(2.4rem, 4.4vw, 4.4rem)/1 var(--display); letter-spacing: -.01em; margin: 1rem 0 1.1rem; color: var(--paper); text-wrap: balance; }
+  .sg-step p { font-size: 1.06rem; line-height: 1.6; margin: 0 0 1.4rem; max-width: 26rem; }
+  .sg-play { font: 500 .95rem var(--text); color: var(--paper); background: transparent; border: 1px solid rgb(242 237 227 / .4); border-radius: 999px; padding: .7rem 1.2rem; cursor: pointer; }
+  .sg-play:hover { border-color: var(--paper); }
+  .sg-progress { position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: rgb(127 127 127 / .2); }
+  .sg-progress i { display: block; height: 100%; background: var(--gold); transform-origin: 0 50%; transform: scaleX(0); }
+  .sg-stills { display: none; }
+  .sg-on-paper .sg-step { color: var(--ink-2); }
+  .sg-on-paper .sg-step h3 { color: var(--ink); }
+  .sg-on-paper .sg-k { color: var(--gold-ink); }
+  .sg-static { height: auto; background: var(--night); padding: 6rem 0; }
+  .sg-static .sg-stage { display: none; }
+  .sg-static .sg-stills { display: grid; gap: 4rem; list-style: none; margin: 0 auto; padding: 0 clamp(1.5rem, 5vw, 5rem); max-width: 72rem; }
+  .sg-stills li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 3rem; align-items: center; color: var(--mist); }
+  .sg-stills canvas { width: 100%; aspect-ratio: 4 / 5; display: block; }
+  .sg-stills li:first-child canvas, .sg-stills li:nth-child(2) canvas { aspect-ratio: 16 / 9; }
+  .sg-stills canvas.framed { border: 22px solid #FBF8F2; box-shadow: 0 30px 60px -28px rgb(0 0 0 / .6); }
+  .sg-stills h3 { font: 400 clamp(2rem, 4vw, 3.4rem)/1.02 var(--display); color: var(--paper); margin: .8rem 0; }
+  @media (max-width: 760px) {
+    .sg { height: 700vh; }
+    .sg-steps { left: 1.25rem; right: 1.25rem; top: auto; bottom: 1.6rem; transform: none; width: auto; }
+    .sg-step h3 { font-size: 2.1rem; margin: .6rem 0 .6rem; }
+    .sg-step p { font-size: .98rem; margin-bottom: .9rem; }
+    .sg-stills li { grid-template-columns: 1fr; gap: 1.2rem; }
+  }
+</style>

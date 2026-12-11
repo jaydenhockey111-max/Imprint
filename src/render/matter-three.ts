@@ -13,6 +13,9 @@ export class MatterRenderer {
   mesh: THREE.Mesh | null = null;
   pivot = new THREE.Group();
   key: THREE.DirectionalLight;
+  rim!: THREE.DirectionalLight;
+  sphere = new THREE.Sphere();
+  backdrop: THREE.CanvasTexture | null = null;
   floor: THREE.Mesh;
   envTex!: THREE.Texture;
   current: MatterScene | null = null;
@@ -46,10 +49,14 @@ export class MatterRenderer {
     this.key.shadow.mapSize.set(2048, 2048);
     this.key.shadow.camera.left = -3; this.key.shadow.camera.right = 3;
     this.key.shadow.camera.top = 3; this.key.shadow.camera.bottom = -3;
-    this.key.shadow.radius = 6;
+    this.key.shadow.radius = 14;
+    this.key.shadow.blurSamples = 24;
     this.key.shadow.bias = -0.0004;
     this.scene.add(this.key);
     this.scene.add(new THREE.HemisphereLight(0xffffff, 0x444444, 0.35));
+    // rim light from behind: separates the silhouette from the backdrop
+    this.rim = new THREE.DirectionalLight(0xffffff, 1.4);
+    this.scene.add(this.rim);
     this.floor = new THREE.Mesh(new THREE.PlaneGeometry(40, 40), new THREE.ShadowMaterial({ opacity: 0.22 }));
     this.floor.rotation.x = -Math.PI / 2;
     this.floor.receiveShadow = true;
@@ -88,32 +95,50 @@ export class MatterRenderer {
     this.mesh.receiveShadow = true;
     this.pivot.add(this.mesh);
     this.pivot.rotation.set(0, s.view.yaw, 0);
-    this.mesh.position.y = -s.bounds.minY; // rest on the floor
+    // centre the object over the floor origin so framing is symmetric under any rotation
+    g.computeBoundingSphere();
+    const bs = g.boundingSphere!;
+    this.mesh.position.set(-bs.center.x, -s.bounds.minY, -bs.center.z);
+    this.sphere.set(new THREE.Vector3(0, bs.center.y - s.bounds.minY, 0), Math.hypot(bs.radius, 0));
     this.floor.position.y = 0;
     (this.floor.material as THREE.ShadowMaterial).opacity = s.dark ? 0.5 : 0.2;
-    this.scene.background = new THREE.Color(s.ground);
+    // studio sweep: the ground colour with a soft pool of light behind the object
+    this.backdrop?.dispose();
+    const bc = document.createElement('canvas'); bc.width = 512; bc.height = 512;
+    const bx = bc.getContext('2d')!;
+    const gr = bx.createRadialGradient(256, 210, 10, 256, 260, 380);
+    gr.addColorStop(0, mix(s.ground, s.dark ? '#ffffff' : '#ffffff', s.dark ? 0.1 : 0.35));
+    gr.addColorStop(0.55, s.ground);
+    gr.addColorStop(1, mix(s.ground, '#000000', s.dark ? 0.35 : 0.1));
+    bx.fillStyle = gr; bx.fillRect(0, 0, 512, 512);
+    this.backdrop = new THREE.CanvasTexture(bc);
+    this.backdrop.colorSpace = THREE.SRGBColorSpace;
+    this.scene.background = this.backdrop;
     this.renderer.toneMappingExposure = s.dark ? 1.1 : 0.95;
     this.scene.environmentIntensity = s.material.metalness > 0.5 ? 0.9 : 0.5;
     const az = s.view.lightAz, el = s.view.lightEl;
     this.key.position.set(Math.cos(el) * Math.sin(az) * 6, Math.sin(el) * 6, Math.cos(el) * Math.cos(az) * 6);
     this.key.color = new THREE.Color(mix('#ffffff', s.dark ? '#ffd9a8' : '#fff4e6', 0.6));
+    this.rim.position.set(-Math.sin(az) * 5, 2.5, -Math.cos(az) * 5);
+    this.rim.color = new THREE.Color(s.dark ? '#b8c8ff' : '#ffffff');
+    this.rim.intensity = s.dark ? 2.2 : 1.1;
+    (this.floor.material as THREE.ShadowMaterial).opacity = s.dark ? 0.45 : 0.14;
   }
 
   /** Frame the object for an aspect ratio (w/h). */
   frame(aspect: number) {
     const s = this.current;
     if (!s) return;
-    const height = s.bounds.maxY - s.bounds.minY;
-    const cy = height * 0.5;
-    const radius = Math.max(height * 0.5, s.bounds.maxR) * 1.05;
+    // fit the bounding sphere into the narrower field of view, with a gallery margin
+    const cy = this.sphere.center.y;
+    const r = this.sphere.radius;
     this.camera.aspect = aspect;
     const vfov = THREE.MathUtils.degToRad(this.camera.fov);
-    const fitH = (height * 0.5 * 1.12) / Math.tan(vfov / 2);
-    const fitW = (s.bounds.maxR * 1.18) / (Math.tan(vfov / 2) * aspect);
-    const dist = Math.max(fitH, fitW, radius * 1.6);
+    const hfov = 2 * Math.atan(Math.tan(vfov / 2) * aspect);
+    const dist = (r * 0.92) / Math.sin(Math.min(vfov, hfov) / 2);
     const pitch = s.view.pitch;
     this.camera.position.set(0, cy + Math.sin(pitch) * dist, Math.cos(pitch) * dist);
-    this.camera.lookAt(0, cy * 1.0, 0);
+    this.camera.lookAt(0, cy * 0.92, 0);
     this.camera.updateProjectionMatrix();
   }
 

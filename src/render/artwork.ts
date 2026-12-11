@@ -2,6 +2,8 @@
 import { ALGORITHM_VERSION, type Family, type ImprintConfig, familyOf, serialize } from '../engine/config.ts';
 import type { AudioFeatures } from '../engine/features/analyze.ts';
 import { generateFlow } from '../engine/families/flow.ts';
+import { generateFlow2, type FlowScene2 } from '../engine/families/flow2.ts';
+import { FlowPainter, paintFlowBanded } from './flow-paint.ts';
 import { generateEcho } from '../engine/families/echo.ts';
 import { generateMatter } from '../engine/families/matter.ts';
 import { drawFlow, drawEcho } from './canvas2d.ts';
@@ -30,6 +32,18 @@ export async function renderArtwork(cfg: ImprintConfig, target: HTMLCanvasElemen
   const aspect = width / height;
   const t0 = performance.now();
   const key = serialize(cfg);
+  if (fam === 'flow' && cfg.algorithmVersion !== 'flow@1') {
+    const s = cached(key, () => generateFlow2(cfg, aspect)) as FlowScene2;
+    const prog = opts.progress ?? 1;
+    if (prog >= 1 && (width * height > 1600 * 2000)) paintFlowBanded(ctx, s, width, height);
+    else {
+      const pk = key + '|' + width + 'x' + height;
+      let p = painters.get(pk);
+      if (!p) { p = new FlowPainter(s, width, height); painters.set(pk, p); if (painters.size > 3) painters.delete(painters.keys().next().value as string); }
+      p.paint(ctx, prog);
+    }
+    return { ms: performance.now() - t0, stats: s.stats, config: cfg };
+  }
   if (fam === 'flow') {
     const s = cached(key, () => generateFlow(cfg, aspect));
     drawFlow(ctx, s, width / s.w, opts);
@@ -59,6 +73,7 @@ export function withAspect(cfg: ImprintConfig, aspect: number): ImprintConfig {
 
 // Keep the last few generated scenes so animation frames redraw without regenerating geometry.
 const sceneCache = new Map<string, unknown>();
+const painters = new Map<string, FlowPainter>();
 function cached<T>(key: string, make: () => T): T {
   if (sceneCache.has(key)) return sceneCache.get(key) as T;
   const v = make();

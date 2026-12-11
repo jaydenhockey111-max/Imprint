@@ -10,13 +10,14 @@ import type { AudioFeatures } from '../engine/features/analyze.ts';
 type Ctl = { k: string; label: string; min?: number; max?: number; step?: number; def: number | string | boolean; options?: string[] };
 const SCHEMA: Record<Family, Ctl[]> = {
   flow: [
-    { k: 'density', label: 'Line density', min: 0.5, max: 1.8, step: 0.05, def: 1 },
+    { k: 'style', label: 'Rendering', def: 'silk', options: ['silk', 'tress', 'vapour'] },
+    { k: 'density', label: 'Strand density', min: 0.4, max: 1.8, step: 0.05, def: 1 },
     { k: 'flow', label: 'Turbulence', min: 0.2, max: 2, step: 0.05, def: 1 },
-    { k: 'weight', label: 'Line weight', min: 0.5, max: 2.2, step: 0.05, def: 1 },
-    { k: 'length', label: 'Line length', min: 0.3, max: 1.6, step: 0.05, def: 1 },
+    { k: 'weight', label: 'Ink', min: 0.4, max: 2.2, step: 0.05, def: 1 },
+    { k: 'length', label: 'Strand length', min: 0.3, max: 1.8, step: 0.05, def: 1 },
     { k: 'air', label: 'Negative space', min: 0, max: 1, step: 0.05, def: 0.5 },
-    { k: 'margin', label: 'Margin', min: 0, max: 0.15, step: 0.01, def: 0.08 },
-    { k: 'trace', label: 'Waveform layer', def: 'none', options: ['none', 'silhouette', 'engraved'] },
+    { k: 'sheen', label: 'Sheen', min: 0, max: 0.95, step: 0.05, def: 0.6 },
+    { k: 'margin', label: 'Margin', min: 0, max: 0.15, step: 0.01, def: 0.07 },
   ],
   echo: [
     { k: 'layout', label: 'Layout', def: 'orbit', options: ['orbit', 'score'] },

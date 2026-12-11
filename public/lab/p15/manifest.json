@@ -1,0 +1,548 @@
+{
+ "sheets": [
+  {
+   "id": "flow2-styles",
+   "title": "FLOW v2: three rendering approaches (silk selected)",
+   "cols": 9,
+   "items": [
+    {
+     "ms": 410,
+     "hash": "c1dba308c53e",
+     "stats": {
+      "strands": 9742,
+      "points": 1068576,
+      "vortices": 4
+     },
+     "label": "silk \u00b7 voice \u00b7 bone"
+    },
+    {
+     "ms": 173,
+     "hash": "23b719b42dfa",
+     "stats": {
+      "strands": 3455,
+      "points": 282137,
+      "vortices": 4
+     },
+     "label": "tress \u00b7 voice \u00b7 bone"
+    },
+    {
+     "ms": 224,
+     "hash": "97c95eee7612",
+     "stats": {
+      "strands": 27333,
+      "points": 379769,
+      "vortices": 4
+     },
+     "label": "vapour \u00b7 voice \u00b7 bone"
+    },
+    {
+     "ms": 430,
+     "hash": "0c9f9fd896cf",
+     "stats": {
+      "strands": 9750,
+      "points": 1113566,
+      "vortices": 4
+     },
+     "label": "silk \u00b7 piano \u00b7 nocturne"
+    },
+    {
+     "ms": 176,
+     "hash": "924597ec7035",
+     "stats": {
+      "strands": 3439,
+      "points": 284324,
+      "vortices": 4
+     },
+     "label": "tress \u00b7 piano \u00b7 nocturne"
+    },
+    {
+     "ms": 205,
+     "hash": "51b7322eaf55",
+     "stats": {
+      "strands": 27336,
+      "points": 383800,
+      "vortices": 4
+     },
+     "label": "vapour \u00b7 piano \u00b7 nocturne"
+    },
+    {
+     "ms": 372,
+     "hash": "d3d8c33fc6b3",
+     "stats": {
+      "strands": 9749,
+      "points": 1055680,
+      "vortices": 4
+     },
+     "label": "silk \u00b7 groove \u00b7 indigo"
+    },
+    {
+     "ms": 157,
+     "hash": "b4be28f0ff3a",
+     "stats": {
+      "strands": 3458,
+      "points": 286953,
+      "vortices": 4
+     },
+     "label": "tress \u00b7 groove \u00b7 indigo"
+    },
+    {
+     "ms": 211,
+     "hash": "9ae1d86af78d",
+     "stats": {
+      "strands": 27385,
+      "points": 385812,
+      "vortices": 4
+     },
+     "label": "vapour \u00b7 groove \u00b7 indigo"
+    }
+   ]
+  },
+  {
+   "id": "flow2-seeds",
+   "title": "FLOW v2: twelve seeds of one voice note (seed sets the gesture; audio sets everything inside it)",
+   "cols": 6,
+   "items": [
+    {
+     "ms": 321,
+     "hash": "11b31df93741",
+     "stats": {
+      "strands": 9211,
+      "points": 873106,
+      "vortices": 4
+     },
+     "label": "seed 1"
+    },
+    {
+     "ms": 403,
+     "hash": "c2a37badff4e",
+     "stats": {
+      "strands": 9718,
+      "points": 1097436,
+      "vortices": 4
+     },
+     "label": "seed 2"
+    },
+    {
+     "ms": 374,
+     "hash": "ad1ebc00c445",
+     "stats": {
+      "strands": 9668,
+      "points": 1051714,
+      "vortices": 4
+     },
+     "label": "seed 3"
+    },
+    {
+     "ms": 401,
+     "hash": "013c5efc9960",
+     "stats": {
+      "strands": 9713,
+      "points": 1112929,
+      "vortices": 4
+     },
+     "label": "seed 4"
+    },
+    {
+     "ms": 383,
+     "hash": "7d2bdd94a548",
+     "stats": {
+      "strands": 9720,
+      "points": 1079554,
+      "vortices": 4
+     },
+     "label": "seed 5"
+    },
+    {
+     "ms": 321,
+     "hash": "8a755797ed06",
+     "stats": {
+      "strands": 9288,
+      "points": 837358,
+      "vortices": 4
+     },
+     "label": "seed 6"
+    },
+    {
+     "ms": 403,
+     "hash": "e3ed705ade02",
+     "stats": {
+      "strands": 9742,
+      "points": 1068576,
+      "vortices": 4
+     },
+     "label": "seed 7"
+    },
+    {
+     "ms": 426,
+     "hash": "0e141bff28cc",
+     "stats": {
+      "strands": 9731,
+      "points": 1083501,
+      "vortices": 4
+     },
+     "label": "seed 8"
+    },
+    {
+     "ms": 394,
+     "hash": "fac8d3561aff",
+     "stats": {
+      "strands": 9685,
+      "points": 1022288,
+      "vortices": 4
+     },
+     "label": "seed 9"
+    },
+    {
+     "ms": 479,
+     "hash": "9e6543639768",
+     "stats": {
+      "strands": 9733,
+      "points": 1151363,
+      "vortices": 4
+     },
+     "label": "seed 10"
+    },
+    {
+     "ms": 397,
+     "hash": "1d1ce52cacd7",
+     "stats": {
+      "strands": 9302,
+      "points": 852500,
+      "vortices": 4
+     },
+     "label": "seed 11"
+    },
+    {
+     "ms": 461,
+     "hash": "6e537f459c62",
+     "stats": {
+      "strands": 9765,
+      "points": 1082084,
+      "vortices": 4
+     },
+     "label": "seed 12"
+    }
+   ]
+  },
+  {
+   "id": "flow2-audio",
+   "title": "FLOW v2: six recordings, same seed and palette (two seeds)",
+   "cols": 6,
+   "items": [
+    {
+     "ms": 404,
+     "hash": "c1dba308c53e",
+     "stats": {
+      "strands": 9742,
+      "points": 1068576,
+      "vortices": 4
+     },
+     "label": "voice"
+    },
+    {
+     "ms": 421,
+     "hash": "ec921307f6de",
+     "stats": {
+      "strands": 9728,
+      "points": 1043920,
+      "vortices": 4
+     },
+     "label": "lullaby"
+    },
+    {
+     "ms": 409,
+     "hash": "66020f571adb",
+     "stats": {
+      "strands": 9745,
+      "points": 1095352,
+      "vortices": 4
+     },
+     "label": "heartbeat"
+    },
+    {
+     "ms": 407,
+     "hash": "c5850b7a074e",
+     "stats": {
+      "strands": 9750,
+      "points": 1113566,
+      "vortices": 4
+     },
+     "label": "piano"
+    },
+    {
+     "ms": 399,
+     "hash": "ec3cb61da2c8",
+     "stats": {
+      "strands": 9758,
+      "points": 1041625,
+      "vortices": 4
+     },
+     "label": "rain"
+    },
+    {
+     "ms": 391,
+     "hash": "cb86414049c2",
+     "stats": {
+      "strands": 9749,
+      "points": 1055680,
+      "vortices": 4
+     },
+     "label": "groove"
+    },
+    {
+     "ms": 416,
+     "hash": "139c1779edb8",
+     "stats": {
+      "strands": 9754,
+      "points": 1106984,
+      "vortices": 4
+     },
+     "label": "voice"
+    },
+    {
+     "ms": 416,
+     "hash": "37d29d56e8ba",
+     "stats": {
+      "strands": 9721,
+      "points": 1137412,
+      "vortices": 4
+     },
+     "label": "lullaby"
+    },
+    {
+     "ms": 415,
+     "hash": "b8adc982955d",
+     "stats": {
+      "strands": 9748,
+      "points": 1117565,
+      "vortices": 4
+     },
+     "label": "heartbeat"
+    },
+    {
+     "ms": 438,
+     "hash": "bd04e544bb8b",
+     "stats": {
+      "strands": 9727,
+      "points": 1193838,
+      "vortices": 4
+     },
+     "label": "piano"
+    },
+    {
+     "ms": 411,
+     "hash": "75c37508e9ad",
+     "stats": {
+      "strands": 9790,
+      "points": 1100447,
+      "vortices": 4
+     },
+     "label": "rain"
+    },
+    {
+     "ms": 414,
+     "hash": "df62abb88ff9",
+     "stats": {
+      "strands": 9773,
+      "points": 1133346,
+      "vortices": 4
+     },
+     "label": "groove"
+    }
+   ]
+  },
+  {
+   "id": "flow2-palettes",
+   "title": "FLOW v2: eight palettes",
+   "cols": 8,
+   "items": [
+    {
+     "ms": 427,
+     "hash": "583830fb7afc",
+     "stats": {
+      "strands": 9721,
+      "points": 1137412,
+      "vortices": 4
+     },
+     "label": "bone"
+    },
+    {
+     "ms": 416,
+     "hash": "37d29d56e8ba",
+     "stats": {
+      "strands": 9721,
+      "points": 1137412,
+      "vortices": 4
+     },
+     "label": "nocturne"
+    },
+    {
+     "ms": 495,
+     "hash": "e72d32469bd8",
+     "stats": {
+      "strands": 9721,
+      "points": 1137412,
+      "vortices": 4
+     },
+     "label": "celadon"
+    },
+    {
+     "ms": 432,
+     "hash": "d71ab5a9d30d",
+     "stats": {
+      "strands": 9721,
+      "points": 1137412,
+      "vortices": 4
+     },
+     "label": "oxblood"
+    },
+    {
+     "ms": 492,
+     "hash": "6c6c92e72204",
+     "stats": {
+      "strands": 9721,
+      "points": 1137412,
+      "vortices": 4
+     },
+     "label": "indigo"
+    },
+    {
+     "ms": 414,
+     "hash": "af28c307662c",
+     "stats": {
+      "strands": 9721,
+      "points": 1137412,
+      "vortices": 4
+     },
+     "label": "ember"
+    },
+    {
+     "ms": 424,
+     "hash": "7b3f26a7ac0b",
+     "stats": {
+      "strands": 9721,
+      "points": 1137412,
+      "vortices": 4
+     },
+     "label": "dune"
+    },
+    {
+     "ms": 417,
+     "hash": "cb8716d8f6dd",
+     "stats": {
+      "strands": 9721,
+      "points": 1137412,
+      "vortices": 4
+     },
+     "label": "mineral"
+    }
+   ]
+  },
+  {
+   "id": "flow2-custom",
+   "title": "FLOW v2: customization (heartbeat, oxblood)",
+   "cols": 8,
+   "items": [
+    {
+     "ms": 405,
+     "hash": "caf60ac948ef",
+     "stats": {
+      "strands": 9714,
+      "points": 1068235,
+      "vortices": 4
+     },
+     "label": "default"
+    },
+    {
+     "ms": 609,
+     "hash": "6bda0e1af994",
+     "stats": {
+      "strands": 15517,
+      "points": 1712839,
+      "vortices": 4
+     },
+     "label": "density 1.6"
+    },
+    {
+     "ms": 427,
+     "hash": "8d5768d69806",
+     "stats": {
+      "strands": 9713,
+      "points": 1081387,
+      "vortices": 4
+     },
+     "label": "calm (turbulence 0.4)"
+    },
+    {
+     "ms": 390,
+     "hash": "2b5216ec0200",
+     "stats": {
+      "strands": 9718,
+      "points": 1059736,
+      "vortices": 4
+     },
+     "label": "wild (turbulence 1.8)"
+    },
+    {
+     "ms": 385,
+     "hash": "6017ff7b8ccf",
+     "stats": {
+      "strands": 9714,
+      "points": 1068235,
+      "vortices": 4
+     },
+     "label": "heavier ink"
+    },
+    {
+     "ms": 565,
+     "hash": "8dc2af1e4b0f",
+     "stats": {
+      "strands": 9699,
+      "points": 1505765,
+      "vortices": 4
+     },
+     "label": "long strands"
+    },
+    {
+     "ms": 405,
+     "hash": "ae3c178963e9",
+     "stats": {
+      "strands": 9714,
+      "points": 1068235,
+      "vortices": 4
+     },
+     "label": "no sheen"
+    },
+    {
+     "ms": 391,
+     "hash": "9a53f3afcfe6",
+     "stats": {
+      "strands": 9363,
+      "points": 1037775,
+      "vortices": 4
+     },
+     "label": "more air"
+    }
+   ]
+  }
+ ],
+ "determinism": {
+  "sameHash": true,
+  "a": "c884dbfa17b2",
+  "b": "c884dbfa17b2",
+  "seedChange": "a6143da8f929",
+  "differs": true
+ },
+ "hires": {
+  "w": 4800,
+  "h": 6000,
+  "ms": 4375,
+  "stats": {
+   "strands": 9721,
+   "points": 1137412,
+   "vortices": 4
+  }
+ },
+ "thumbMedianMs": 410,
+ "node": "v22.23.5"
+}
