@@ -1,0 +1,288 @@
+---
+// Direction A — The Gallery. Museum-quality editorial: warm ivory, charcoal, oversized type, asymmetry.
+import '@fontsource-variable/newsreader';
+import '@fontsource-variable/newsreader/wght-italic.css';
+import '@fontsource-variable/hanken-grotesk';
+import Waveform from '../../components/Waveform.astro';
+import Spectrogram from '../../components/Spectrogram.astro';
+import { RECORDINGS } from '../../data/recordings.ts';
+import { PALETTES } from '../../engine/palettes.ts';
+const swatches = PALETTES.filter((p) => ['bone', 'celadon', 'oxblood', 'indigo', 'nocturne', 'dune'].includes(p.id));
+---
+<!doctype html>
+<html lang="en" data-direction="gallery">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Imprint: fine-art prints drawn from your recordings (Direction A prototype)</title>
+  <meta name="description" content="Imprint turns a recording you love into an original generative artwork, drawn in your browser. Prototype A, The Gallery." />
+  <meta name="robots" content="noindex" />
+  <meta name="theme-color" content="#F1ECE2" />
+  <link rel="preload" as="image" href="/art/flow-piano-bone-sm.webp" fetchpriority="high" />
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="proto-bar" role="note">Prototype A of three · <a href="/creative-lab/">Back to the creative lab</a></div>
+  <header class="nav wrap">
+    <a class="mark" href="#top" aria-label="Imprint, top of page">Imprint</a>
+    <nav aria-label="Sections">
+      <a href="#works">Works</a>
+      <a href="#how">How it works</a>
+      <a href="#privacy">Privacy</a>
+    </nav>
+    <a class="btn btn-ink small" href="#try">Create your imprint</a>
+  </header>
+
+  <main id="main">
+    <section class="hero wrap" id="top">
+      <div class="hero-copy" data-enter>
+        <h1>Fine-art prints drawn from the recordings you love</h1>
+        <p class="lede">A voice note, a first dance, a heartbeat. Imprint reads its rhythm, loudness and tone in your browser and draws an original artwork you can frame.</p>
+        <div class="actions">
+          <a class="btn btn-ink" href="#try">Create your imprint</a>
+          <a class="btn btn-line" href="#works">See the three styles</a>
+        </div>
+        <p class="fact">Print-ready up to 16 × 20 in at 300 ppi. The recording never leaves your device.</p>
+      </div>
+      <figure class="hang" data-enter>
+        <div class="frame">
+          <img src="/art/flow-piano-bone-sm.webp" srcset="/art/flow-piano-bone-sm.webp 800w, /art/flow-piano-bone.webp 1600w" sizes="(max-width: 900px) 86vw, 40vw" width="800" height="1000" alt="A Flow artwork: hundreds of fine ink lines in charcoal on ivory, gathering into one large calm eddy low on the sheet, with sparse lines above" />
+        </div>
+        <div class="label" aria-label="Wall label">
+          <p class="label-title">First Dance</p>
+          <p>Flow, from a 24-second piano recording</p>
+          <p class="label-meta">Seed 1407 · Bone and ink</p>
+        </div>
+      </figure>
+    </section>
+
+    <section class="how wrap" id="how" aria-labelledby="how-h">
+      <h2 id="how-h">How a recording becomes a print</h2>
+      <ol class="steps">
+        <li>
+          <div class="step-visual"><Waveform recording="piano" class="wave" color="#1F1E1B" label="Waveform of the sample piano recording" /></div>
+          <h3>Choose a recording</h3>
+          <p>Upload a file or record a few seconds. It is decoded on your device; nothing is uploaded.</p>
+        </li>
+        <li>
+          <div class="step-visual"><Spectrogram recording="piano" class="spec" color="#1F1E1B" /></div>
+          <h3>Imprint listens</h3>
+          <p>It measures loudness over time, sixteen frequency bands, onsets and pulse. Those numbers, not the sound, shape the art.</p>
+        </li>
+        <li>
+          <div class="step-visual crop"><img src="/art/flow-piano-bone-sm.webp" alt="Detail of the finished Flow artwork" width="800" height="1000" loading="lazy" /></div>
+          <h3>An original artwork appears</h3>
+          <p>Loud passages pack the lines close, pauses leave open paper, each onset turns an eddy. Same recording and settings, same artwork.</p>
+        </li>
+      </ol>
+    </section>
+
+    <section class="works" id="works" aria-labelledby="works-h">
+      <div class="wrap">
+        <h2 id="works-h">Three styles, each drawn from sound in its own way</h2>
+        <div class="wall">
+          <figure class="piece p1">
+            <img src="/art/flow-lullaby-celadon-sm.webp" width="800" height="1000" loading="lazy" alt="Flow artwork in deep green ink on pale celadon: three separate islands of flowing lines with wide gaps between them" />
+            <div class="label"><p class="label-title">Flow</p><p>Ink-like lines that follow the recording from left to right. Pauses become open paper.</p><p class="label-meta">Hummed lullaby · Celadon</p></div>
+          </figure>
+          <figure class="piece p2">
+            <img src="/art/matter-lullaby-bone-sm.webp" width="800" height="1000" loading="lazy" alt="Matter artwork: a pleated white porcelain ribbon looping through space, casting a soft shadow on an ivory ground" />
+            <div class="label"><p class="label-title">Matter</p><p>A sculpted ribbon. Loudness sets its width, pulse sets its twist, bright sounds pleat its surface.</p><p class="label-meta">Hummed lullaby · Porcelain</p></div>
+          </figure>
+          <figure class="piece p3">
+            <img src="/art/echo-piano-indigo-sm.webp" width="800" height="1000" loading="lazy" alt="Echo artwork: concentric arcs of indigo dots of varying size forming an open circle on warm white" />
+            <div class="label"><p class="label-title">Echo</p><p>A halftone score. Every ring is a frequency band, every dot a moment, set to the beat when there is one.</p><p class="label-meta">First dance · Indigo dye</p></div>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="try wrap" id="try" aria-labelledby="try-h">
+      <div class="try-copy">
+        <h2 id="try-h">Make a preview from a sample recording</h2>
+        <p>This preview runs the real engine in your browser. The six samples are synthesized test recordings; uploading your own comes with the studio.</p>
+        <div data-studio data-family="flow" data-recording="piano" data-palette="bone" data-seed="1407" class="studio">
+          <fieldset>
+            <legend>Recording</legend>
+            <div class="chips">{RECORDINGS.map((r) => <button type="button" data-set-recording={r.id} aria-pressed="false">{r.title}</button>)}</div>
+          </fieldset>
+          <fieldset>
+            <legend>Style</legend>
+            <div class="chips">
+              <button type="button" data-set-family="flow" aria-pressed="true">Flow</button>
+              <button type="button" data-set-family="matter" aria-pressed="false">Matter</button>
+              <button type="button" data-set-family="echo" aria-pressed="false">Echo</button>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>Palette</legend>
+            <div class="swatches">{swatches.map((p) => <button type="button" data-set-palette={p.id} aria-pressed="false" aria-label={p.name} title={p.name} style={`--g:${p.ground};--i:${p.inks[0]};--a:${p.accent}`}></button>)}</div>
+          </fieldset>
+          <div class="studio-row">
+            <button type="button" class="btn btn-line small" data-shuffle>Try another seed</button>
+            <button type="button" class="btn btn-line small" data-play aria-pressed="false">Play the sample</button>
+            <button type="button" class="btn btn-ink small" data-download>Download preview</button>
+            <audio data-studio-audio preload="none"></audio>
+          </div>
+          <p class="studio-meta"><span data-studio-desc></span> Seed <span data-studio-seed></span>. Artwork code <output data-studio-id>…</output>. <span data-studio-status role="status"></span></p>
+          <div class="try-stage"><div class="frame"><canvas data-studio-canvas aria-label="Live artwork preview"></canvas></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="receive wrap" aria-labelledby="receive-h">
+      <h2 id="receive-h">What you receive</h2>
+      <dl class="formats">
+        <div><dt>Free preview</dt><dd>Your artwork at screen size, made and kept in your browser.</dd></div>
+        <div><dt>Digital edition</dt><dd>A 4800 × 6000 px file for printing at 16 × 20 in, with the code that recreates it exactly. <em class="na">Checkout not built yet.</em></dd></div>
+        <div><dt>Archival print</dt><dd>Giclée on cotton rag, framed or unframed. <em class="na">Not available yet.</em></dd></div>
+      </dl>
+    </section>
+
+    <section class="privacy wrap" id="privacy" aria-labelledby="privacy-h">
+      <h2 id="privacy-h">Your recording stays on your device</h2>
+      <p>Imprint decodes and measures the sound inside your browser, then keeps only a few hundred numbers: loudness over time, frequency bands, onsets and pulse. The artwork is drawn from those numbers. It cannot be played back, and the sound cannot be recovered from it.</p>
+    </section>
+  </main>
+
+  <footer class="close wrap">
+    <p class="close-line">Every memory has a shape.</p>
+    <a class="btn btn-ink" href="#try">Create your imprint</a>
+    <p class="foot">Prototype for review. Fonts: Newsreader and Hanken Grotesk (SIL Open Font License). All artwork on this page was generated by Imprint's engines from synthesized sample recordings.</p>
+  </footer>
+
+  <script>
+    import { mountStudios } from '../../scripts/studio-lite.ts';
+    import { gsap } from 'gsap';
+    mountStudios();
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!reduce) {
+      const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
+      tl.from('.hero-copy > *', { y: 24, autoAlpha: 0, duration: 0.9, stagger: 0.08 })
+        .from('.hang .frame', { y: -18, autoAlpha: 0, duration: 1.2, ease: 'power2.out' }, 0.15)
+        .from('.hang .label', { autoAlpha: 0, duration: 0.8 }, 0.9);
+    }
+  </script>
+</body>
+</html>
+
+<style is:global>
+  :root {
+    --ivory: #F1ECE2; --wall: #E8E1D4; --ink: #1F1E1B; --stone: #5E5A52; --gold: #7A5A24; --hair: #CFC6B6;
+    --serif: 'Newsreader Variable', Georgia, serif; --sans: 'Hanken Grotesk Variable', system-ui, sans-serif;
+    --wrap: min(1320px, 100% - 2 * clamp(20px, 5vw, 72px));
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body { margin: 0; background: var(--ivory); color: var(--ink); font: 400 1.0625rem/1.6 var(--sans); -webkit-font-smoothing: antialiased; }
+  img, canvas, svg { display: block; max-width: 100%; }
+  .wrap { width: var(--wrap); margin-inline: auto; }
+  .skip { position: absolute; left: 12px; top: -60px; background: var(--ink); color: var(--ivory); padding: 10px 14px; z-index: 10; }
+  .skip:focus { top: 12px; }
+  :focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+  .proto-bar { font-size: 0.8125rem; text-align: center; padding: 6px; background: var(--ink); color: #D9D3C7; }
+  .proto-bar a { color: #fff; }
+  h1, h2, h3 { font-family: var(--serif); font-weight: 340; letter-spacing: -0.01em; margin: 0; }
+  h2 { font-size: clamp(2rem, 3.6vw, 3.4rem); line-height: 1.06; max-width: 18ch; }
+  h3 { font-size: 1.45rem; line-height: 1.2; margin-top: 18px; }
+  p { margin: 0; }
+
+  .nav { display: flex; align-items: center; gap: 32px; padding: 22px 0; }
+  .mark { font-family: var(--serif); font-size: 1.6rem; font-weight: 420; color: var(--ink); text-decoration: none; letter-spacing: -0.02em; margin-right: auto; }
+  .nav nav { display: flex; gap: 28px; }
+  .nav nav a { color: var(--ink); text-decoration: none; font-size: 0.95rem; background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size .3s; padding: 10px 0; }
+  .nav nav a:hover { background-size: 100% 1px; }
+
+  .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 24px; border-radius: 999px; font: 500 0.98rem/1 var(--sans); text-decoration: none; cursor: pointer; border: 1px solid var(--ink); transition: transform .2s, background-color .2s, color .2s; }
+  .btn.small { min-height: 44px; padding: 0 18px; font-size: 0.9rem; }
+  .btn-ink { background: var(--ink); color: var(--ivory); }
+  .btn-ink:hover { background: #000; transform: translateY(-1px); }
+  .btn-line { background: transparent; color: var(--ink); }
+  .btn-line:hover { background: var(--ink); color: var(--ivory); transform: translateY(-1px); }
+  .btn:active { transform: translateY(1px); }
+
+  .hero { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: 24px; align-items: center; min-height: calc(100svh - 120px); padding: 24px 0 72px; }
+  .hero-copy { grid-column: 1 / span 6; align-self: center; }
+  h1 { font-size: clamp(3rem, 5.5vw, 5.6rem); line-height: 0.98; letter-spacing: -0.025em; max-width: 11ch; font-weight: 300; }
+  .lede { font-size: 1.2rem; color: var(--stone); max-width: 38ch; margin-top: 28px; }
+  .actions { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 34px; }
+  .fact { margin-top: 26px; font-size: 0.95rem; color: var(--gold); max-width: 40ch; }
+  .hang { grid-column: 8 / span 5; margin: 0; position: relative; padding-top: 12px; }
+  .frame { background: #FBF9F4; padding: 4.5%; box-shadow: 0 1px 0 rgba(0,0,0,.05), 0 30px 60px -30px rgba(40,30,10,.45), 0 12px 24px -12px rgba(40,30,10,.25); border: 9px solid #23211D; }
+  .frame img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; }
+  .label { font-size: 0.86rem; line-height: 1.45; color: var(--stone); margin-top: 26px; max-width: 26ch; }
+  .hang .label { margin: 22px 0 0 auto; text-align: left; width: 26ch; }
+  .label-title { font-family: var(--serif); font-size: 1.2rem; color: var(--ink); font-style: italic; }
+  .label-meta { margin-top: 6px; font-variant-numeric: tabular-nums; }
+
+  section { scroll-margin-top: 24px; }
+  .how { padding: 120px 0; border-top: 1px solid var(--hair); }
+  .steps { list-style: none; padding: 0; margin: 56px 0 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; counter-reset: s; }
+  .steps li { counter-increment: s; }
+  .steps li::before { content: counter(s); font-family: var(--serif); font-size: 1rem; color: var(--gold); display: block; margin-bottom: 14px; }
+  .step-visual { height: 220px; display: flex; align-items: center; background: var(--wall); padding: 24px; }
+  .step-visual .wave, .step-visual .spec { width: 100%; height: 100%; }
+  .step-visual.crop { padding: 0; overflow: hidden; }
+  .step-visual.crop img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 62%; transform: scale(1.6); }
+  .steps p { color: var(--stone); margin-top: 8px; max-width: 34ch; }
+
+  .works { background: var(--wall); padding: 120px 0 140px; }
+  .wall { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: 24px; margin-top: 72px; align-items: end; }
+  .piece { margin: 0; }
+  .piece img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; box-shadow: 0 24px 40px -28px rgba(40,30,10,.5); outline: 1px solid rgba(0,0,0,.08); }
+  .p1 { grid-column: 1 / span 4; }
+  .p2 { grid-column: 5 / span 5; }
+  .p3 { grid-column: 10 / span 3; }
+  .piece .label { max-width: 30ch; }
+
+  .try { padding: 120px 0; }
+  .try-copy > p { color: var(--stone); max-width: 52ch; margin-top: 18px; }
+  .studio { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); grid-template-areas: 'rec stage' 'sty stage' 'pal stage' 'row stage' 'meta stage' '. stage'; column-gap: 56px; row-gap: 22px; margin-top: 48px; align-items: start; }
+  .studio fieldset { border: 0; padding: 0; margin: 0; }
+  .studio fieldset:nth-of-type(1) { grid-area: rec; } .studio fieldset:nth-of-type(2) { grid-area: sty; } .studio fieldset:nth-of-type(3) { grid-area: pal; }
+  .studio legend { font-size: 0.85rem; color: var(--stone); margin-bottom: 10px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chips button { min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--hair); background: transparent; color: var(--ink); font: 500 0.92rem var(--sans); cursor: pointer; transition: border-color .2s, background .2s; }
+  .chips button:hover { border-color: var(--ink); }
+  .chips button[aria-pressed='true'] { background: var(--ink); color: var(--ivory); border-color: var(--ink); }
+  .swatches { display: flex; gap: 10px; flex-wrap: wrap; }
+  .swatches button { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--hair); background: radial-gradient(circle at 50% 50%, var(--i) 0 26%, var(--g) 27%); cursor: pointer; transition: transform .2s; }
+  .swatches button:hover { transform: translateY(-2px); }
+  .swatches button[aria-pressed='true'] { box-shadow: 0 0 0 2px var(--ivory), 0 0 0 4px var(--ink); }
+  .studio-row { grid-area: row; display: flex; flex-wrap: wrap; gap: 10px; }
+  .studio-meta { grid-area: meta; font-size: 0.88rem; color: var(--stone); }
+  .studio-meta output { font-variant-numeric: tabular-nums; color: var(--ink); }
+  .try-stage { grid-area: stage; }
+  .try-stage .frame canvas { width: 100%; aspect-ratio: 4 / 5; height: auto; }
+
+  .receive { padding: 110px 0; border-top: 1px solid var(--hair); }
+  .formats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; margin: 48px 0 0; }
+  .formats dt { font-family: var(--serif); font-size: 1.6rem; }
+  .formats dd { margin: 10px 0 0; color: var(--stone); max-width: 34ch; }
+  .na { display: block; font-style: normal; color: var(--gold); margin-top: 8px; font-size: 0.9rem; }
+  .privacy { padding: 110px 0; border-top: 1px solid var(--hair); display: grid; grid-template-columns: repeat(12, 1fr); column-gap: 24px; }
+  .privacy h2 { grid-column: 1 / span 5; }
+  .privacy p { grid-column: 7 / span 6; font-size: 1.2rem; line-height: 1.65; color: var(--stone); }
+  .close { padding: 120px 0 48px; border-top: 1px solid var(--hair); }
+  .close-line { font-family: var(--serif); font-size: clamp(2.6rem, 7vw, 7rem); line-height: 1; font-weight: 300; letter-spacing: -0.03em; margin-bottom: 36px; }
+  .foot { margin-top: 90px; font-size: 0.82rem; color: var(--stone); max-width: 80ch; }
+
+  @media (max-width: 900px) {
+    .nav nav { display: none; }
+    .hero { grid-template-columns: 1fr; min-height: auto; padding-top: 8px; row-gap: 48px; }
+    .hero-copy, .hang { grid-column: 1; }
+    .hang { width: 86%; justify-self: end; }
+    h1 { font-size: clamp(2.7rem, 11vw, 4rem); }
+    .steps { grid-template-columns: 1fr; gap: 56px; }
+    .wall { grid-template-columns: 1fr; row-gap: 56px; }
+    .p1, .p2, .p3 { grid-column: 1; }
+    .p1 { width: 80%; } .p3 { width: 70%; justify-self: end; }
+    .studio { grid-template-columns: 1fr; grid-template-areas: 'stage' 'rec' 'sty' 'pal' 'row' 'meta'; }
+    .formats { grid-template-columns: 1fr; gap: 28px; }
+    .privacy { grid-template-columns: 1fr; row-gap: 24px; }
+    .privacy h2, .privacy p { grid-column: 1; }
+    .how, .works, .try, .receive, .privacy { padding: 80px 0; }
+    .actions .btn { flex: 1 1 100%; }
+  }
+</style>

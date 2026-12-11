@@ -1,0 +1,1679 @@
+{
+ "sheets": [
+  {
+   "family": "echo",
+   "kind": "seeds",
+   "title": "ECHO: 24 seeds of one recording (piano, oxblood)",
+   "cols": 6,
+   "items": [
+    {
+     "id": "c092e7439fea",
+     "hash": "4892de6b",
+     "ms": 16,
+     "recording": "piano",
+     "seed": "1",
+     "palette": "oxblood",
+     "label": "seed 1",
+     "tile": "/lab/tiles/echo-seeds-0.webp"
+    },
+    {
+     "id": "e2ba24920a5a",
+     "hash": "a5e28135",
+     "ms": 8,
+     "recording": "piano",
+     "seed": "2",
+     "palette": "oxblood",
+     "label": "seed 2",
+     "tile": "/lab/tiles/echo-seeds-1.webp"
+    },
+    {
+     "id": "1f8e82e6e992",
+     "hash": "47b55dd0",
+     "ms": 5,
+     "recording": "piano",
+     "seed": "3",
+     "palette": "oxblood",
+     "label": "seed 3",
+     "tile": "/lab/tiles/echo-seeds-2.webp"
+    },
+    {
+     "id": "4a1096cbef1c",
+     "hash": "fb9aae1f",
+     "ms": 4,
+     "recording": "piano",
+     "seed": "4",
+     "palette": "oxblood",
+     "label": "seed 4",
+     "tile": "/lab/tiles/echo-seeds-3.webp"
+    },
+    {
+     "id": "4bd67fa27d17",
+     "hash": "f180835e",
+     "ms": 4,
+     "recording": "piano",
+     "seed": "5",
+     "palette": "oxblood",
+     "label": "seed 5",
+     "tile": "/lab/tiles/echo-seeds-4.webp"
+    },
+    {
+     "id": "e425a93520c7",
+     "hash": "7419efbd",
+     "ms": 4,
+     "recording": "piano",
+     "seed": "6",
+     "palette": "oxblood",
+     "label": "seed 6",
+     "tile": "/lab/tiles/echo-seeds-5.webp"
+    },
+    {
+     "id": "a89c68e6b9e5",
+     "hash": "5b386aaa",
+     "ms": 4,
+     "recording": "piano",
+     "seed": "7",
+     "palette": "oxblood",
+     "label": "seed 7",
+     "tile": "/lab/tiles/echo-seeds-6.webp"
+    },
+    {
+     "id": "3c7aa59c251c",
+     "hash": "35338f6f",
+     "ms": 4,
+     "recording": "piano",
+     "seed": "8",
+     "palette": "oxblood",
+     "label": "seed 8",
+     "tile": "/lab/tiles/echo-seeds-7.webp"
+    },
+    {
+     "id": "af45048b4b71",
+     "hash": "d015b0a9",
+     "ms": 4,
+     "recording": "piano",
+     "seed": "9",
+     "palette": "oxblood",
+     "label": "seed 9",
+     "tile": "/lab/tiles/echo-seeds-8.webp"
+    },
+    {
+     "id": "bfc7132cc37c",
+     "hash": "aa593110",
+     "ms": 4,
+     "recording": "piano",
+     "seed": "10",
+     "palette": "oxblood",
+     "label": "seed 10",
+     "tile": "/lab/tiles/echo-seeds-9.webp"
+    },
+    {
+     "id": "61f0652148b8",
+     "hash": "6474efca",
+     "ms": 3,
+     "recording": "piano",
+     "seed": "11",
+     "palette": "oxblood",
+     "label": "seed 11",
+     "tile": "/lab/tiles/echo-seeds-10.webp"
+    },
+    {
+     "id": "ba59847c26f1",
+     "hash": "e0cfa360",
+     "ms": 5,
+     "recording": "piano",
+     "seed": "12",
+     "palette": "oxblood",
+     "label": "seed 12",
+     "tile": "/lab/tiles/echo-seeds-11.webp"
+    },
+    {
+     "id": "f7e00e2fb3eb",
+     "hash": "1929982b",
+     "ms": 3,
+     "recording": "piano",
+     "seed": "13",
+     "palette": "oxblood",
+     "label": "seed 13",
+     "tile": "/lab/tiles/echo-seeds-12.webp"
+    },
+    {
+     "id": "90c15a5ad8df",
+     "hash": "956cb16",
+     "ms": 5,
+     "recording": "piano",
+     "seed": "14",
+     "palette": "oxblood",
+     "label": "seed 14",
+     "tile": "/lab/tiles/echo-seeds-13.webp"
+    },
+    {
+     "id": "ac2a0e66df9f",
+     "hash": "3ddbd943",
+     "ms": 5,
+     "recording": "piano",
+     "seed": "15",
+     "palette": "oxblood",
+     "label": "seed 15",
+     "tile": "/lab/tiles/echo-seeds-14.webp"
+    },
+    {
+     "id": "c277a1f12b05",
+     "hash": "77ffb221",
+     "ms": 5,
+     "recording": "piano",
+     "seed": "16",
+     "palette": "oxblood",
+     "label": "seed 16",
+     "tile": "/lab/tiles/echo-seeds-15.webp"
+    },
+    {
+     "id": "b8951771c9c3",
+     "hash": "7633217d",
+     "ms": 6,
+     "recording": "piano",
+     "seed": "17",
+     "palette": "oxblood",
+     "label": "seed 17",
+     "tile": "/lab/tiles/echo-seeds-16.webp"
+    },
+    {
+     "id": "cf61044c3cbf",
+     "hash": "ebfdb8a5",
+     "ms": 5,
+     "recording": "piano",
+     "seed": "18",
+     "palette": "oxblood",
+     "label": "seed 18",
+     "tile": "/lab/tiles/echo-seeds-17.webp"
+    },
+    {
+     "id": "98cc88b945c0",
+     "hash": "fdf4c6ca",
+     "ms": 5,
+     "recording": "piano",
+     "seed": "19",
+     "palette": "oxblood",
+     "label": "seed 19",
+     "tile": "/lab/tiles/echo-seeds-18.webp"
+    },
+    {
+     "id": "2fd7915e78f6",
+     "hash": "21009621",
+     "ms": 3,
+     "recording": "piano",
+     "seed": "20",
+     "palette": "oxblood",
+     "label": "seed 20",
+     "tile": "/lab/tiles/echo-seeds-19.webp"
+    },
+    {
+     "id": "192c08e673e9",
+     "hash": "e527b412",
+     "ms": 5,
+     "recording": "piano",
+     "seed": "21",
+     "palette": "oxblood",
+     "label": "seed 21",
+     "tile": "/lab/tiles/echo-seeds-20.webp"
+    },
+    {
+     "id": "17bd534510cf",
+     "hash": "1dfbcbef",
+     "ms": 4,
+     "recording": "piano",
+     "seed": "22",
+     "palette": "oxblood",
+     "label": "seed 22",
+     "tile": "/lab/tiles/echo-seeds-21.webp"
+    },
+    {
+     "id": "68e68472db92",
+     "hash": "23eb5de5",
+     "ms": 4,
+     "recording": "piano",
+     "seed": "23",
+     "palette": "oxblood",
+     "label": "seed 23",
+     "tile": "/lab/tiles/echo-seeds-22.webp"
+    },
+    {
+     "id": "43c1a29a7031",
+     "hash": "a6f6efa7",
+     "ms": 4,
+     "recording": "piano",
+     "seed": "24",
+     "palette": "oxblood",
+     "label": "seed 24",
+     "tile": "/lab/tiles/echo-seeds-23.webp"
+    }
+   ],
+   "sheet": "/lab/sheets/echo-seeds.webp"
+  },
+  {
+   "family": "echo",
+   "kind": "audio",
+   "title": "ECHO: six recordings, same seed and palette",
+   "cols": 6,
+   "items": [
+    {
+     "id": "eaaef92441ca",
+     "hash": "f75d131",
+     "ms": 9,
+     "recording": "voice",
+     "seed": "imprint",
+     "palette": "bone",
+     "label": "voice",
+     "tile": "/lab/tiles/echo-audio-0.webp"
+    },
+    {
+     "id": "489dc2c17e8a",
+     "hash": "3216c81e",
+     "ms": 5,
+     "recording": "lullaby",
+     "seed": "imprint",
+     "palette": "bone",
+     "label": "lullaby",
+     "tile": "/lab/tiles/echo-audio-1.webp"
+    },
+    {
+     "id": "7da43be062eb",
+     "hash": "d529800a",
+     "ms": 6,
+     "recording": "heartbeat",
+     "seed": "imprint",
+     "palette": "bone",
+     "label": "heartbeat",
+     "tile": "/lab/tiles/echo-audio-2.webp"
+    },
+    {
+     "id": "a6f564aa58f7",
+     "hash": "95612609",
+     "ms": 5,
+     "recording": "piano",
+     "seed": "imprint",
+     "palette": "bone",
+     "label": "piano",
+     "tile": "/lab/tiles/echo-audio-3.webp"
+    },
+    {
+     "id": "64df550e3705",
+     "hash": "b976057b",
+     "ms": 4,
+     "recording": "rain",
+     "seed": "imprint",
+     "palette": "bone",
+     "label": "rain",
+     "tile": "/lab/tiles/echo-audio-4.webp"
+    },
+    {
+     "id": "9c037bc8f92b",
+     "hash": "c120d2c2",
+     "ms": 4,
+     "recording": "groove",
+     "seed": "imprint",
+     "palette": "bone",
+     "label": "groove",
+     "tile": "/lab/tiles/echo-audio-5.webp"
+    }
+   ],
+   "sheet": "/lab/sheets/echo-audio.webp"
+  },
+  {
+   "family": "echo",
+   "kind": "palettes",
+   "title": "ECHO: seven palettes",
+   "cols": 7,
+   "items": [
+    {
+     "id": "2f2b45095882",
+     "hash": "ca1d128a",
+     "ms": 5,
+     "recording": "piano",
+     "seed": "7",
+     "palette": "bone",
+     "label": "bone",
+     "tile": "/lab/tiles/echo-palettes-0.webp"
+    },
+    {
+     "id": "b5276ed2cecb",
+     "hash": "1d907bb5",
+     "ms": 5,
+     "recording": "piano",
+     "seed": "7",
+     "palette": "nocturne",
+     "label": "nocturne",
+     "tile": "/lab/tiles/echo-palettes-1.webp"
+    },
+    {
+     "id": "77cb62b6e5bc",
+     "hash": "f4dee5da",
+     "ms": 7,
+     "recording": "piano",
+     "seed": "7",
+     "palette": "celadon",
+     "label": "celadon",
+     "tile": "/lab/tiles/echo-palettes-2.webp"
+    },
+    {
+     "id": "a89c68e6b9e5",
+     "hash": "5b386aaa",
+     "ms": 4,
+     "recording": "piano",
+     "seed": "7",
+     "palette": "oxblood",
+     "label": "oxblood",
+     "tile": "/lab/tiles/echo-palettes-3.webp"
+    },
+    {
+     "id": "4a2ba7569143",
+     "hash": "269a9478",
+     "ms": 5,
+     "recording": "piano",
+     "seed": "7",
+     "palette": "indigo",
+     "label": "indigo",
+     "tile": "/lab/tiles/echo-palettes-4.webp"
+    },
+    {
+     "id": "f3715e077cf1",
+     "hash": "fbda8951",
+     "ms": 4,
+     "recording": "piano",
+     "seed": "7",
+     "palette": "ember",
+     "label": "ember",
+     "tile": "/lab/tiles/echo-palettes-5.webp"
+    },
+    {
+     "id": "e55ff8add36f",
+     "hash": "43baeb6f",
+     "ms": 4,
+     "recording": "piano",
+     "seed": "7",
+     "palette": "dune",
+     "label": "dune",
+     "tile": "/lab/tiles/echo-palettes-6.webp"
+    }
+   ],
+   "sheet": "/lab/sheets/echo-palettes.webp"
+  },
+  {
+   "family": "echo",
+   "kind": "aspects",
+   "title": "ECHO: aspect ratios",
+   "cols": 5,
+   "items": [
+    {
+     "label": "4:5",
+     "w": 512,
+     "h": 640,
+     "tile": "/lab/tiles/echo-aspects-0.webp"
+    },
+    {
+     "label": "1:1",
+     "w": 640,
+     "h": 640,
+     "tile": "/lab/tiles/echo-aspects-1.webp"
+    },
+    {
+     "label": "2:3",
+     "w": 427,
+     "h": 640,
+     "tile": "/lab/tiles/echo-aspects-2.webp"
+    },
+    {
+     "label": "3:2",
+     "w": 640,
+     "h": 427,
+     "tile": "/lab/tiles/echo-aspects-3.webp"
+    },
+    {
+     "label": "16:9",
+     "w": 640,
+     "h": 360,
+     "tile": "/lab/tiles/echo-aspects-4.webp"
+    }
+   ],
+   "sheet": "/lab/sheets/echo-aspects.webp"
+  },
+  {
+   "family": "echo",
+   "kind": "custom",
+   "title": "ECHO: customization",
+   "cols": 7,
+   "items": [
+    {
+     "id": "a89c68e6b9e5",
+     "hash": "5b386aaa",
+     "ms": 5,
+     "recording": "piano",
+     "seed": "7",
+     "palette": "oxblood",
+     "params": {},
+     "label": "default",
+     "tile": "/lab/tiles/echo-custom-0.webp"
+    },
+    {
+     "id": "14c671f02b9c",
+     "hash": "30b51968",
+     "ms": 3,
+     "recording": "piano",
+     "seed": "7",
+     "palette": "oxblood",
+     "params": {
+      "layout": "score"
+     },
+     "label": "score layout",
+     "tile": "/lab/tiles/echo-custom-1.webp"
+    },
+    {
+     "id": "c88ee5e38167",
+     "hash": "5b386aaa",
+     "ms": 5,
+     "recording": "piano",
+     "seed": "7",
+     "palette": "oxblood",
+     "params": {
+      "density": 1.5
+     },
+     "label": "dense",
+     "tile": "/lab/tiles/echo-custom-2.webp"
+    },
+    {
+     "id": "72647ab8f35b",
+     "hash": "8d4f6033",
+     "ms": 3,
+     "recording": "piano",
+     "seed": "7",
+     "palette": "oxblood",
+     "params": {
+      "echoes": 0
+     },
+     "label": "no echoes",
+     "tile": "/lab/tiles/echo-custom-3.webp"
+    },
+    {
+     "id": "0c90b68d517e",
+     "hash": "4ed21a66",
+     "ms": 7,
+     "recording": "piano",
+     "seed": "7",
+     "palette": "oxblood",
+     "params": {
+      "dot": 1.5
+     },
+     "label": "large dots",
+     "tile": "/lab/tiles/echo-custom-4.webp"
+    },
+    {
+     "id": "d27ac40cb931",
+     "hash": "de8a3fcf",
+     "ms": 6,
+     "recording": "piano",
+     "seed": "7",
+     "palette": "oxblood",
+     "params": {
+      "trace": true
+     },
+     "label": "waveform ring",
+     "tile": "/lab/tiles/echo-custom-5.webp"
+    },
+    {
+     "id": "dcd3ea60ada6",
+     "hash": "f9557bd",
+     "ms": 6,
+     "recording": "piano",
+     "seed": "7",
+     "palette": "oxblood",
+     "params": {
+      "layout": "score",
+      "trace": true
+     },
+     "label": "score + waveform",
+     "tile": "/lab/tiles/echo-custom-6.webp"
+    }
+   ],
+   "sheet": "/lab/sheets/echo-custom.webp"
+  },
+  {
+   "family": "flow",
+   "kind": "seeds",
+   "title": "FLOW: 24 seeds of one recording (voice, bone)",
+   "cols": 6,
+   "items": [
+    {
+     "id": "b8a62dac6398",
+     "hash": "85c4cf89",
+     "ms": 184,
+     "recording": "voice",
+     "seed": "1",
+     "palette": "bone",
+     "label": "seed 1",
+     "tile": "/lab/tiles/flow-seeds-0.webp"
+    },
+    {
+     "id": "6d8e55c2fe1b",
+     "hash": "d23f7a85",
+     "ms": 171,
+     "recording": "voice",
+     "seed": "2",
+     "palette": "bone",
+     "label": "seed 2",
+     "tile": "/lab/tiles/flow-seeds-1.webp"
+    },
+    {
+     "id": "eaad5986b8bf",
+     "hash": "2f61f58e",
+     "ms": 180,
+     "recording": "voice",
+     "seed": "3",
+     "palette": "bone",
+     "label": "seed 3",
+     "tile": "/lab/tiles/flow-seeds-2.webp"
+    },
+    {
+     "id": "a22ad94e5def",
+     "hash": "9bac5c94",
+     "ms": 224,
+     "recording": "voice",
+     "seed": "4",
+     "palette": "bone",
+     "label": "seed 4",
+     "tile": "/lab/tiles/flow-seeds-3.webp"
+    },
+    {
+     "id": "4977937d2ba1",
+     "hash": "71a20948",
+     "ms": 125,
+     "recording": "voice",
+     "seed": "5",
+     "palette": "bone",
+     "label": "seed 5",
+     "tile": "/lab/tiles/flow-seeds-4.webp"
+    },
+    {
+     "id": "dbb084a02027",
+     "hash": "5e05ffd7",
+     "ms": 183,
+     "recording": "voice",
+     "seed": "6",
+     "palette": "bone",
+     "label": "seed 6",
+     "tile": "/lab/tiles/flow-seeds-5.webp"
+    },
+    {
+     "id": "455fabd67dac",
+     "hash": "64405611",
+     "ms": 184,
+     "recording": "voice",
+     "seed": "7",
+     "palette": "bone",
+     "label": "seed 7",
+     "tile": "/lab/tiles/flow-seeds-6.webp"
+    },
+    {
+     "id": "e52350b473ea",
+     "hash": "602d6619",
+     "ms": 140,
+     "recording": "voice",
+     "seed": "8",
+     "palette": "bone",
+     "label": "seed 8",
+     "tile": "/lab/tiles/flow-seeds-7.webp"
+    },
+    {
+     "id": "18fe99b3b0f8",
+     "hash": "d38ba42a",
+     "ms": 189,
+     "recording": "voice",
+     "seed": "9",
+     "palette": "bone",
+     "label": "seed 9",
+     "tile": "/lab/tiles/flow-seeds-8.webp"
+    },
+    {
+     "id": "a8331a5019bc",
+     "hash": "72e7f07c",
+     "ms": 132,
+     "recording": "voice",
+     "seed": "10",
+     "palette": "bone",
+     "label": "seed 10",
+     "tile": "/lab/tiles/flow-seeds-9.webp"
+    },
+    {
+     "id": "fd6556024844",
+     "hash": "7b07a5a8",
+     "ms": 191,
+     "recording": "voice",
+     "seed": "11",
+     "palette": "bone",
+     "label": "seed 11",
+     "tile": "/lab/tiles/flow-seeds-10.webp"
+    },
+    {
+     "id": "6c3e0e6bb083",
+     "hash": "ad195ee3",
+     "ms": 126,
+     "recording": "voice",
+     "seed": "12",
+     "palette": "bone",
+     "label": "seed 12",
+     "tile": "/lab/tiles/flow-seeds-11.webp"
+    },
+    {
+     "id": "ebf9ef711029",
+     "hash": "e620ffb6",
+     "ms": 183,
+     "recording": "voice",
+     "seed": "13",
+     "palette": "bone",
+     "label": "seed 13",
+     "tile": "/lab/tiles/flow-seeds-12.webp"
+    },
+    {
+     "id": "5fb867c906be",
+     "hash": "b9d87fdf",
+     "ms": 164,
+     "recording": "voice",
+     "seed": "14",
+     "palette": "bone",
+     "label": "seed 14",
+     "tile": "/lab/tiles/flow-seeds-13.webp"
+    },
+    {
+     "id": "1005c43450dd",
+     "hash": "57c20dd5",
+     "ms": 141,
+     "recording": "voice",
+     "seed": "15",
+     "palette": "bone",
+     "label": "seed 15",
+     "tile": "/lab/tiles/flow-seeds-14.webp"
+    },
+    {
+     "id": "1a2e4e413998",
+     "hash": "1f97ee85",
+     "ms": 108,
+     "recording": "voice",
+     "seed": "16",
+     "palette": "bone",
+     "label": "seed 16",
+     "tile": "/lab/tiles/flow-seeds-15.webp"
+    },
+    {
+     "id": "42482ab3c8f7",
+     "hash": "218a6e59",
+     "ms": 205,
+     "recording": "voice",
+     "seed": "17",
+     "palette": "bone",
+     "label": "seed 17",
+     "tile": "/lab/tiles/flow-seeds-16.webp"
+    },
+    {
+     "id": "b934929f5808",
+     "hash": "e5647dc5",
+     "ms": 138,
+     "recording": "voice",
+     "seed": "18",
+     "palette": "bone",
+     "label": "seed 18",
+     "tile": "/lab/tiles/flow-seeds-17.webp"
+    },
+    {
+     "id": "18e6b1694e75",
+     "hash": "3b93869",
+     "ms": 135,
+     "recording": "voice",
+     "seed": "19",
+     "palette": "bone",
+     "label": "seed 19",
+     "tile": "/lab/tiles/flow-seeds-18.webp"
+    },
+    {
+     "id": "50ea42bc350d",
+     "hash": "6a3931f7",
+     "ms": 147,
+     "recording": "voice",
+     "seed": "20",
+     "palette": "bone",
+     "label": "seed 20",
+     "tile": "/lab/tiles/flow-seeds-19.webp"
+    },
+    {
+     "id": "f89e753be406",
+     "hash": "280dfb05",
+     "ms": 114,
+     "recording": "voice",
+     "seed": "21",
+     "palette": "bone",
+     "label": "seed 21",
+     "tile": "/lab/tiles/flow-seeds-20.webp"
+    },
+    {
+     "id": "790cf3a8687d",
+     "hash": "5df2c7d0",
+     "ms": 122,
+     "recording": "voice",
+     "seed": "22",
+     "palette": "bone",
+     "label": "seed 22",
+     "tile": "/lab/tiles/flow-seeds-21.webp"
+    },
+    {
+     "id": "7d9fedf2b27f",
+     "hash": "8294ec7a",
+     "ms": 142,
+     "recording": "voice",
+     "seed": "23",
+     "palette": "bone",
+     "label": "seed 23",
+     "tile": "/lab/tiles/flow-seeds-22.webp"
+    },
+    {
+     "id": "3bc779fe6c40",
+     "hash": "8fe6b54d",
+     "ms": 160,
+     "recording": "voice",
+     "seed": "24",
+     "palette": "bone",
+     "label": "seed 24",
+     "tile": "/lab/tiles/flow-seeds-23.webp"
+    }
+   ],
+   "sheet": "/lab/sheets/flow-seeds.webp"
+  },
+  {
+   "family": "flow",
+   "kind": "audio",
+   "title": "FLOW: six recordings, same seed and palette",
+   "cols": 6,
+   "items": [
+    {
+     "id": "cd901e95eb4b",
+     "hash": "946d50ef",
+     "ms": 141,
+     "recording": "voice",
+     "seed": "imprint",
+     "palette": "indigo",
+     "label": "voice",
+     "tile": "/lab/tiles/flow-audio-0.webp"
+    },
+    {
+     "id": "1fac80d1a226",
+     "hash": "f12cc988",
+     "ms": 120,
+     "recording": "lullaby",
+     "seed": "imprint",
+     "palette": "indigo",
+     "label": "lullaby",
+     "tile": "/lab/tiles/flow-audio-1.webp"
+    },
+    {
+     "id": "e8423581e53f",
+     "hash": "16634567",
+     "ms": 142,
+     "recording": "heartbeat",
+     "seed": "imprint",
+     "palette": "indigo",
+     "label": "heartbeat",
+     "tile": "/lab/tiles/flow-audio-2.webp"
+    },
+    {
+     "id": "55df814e7112",
+     "hash": "f0563812",
+     "ms": 68,
+     "recording": "piano",
+     "seed": "imprint",
+     "palette": "indigo",
+     "label": "piano",
+     "tile": "/lab/tiles/flow-audio-3.webp"
+    },
+    {
+     "id": "2be2a8d3e08e",
+     "hash": "13d2473d",
+     "ms": 79,
+     "recording": "rain",
+     "seed": "imprint",
+     "palette": "indigo",
+     "label": "rain",
+     "tile": "/lab/tiles/flow-audio-4.webp"
+    },
+    {
+     "id": "915b442ed1a6",
+     "hash": "45453aac",
+     "ms": 105,
+     "recording": "groove",
+     "seed": "imprint",
+     "palette": "indigo",
+     "label": "groove",
+     "tile": "/lab/tiles/flow-audio-5.webp"
+    }
+   ],
+   "sheet": "/lab/sheets/flow-audio.webp"
+  },
+  {
+   "family": "flow",
+   "kind": "palettes",
+   "title": "FLOW: seven palettes",
+   "cols": 7,
+   "items": [
+    {
+     "id": "455fabd67dac",
+     "hash": "64405611",
+     "ms": 124,
+     "recording": "voice",
+     "seed": "7",
+     "palette": "bone",
+     "label": "bone",
+     "tile": "/lab/tiles/flow-palettes-0.webp"
+    },
+    {
+     "id": "ed41272e02c4",
+     "hash": "9a634379",
+     "ms": 113,
+     "recording": "voice",
+     "seed": "7",
+     "palette": "nocturne",
+     "label": "nocturne",
+     "tile": "/lab/tiles/flow-palettes-1.webp"
+    },
+    {
+     "id": "bd1cabff1556",
+     "hash": "fee9a338",
+     "ms": 104,
+     "recording": "voice",
+     "seed": "7",
+     "palette": "celadon",
+     "label": "celadon",
+     "tile": "/lab/tiles/flow-palettes-2.webp"
+    },
+    {
+     "id": "d89563c793c4",
+     "hash": "6d0455ad",
+     "ms": 106,
+     "recording": "voice",
+     "seed": "7",
+     "palette": "oxblood",
+     "label": "oxblood",
+     "tile": "/lab/tiles/flow-palettes-3.webp"
+    },
+    {
+     "id": "f7a255821065",
+     "hash": "37d774aa",
+     "ms": 114,
+     "recording": "voice",
+     "seed": "7",
+     "palette": "indigo",
+     "label": "indigo",
+     "tile": "/lab/tiles/flow-palettes-4.webp"
+    },
+    {
+     "id": "7c4c52c08fa9",
+     "hash": "7c2a414d",
+     "ms": 104,
+     "recording": "voice",
+     "seed": "7",
+     "palette": "ember",
+     "label": "ember",
+     "tile": "/lab/tiles/flow-palettes-5.webp"
+    },
+    {
+     "id": "8338fa944200",
+     "hash": "8d08913d",
+     "ms": 119,
+     "recording": "voice",
+     "seed": "7",
+     "palette": "dune",
+     "label": "dune",
+     "tile": "/lab/tiles/flow-palettes-6.webp"
+    }
+   ],
+   "sheet": "/lab/sheets/flow-palettes.webp"
+  },
+  {
+   "family": "flow",
+   "kind": "aspects",
+   "title": "FLOW: aspect ratios",
+   "cols": 5,
+   "items": [
+    {
+     "label": "4:5",
+     "w": 512,
+     "h": 640,
+     "tile": "/lab/tiles/flow-aspects-0.webp"
+    },
+    {
+     "label": "1:1",
+     "w": 640,
+     "h": 640,
+     "tile": "/lab/tiles/flow-aspects-1.webp"
+    },
+    {
+     "label": "2:3",
+     "w": 427,
+     "h": 640,
+     "tile": "/lab/tiles/flow-aspects-2.webp"
+    },
+    {
+     "label": "3:2",
+     "w": 640,
+     "h": 427,
+     "tile": "/lab/tiles/flow-aspects-3.webp"
+    },
+    {
+     "label": "16:9",
+     "w": 640,
+     "h": 360,
+     "tile": "/lab/tiles/flow-aspects-4.webp"
+    }
+   ],
+   "sheet": "/lab/sheets/flow-aspects.webp"
+  },
+  {
+   "family": "flow",
+   "kind": "custom",
+   "title": "FLOW: customization",
+   "cols": 7,
+   "items": [
+    {
+     "id": "455fabd67dac",
+     "hash": "64405611",
+     "ms": 122,
+     "recording": "voice",
+     "seed": "7",
+     "palette": "bone",
+     "params": {},
+     "label": "default",
+     "tile": "/lab/tiles/flow-custom-0.webp"
+    },
+    {
+     "id": "c64976b5a20b",
+     "hash": "e9c6b3c7",
+     "ms": 269,
+     "recording": "voice",
+     "seed": "7",
+     "palette": "bone",
+     "params": {
+      "density": 1.6
+     },
+     "label": "dense",
+     "tile": "/lab/tiles/flow-custom-1.webp"
+    },
+    {
+     "id": "de32b959c17b",
+     "hash": "63629833",
+     "ms": 101,
+     "recording": "voice",
+     "seed": "7",
+     "palette": "bone",
+     "params": {
+      "flow": 0.45
+     },
+     "label": "calm",
+     "tile": "/lab/tiles/flow-custom-2.webp"
+    },
+    {
+     "id": "0205be68b6a2",
+     "hash": "a06b1044",
+     "ms": 144,
+     "recording": "voice",
+     "seed": "7",
+     "palette": "bone",
+     "params": {
+      "weight": 1.9
+     },
+     "label": "bold",
+     "tile": "/lab/tiles/flow-custom-3.webp"
+    },
+    {
+     "id": "a45ec360a42c",
+     "hash": "bac3c3d3",
+     "ms": 104,
+     "recording": "voice",
+     "seed": "7",
+     "palette": "bone",
+     "params": {
+      "air": 0.85
+     },
+     "label": "airy",
+     "tile": "/lab/tiles/flow-custom-4.webp"
+    },
+    {
+     "id": "d7f9f8fd67de",
+     "hash": "e79a0cd5",
+     "ms": 98,
+     "recording": "voice",
+     "seed": "7",
+     "palette": "bone",
+     "params": {
+      "trace": "silhouette"
+     },
+     "label": "trace: silhouette",
+     "tile": "/lab/tiles/flow-custom-5.webp"
+    },
+    {
+     "id": "fc00aa8d8d5e",
+     "hash": "40ec1934",
+     "ms": 147,
+     "recording": "voice",
+     "seed": "7",
+     "palette": "bone",
+     "params": {
+      "trace": "engraved"
+     },
+     "label": "trace: engraved",
+     "tile": "/lab/tiles/flow-custom-6.webp"
+    }
+   ],
+   "sheet": "/lab/sheets/flow-custom.webp"
+  },
+  {
+   "family": "matter",
+   "kind": "seeds",
+   "title": "MATTER: 24 seeds of one recording (lullaby, nocturne)",
+   "cols": 6,
+   "items": [
+    {
+     "id": "eecb60c624ab",
+     "hash": "2c815a44",
+     "ms": 1969,
+     "recording": "lullaby",
+     "seed": "1",
+     "palette": "nocturne",
+     "label": "seed 1",
+     "tile": "/lab/tiles/matter-seeds-0.webp"
+    },
+    {
+     "id": "7de9a2941b71",
+     "hash": "c4830631",
+     "ms": 221,
+     "recording": "lullaby",
+     "seed": "2",
+     "palette": "nocturne",
+     "label": "seed 2",
+     "tile": "/lab/tiles/matter-seeds-1.webp"
+    },
+    {
+     "id": "62ce3d8bf91b",
+     "hash": "4fc870bd",
+     "ms": 218,
+     "recording": "lullaby",
+     "seed": "3",
+     "palette": "nocturne",
+     "label": "seed 3",
+     "tile": "/lab/tiles/matter-seeds-2.webp"
+    },
+    {
+     "id": "d8cdce094bf2",
+     "hash": "70d50b17",
+     "ms": 180,
+     "recording": "lullaby",
+     "seed": "4",
+     "palette": "nocturne",
+     "label": "seed 4",
+     "tile": "/lab/tiles/matter-seeds-3.webp"
+    },
+    {
+     "id": "044d09473d57",
+     "hash": "f654d469",
+     "ms": 205,
+     "recording": "lullaby",
+     "seed": "5",
+     "palette": "nocturne",
+     "label": "seed 5",
+     "tile": "/lab/tiles/matter-seeds-4.webp"
+    },
+    {
+     "id": "863920a3f28d",
+     "hash": "346f3591",
+     "ms": 182,
+     "recording": "lullaby",
+     "seed": "6",
+     "palette": "nocturne",
+     "label": "seed 6",
+     "tile": "/lab/tiles/matter-seeds-5.webp"
+    },
+    {
+     "id": "f27664e74f7d",
+     "hash": "557cabb4",
+     "ms": 208,
+     "recording": "lullaby",
+     "seed": "7",
+     "palette": "nocturne",
+     "label": "seed 7",
+     "tile": "/lab/tiles/matter-seeds-6.webp"
+    },
+    {
+     "id": "50df0aa9cf20",
+     "hash": "a057324d",
+     "ms": 222,
+     "recording": "lullaby",
+     "seed": "8",
+     "palette": "nocturne",
+     "label": "seed 8",
+     "tile": "/lab/tiles/matter-seeds-7.webp"
+    },
+    {
+     "id": "f006acd469b7",
+     "hash": "659fddc3",
+     "ms": 196,
+     "recording": "lullaby",
+     "seed": "9",
+     "palette": "nocturne",
+     "label": "seed 9",
+     "tile": "/lab/tiles/matter-seeds-8.webp"
+    },
+    {
+     "id": "92f018a646a7",
+     "hash": "359105d7",
+     "ms": 217,
+     "recording": "lullaby",
+     "seed": "10",
+     "palette": "nocturne",
+     "label": "seed 10",
+     "tile": "/lab/tiles/matter-seeds-9.webp"
+    },
+    {
+     "id": "c3b7ceebe766",
+     "hash": "d3df1797",
+     "ms": 202,
+     "recording": "lullaby",
+     "seed": "11",
+     "palette": "nocturne",
+     "label": "seed 11",
+     "tile": "/lab/tiles/matter-seeds-10.webp"
+    },
+    {
+     "id": "8105bb800bbc",
+     "hash": "f7cea00c",
+     "ms": 172,
+     "recording": "lullaby",
+     "seed": "12",
+     "palette": "nocturne",
+     "label": "seed 12",
+     "tile": "/lab/tiles/matter-seeds-11.webp"
+    },
+    {
+     "id": "d77b00665919",
+     "hash": "9a24daaa",
+     "ms": 258,
+     "recording": "lullaby",
+     "seed": "13",
+     "palette": "nocturne",
+     "label": "seed 13",
+     "tile": "/lab/tiles/matter-seeds-12.webp"
+    },
+    {
+     "id": "1f05f8672446",
+     "hash": "e324623",
+     "ms": 186,
+     "recording": "lullaby",
+     "seed": "14",
+     "palette": "nocturne",
+     "label": "seed 14",
+     "tile": "/lab/tiles/matter-seeds-13.webp"
+    },
+    {
+     "id": "faec0eecefbf",
+     "hash": "5375355f",
+     "ms": 185,
+     "recording": "lullaby",
+     "seed": "15",
+     "palette": "nocturne",
+     "label": "seed 15",
+     "tile": "/lab/tiles/matter-seeds-14.webp"
+    },
+    {
+     "id": "21b4f8c28bc4",
+     "hash": "2fd9476a",
+     "ms": 185,
+     "recording": "lullaby",
+     "seed": "16",
+     "palette": "nocturne",
+     "label": "seed 16",
+     "tile": "/lab/tiles/matter-seeds-15.webp"
+    },
+    {
+     "id": "72fc885d569a",
+     "hash": "6100060f",
+     "ms": 199,
+     "recording": "lullaby",
+     "seed": "17",
+     "palette": "nocturne",
+     "label": "seed 17",
+     "tile": "/lab/tiles/matter-seeds-16.webp"
+    },
+    {
+     "id": "a3e15195cccd",
+     "hash": "7fc09e42",
+     "ms": 224,
+     "recording": "lullaby",
+     "seed": "18",
+     "palette": "nocturne",
+     "label": "seed 18",
+     "tile": "/lab/tiles/matter-seeds-17.webp"
+    },
+    {
+     "id": "41a689b5297d",
+     "hash": "41b04ce9",
+     "ms": 187,
+     "recording": "lullaby",
+     "seed": "19",
+     "palette": "nocturne",
+     "label": "seed 19",
+     "tile": "/lab/tiles/matter-seeds-18.webp"
+    },
+    {
+     "id": "a93f67ff2982",
+     "hash": "5242f990",
+     "ms": 173,
+     "recording": "lullaby",
+     "seed": "20",
+     "palette": "nocturne",
+     "label": "seed 20",
+     "tile": "/lab/tiles/matter-seeds-19.webp"
+    },
+    {
+     "id": "81b706ad24fd",
+     "hash": "88710415",
+     "ms": 203,
+     "recording": "lullaby",
+     "seed": "21",
+     "palette": "nocturne",
+     "label": "seed 21",
+     "tile": "/lab/tiles/matter-seeds-20.webp"
+    },
+    {
+     "id": "00fc85231808",
+     "hash": "2fd4f7a",
+     "ms": 198,
+     "recording": "lullaby",
+     "seed": "22",
+     "palette": "nocturne",
+     "label": "seed 22",
+     "tile": "/lab/tiles/matter-seeds-21.webp"
+    },
+    {
+     "id": "2cd802c8379d",
+     "hash": "61cf7bb6",
+     "ms": 186,
+     "recording": "lullaby",
+     "seed": "23",
+     "palette": "nocturne",
+     "label": "seed 23",
+     "tile": "/lab/tiles/matter-seeds-22.webp"
+    },
+    {
+     "id": "8a3c9cf9c1d1",
+     "hash": "d33ab528",
+     "ms": 178,
+     "recording": "lullaby",
+     "seed": "24",
+     "palette": "nocturne",
+     "label": "seed 24",
+     "tile": "/lab/tiles/matter-seeds-23.webp"
+    }
+   ],
+   "sheet": "/lab/sheets/matter-seeds.webp"
+  },
+  {
+   "family": "matter",
+   "kind": "audio",
+   "title": "MATTER: six recordings, same seed and palette",
+   "cols": 6,
+   "items": [
+    {
+     "id": "2fb0f7675efc",
+     "hash": "dff9c7f0",
+     "ms": 233,
+     "recording": "voice",
+     "seed": "imprint",
+     "palette": "bone",
+     "label": "voice",
+     "tile": "/lab/tiles/matter-audio-0.webp"
+    },
+    {
+     "id": "227eeaae85b4",
+     "hash": "a09c7e6e",
+     "ms": 217,
+     "recording": "lullaby",
+     "seed": "imprint",
+     "palette": "bone",
+     "label": "lullaby",
+     "tile": "/lab/tiles/matter-audio-1.webp"
+    },
+    {
+     "id": "5bffb3b82f31",
+     "hash": "fdb351ad",
+     "ms": 241,
+     "recording": "heartbeat",
+     "seed": "imprint",
+     "palette": "bone",
+     "label": "heartbeat",
+     "tile": "/lab/tiles/matter-audio-2.webp"
+    },
+    {
+     "id": "4b1e0e2a5e3d",
+     "hash": "76f656cd",
+     "ms": 217,
+     "recording": "piano",
+     "seed": "imprint",
+     "palette": "bone",
+     "label": "piano",
+     "tile": "/lab/tiles/matter-audio-3.webp"
+    },
+    {
+     "id": "068ec69517ae",
+     "hash": "71a7da05",
+     "ms": 232,
+     "recording": "rain",
+     "seed": "imprint",
+     "palette": "bone",
+     "label": "rain",
+     "tile": "/lab/tiles/matter-audio-4.webp"
+    },
+    {
+     "id": "e58a57d9abe6",
+     "hash": "4d698ed5",
+     "ms": 228,
+     "recording": "groove",
+     "seed": "imprint",
+     "palette": "bone",
+     "label": "groove",
+     "tile": "/lab/tiles/matter-audio-5.webp"
+    }
+   ],
+   "sheet": "/lab/sheets/matter-audio.webp"
+  },
+  {
+   "family": "matter",
+   "kind": "palettes",
+   "title": "MATTER: seven palettes",
+   "cols": 7,
+   "items": [
+    {
+     "id": "dde9790fea6d",
+     "hash": "f3ff8ab7",
+     "ms": 220,
+     "recording": "lullaby",
+     "seed": "7",
+     "palette": "bone",
+     "label": "bone",
+     "tile": "/lab/tiles/matter-palettes-0.webp"
+    },
+    {
+     "id": "f27664e74f7d",
+     "hash": "557cabb4",
+     "ms": 181,
+     "recording": "lullaby",
+     "seed": "7",
+     "palette": "nocturne",
+     "label": "nocturne",
+     "tile": "/lab/tiles/matter-palettes-1.webp"
+    },
+    {
+     "id": "79dcc245a33a",
+     "hash": "6a918506",
+     "ms": 235,
+     "recording": "lullaby",
+     "seed": "7",
+     "palette": "celadon",
+     "label": "celadon",
+     "tile": "/lab/tiles/matter-palettes-2.webp"
+    },
+    {
+     "id": "185460a140b4",
+     "hash": "6b05a1e6",
+     "ms": 218,
+     "recording": "lullaby",
+     "seed": "7",
+     "palette": "oxblood",
+     "label": "oxblood",
+     "tile": "/lab/tiles/matter-palettes-3.webp"
+    },
+    {
+     "id": "5427ff94e268",
+     "hash": "c0952b19",
+     "ms": 220,
+     "recording": "lullaby",
+     "seed": "7",
+     "palette": "indigo",
+     "label": "indigo",
+     "tile": "/lab/tiles/matter-palettes-4.webp"
+    },
+    {
+     "id": "d594a8c6fa22",
+     "hash": "913120c5",
+     "ms": 187,
+     "recording": "lullaby",
+     "seed": "7",
+     "palette": "ember",
+     "label": "ember",
+     "tile": "/lab/tiles/matter-palettes-5.webp"
+    },
+    {
+     "id": "1e5d60c19310",
+     "hash": "79c92a52",
+     "ms": 243,
+     "recording": "lullaby",
+     "seed": "7",
+     "palette": "dune",
+     "label": "dune",
+     "tile": "/lab/tiles/matter-palettes-6.webp"
+    }
+   ],
+   "sheet": "/lab/sheets/matter-palettes.webp"
+  },
+  {
+   "family": "matter",
+   "kind": "aspects",
+   "title": "MATTER: aspect ratios",
+   "cols": 5,
+   "items": [
+    {
+     "label": "4:5",
+     "w": 512,
+     "h": 640,
+     "tile": "/lab/tiles/matter-aspects-0.webp"
+    },
+    {
+     "label": "1:1",
+     "w": 640,
+     "h": 640,
+     "tile": "/lab/tiles/matter-aspects-1.webp"
+    },
+    {
+     "label": "2:3",
+     "w": 427,
+     "h": 640,
+     "tile": "/lab/tiles/matter-aspects-2.webp"
+    },
+    {
+     "label": "3:2",
+     "w": 640,
+     "h": 427,
+     "tile": "/lab/tiles/matter-aspects-3.webp"
+    },
+    {
+     "label": "16:9",
+     "w": 640,
+     "h": 360,
+     "tile": "/lab/tiles/matter-aspects-4.webp"
+    }
+   ],
+   "sheet": "/lab/sheets/matter-aspects.webp"
+  },
+  {
+   "family": "matter",
+   "kind": "custom",
+   "title": "MATTER: customization",
+   "cols": 7,
+   "items": [
+    {
+     "id": "f27664e74f7d",
+     "hash": "557cabb4",
+     "ms": 203,
+     "recording": "lullaby",
+     "seed": "7",
+     "palette": "nocturne",
+     "params": {},
+     "label": "ribbon",
+     "tile": "/lab/tiles/matter-custom-0.webp"
+    },
+    {
+     "id": "19a5e429bcdb",
+     "hash": "e0520e20",
+     "ms": 241,
+     "recording": "lullaby",
+     "seed": "7",
+     "palette": "nocturne",
+     "params": {
+      "sculpt": 1.5
+     },
+     "label": "ribbon, more sculpt",
+     "tile": "/lab/tiles/matter-custom-1.webp"
+    },
+    {
+     "id": "0e803507ced8",
+     "hash": "adec9d94",
+     "ms": 203,
+     "recording": "lullaby",
+     "seed": "7",
+     "palette": "nocturne",
+     "params": {
+      "detail": 2
+     },
+     "label": "ribbon, fine pleats",
+     "tile": "/lab/tiles/matter-custom-2.webp"
+    },
+    {
+     "id": "2be3164cda71",
+     "hash": "a8461119",
+     "ms": 217,
+     "recording": "lullaby",
+     "seed": "7",
+     "palette": "nocturne",
+     "params": {
+      "twist": 0
+     },
+     "label": "ribbon, no twist",
+     "tile": "/lab/tiles/matter-custom-3.webp"
+    },
+    {
+     "id": "d512ef6fe199",
+     "hash": "eed04db5",
+     "ms": 224,
+     "recording": "lullaby",
+     "seed": "7",
+     "palette": "nocturne",
+     "params": {
+      "form": "ring"
+     },
+     "label": "ring",
+     "tile": "/lab/tiles/matter-custom-4.webp"
+    },
+    {
+     "id": "864376a0e36f",
+     "hash": "5aaf6078",
+     "ms": 216,
+     "recording": "lullaby",
+     "seed": "7",
+     "palette": "nocturne",
+     "params": {
+      "form": "stone"
+     },
+     "label": "stone",
+     "tile": "/lab/tiles/matter-custom-5.webp"
+    },
+    {
+     "id": "d58d57d92646",
+     "hash": "4f2f10f9",
+     "ms": 241,
+     "recording": "lullaby",
+     "seed": "7",
+     "palette": "nocturne",
+     "params": {
+      "form": "vessel"
+     },
+     "label": "vessel",
+     "tile": "/lab/tiles/matter-custom-6.webp"
+    }
+   ],
+   "sheet": "/lab/sheets/matter-custom.webp"
+  }
+ ],
+ "hires": [
+  {
+   "family": "echo",
+   "w": 4800,
+   "h": 6000,
+   "ms": 228,
+   "print": "16 x 20 in at 300 ppi",
+   "crop": "/lab/hires/echo-crop-100.webp",
+   "full": "/lab/hires/echo-full.webp",
+   "bytesPng": 2832460
+  },
+  {
+   "family": "flow",
+   "w": 4800,
+   "h": 6000,
+   "ms": 409,
+   "print": "16 x 20 in at 300 ppi",
+   "crop": "/lab/hires/flow-crop-100.webp",
+   "full": "/lab/hires/flow-full.webp",
+   "bytesPng": 6090672
+  },
+  {
+   "family": "matter",
+   "w": 3600,
+   "h": 4500,
+   "ms": 1963,
+   "print": "12 x 15 in at 300 ppi",
+   "crop": "/lab/hires/matter-crop-100.webp",
+   "full": "/lab/hires/matter-full.webp",
+   "bytesPng": 2403743
+  }
+ ],
+ "determinism": [
+  {
+   "family": "echo",
+   "sameInputsSameHash": true,
+   "hashA": "981b5088",
+   "hashB": "981b5088",
+   "seedChangeHash": "7205b49a",
+   "seedChangeDiffers": true
+  },
+  {
+   "family": "flow",
+   "sameInputsSameHash": true,
+   "hashA": "c6561f27",
+   "hashB": "c6561f27",
+   "seedChangeHash": "36b0f437",
+   "seedChangeDiffers": true
+  },
+  {
+   "family": "matter",
+   "sameInputsSameHash": true,
+   "hashA": "410f48d",
+   "hashB": "410f48d",
+   "seedChangeHash": "de49d6b5",
+   "seedChangeDiffers": true
+  }
+ ],
+ "timings": {
+  "echo": {
+   "thumbMedianMs": 4.899999999906868,
+   "thumbSize": "480x600"
+  },
+  "flow": {
+   "thumbMedianMs": 137.80000000004657,
+   "thumbSize": "480x600"
+  },
+  "matter": {
+   "thumbMedianMs": 216.80000000004657,
+   "thumbSize": "480x600"
+  }
+ }
+}

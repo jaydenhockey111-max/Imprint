@@ -1,0 +1,21 @@
+---
+// Static SVG of a sample recording's analysed spectrogram (96 moments x 16 bands), the data the engines read.
+import features from '../data/features.json';
+interface Props { recording: string; color?: string; class?: string; cols?: number }
+const { recording, color = 'currentColor', class: cls, cols = 96 } = Astro.props;
+const spec = (features as any)[recording].spectro as number[][];
+const rows = 16;
+const cw = 6, rh = 6;
+const cells: { x: number; y: number; r: number }[] = [];
+for (let t = 0; t < cols; t++) {
+  const row = spec[Math.floor((t / cols) * spec.length)];
+  for (let b = 0; b < rows; b++) {
+    const e = row[b];
+    if (e < 0.12) continue;
+    cells.push({ x: t * cw + cw / 2, y: (rows - 1 - b) * rh + rh / 2, r: Math.max(0.4, (rh / 2) * Math.pow(e, 1.4)) });
+  }
+}
+---
+<svg class={cls} viewBox={`0 0 ${cols * cw} ${rows * rh}`} role="img" aria-label={`Spectrum of the ${recording} sample over time: low frequencies at the bottom, high at the top`}>
+  {cells.map((c) => <circle cx={c.x} cy={c.y} r={c.r} fill={color} />)}
+</svg>

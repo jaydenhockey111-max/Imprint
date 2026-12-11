@@ -1,0 +1,102 @@
+---
+// Signature transformation: a native-scroll, sticky stage (no scroll lock). Reduced motion and no-WebGL get five stills.
+interface Props { recording?: string; seed?: string; palette?: string; id?: string; tone?: 'dark' | 'light'; cta?: string }
+const { recording = 'voice', seed = '12', palette = 'nocturne', id = 'transformation', tone = 'dark', cta = '#try' } = Astro.props;
+const steps = [
+  { h: 'A recording you love', p: 'Here, an 18-second voice note. This demonstration uses a synthesized, speech-like sample.' },
+  { h: 'Imprint measures it, on your device', p: 'Loudness over time, sixteen frequency bands and every onset: about 1,700 numbers. The sound itself is not kept.' },
+  { h: 'Each moment finds its place', p: 'Every point keeps its moment in time. Loud passages gather into dense currents; pauses open into paper.' },
+  { h: 'The artwork draws itself', p: 'Line by line. The same recording, seed and settings always give this exact composition.' },
+  { h: 'Ready to hang', p: 'A 4:5 print up to 16 × 20 in, or a digital edition. Previews are free; prints are not available yet.' },
+];
+---
+<section class={`tf tf-${tone}`} id={id} data-recording={recording} data-seed={seed} data-palette={palette} aria-label="From a recording to an artwork, in five steps">
+  <a class="tf-skip" href={`#${id}-end`}>Skip the sequence</a>
+  <div class="tf-stage">
+    <div class="tf-box"><canvas class="tf-art" aria-hidden="true"></canvas><div class="tf-label"><p class="tf-label-t">Voice note, 0:18</p><p>Flow · Nocturne · seed {seed}</p></div></div>
+    <canvas class="tf-gl" aria-hidden="true"></canvas>
+    <ol class="tf-steps">
+      {steps.map((s, i) => (
+        <li class="tf-step" data-active={i === 0 ? '' : undefined}>
+          <span class="tf-n">{i + 1} of 5</span>
+          <h3>{s.h}</h3>
+          <p>{s.p}</p>
+          {i === 0 && <button type="button" class="tf-play" aria-pressed="false">Play the sample</button>}
+          {i === 4 && <a class="tf-cta" href={cta}>Create your imprint</a>}
+        </li>
+      ))}
+    </ol>
+    <div class="tf-progress" aria-hidden="true"><i></i></div>
+    <audio class="tf-audio" preload="none" src={`/audio/${recording}.wav`}></audio>
+  </div>
+  <ol class="tf-stills">
+    {steps.map((s, i) => (
+      <li>
+        <canvas aria-hidden="true" class={i === 4 ? 'framed' : ''}></canvas>
+        <div><span class="tf-n">{i + 1} of 5</span><h3>{s.h}</h3><p>{s.p}</p></div>
+      </li>
+    ))}
+  </ol>
+  <span id={`${id}-end`}></span>
+</section>
+
+<script>
+  import { mountTransformation } from '../scripts/transformation.ts';
+  document.querySelectorAll<HTMLElement>('.tf').forEach((root) => {
+    const audio = root.querySelector<HTMLAudioElement>('.tf-audio');
+    root.querySelectorAll<HTMLButtonElement>('.tf-play').forEach((b) => b.addEventListener('click', () => {
+      if (!audio) return;
+      if (audio.paused) { audio.play(); b.setAttribute('aria-pressed', 'true'); b.textContent = 'Pause the sample'; }
+      else { audio.pause(); b.setAttribute('aria-pressed', 'false'); b.textContent = 'Play the sample'; }
+      audio.onended = () => { b.setAttribute('aria-pressed', 'false'); b.textContent = 'Play the sample'; };
+    }));
+    const io = new IntersectionObserver((e) => { if (e[0].isIntersecting) { io.disconnect(); mountTransformation(root); } }, { rootMargin: '600px' });
+    io.observe(root);
+  });
+</script>
+
+<style>
+  .tf { position: relative; height: 520vh; --tf-frame: 0; --tf-art: 0; }
+  .tf-dark { --tf-frame-c: #C9BFAE; --tf-bg: #0E1417; --tf-ink: #EDE6D8; --tf-mute: #A9A397; --tf-accent: #D8A25E; }
+  .tf-light { --tf-bg: #F1ECE2; --tf-ink: #1F1E1B; --tf-mute: #5E5A52; --tf-accent: #7A5A24; }
+  .tf { background: var(--tf-bg); color: var(--tf-ink); }
+  .tf-skip { position: absolute; left: 16px; top: 16px; z-index: 5; color: var(--tf-ink); background: var(--tf-bg); padding: 10px 14px; clip-path: inset(50%); }
+  .tf-skip:focus { clip-path: none; }
+  .tf-stage { position: sticky; top: 0; height: 100svh; overflow: hidden; }
+  .tf-gl { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  .tf-box { position: absolute; right: max(4vw, 40px); top: 50%; height: min(78svh, 900px); aspect-ratio: 4 / 5; transform: translateY(-50%) scale(calc(1 - 0.12 * var(--tf-frame))); transform-origin: 50% 50%; }
+  .tf-box::before { content: ''; position: absolute; inset: -5%; background: #11161C; opacity: var(--tf-frame); z-index: -1; }
+  .tf-box::after { content: ''; position: absolute; inset: -5%; border: 9px solid var(--tf-frame-c, #24221F); opacity: var(--tf-frame); box-shadow: 0 40px 80px -30px rgba(0,0,0,.65); pointer-events: none; }
+  .tf-art { width: 100%; height: 100%; display: block; }
+  .tf-label { position: absolute; top: calc(105% + 18px); left: -5%; font-size: 0.85rem; color: var(--tf-mute); opacity: var(--tf-frame); }
+  .tf-label-t { font-family: var(--display, serif); font-size: 1.15rem; color: var(--tf-ink); font-style: italic; }
+  .tf-steps { list-style: none; margin: 0; padding: 0; position: absolute; left: max(5vw, 40px); top: 50%; transform: translateY(-50%); width: min(30rem, 36vw); min-height: 16rem; }
+  .tf-step { position: absolute; inset: 0 auto auto 0; opacity: 0; transform: translateY(14px); transition: opacity .5s, transform .5s; pointer-events: none; }
+  .tf-step[data-active] { opacity: 1; transform: none; pointer-events: auto; }
+  .tf-n { font-size: 0.85rem; color: var(--tf-accent); font-variant-numeric: tabular-nums; }
+  .tf h3 { font-family: var(--display, serif); font-weight: 400; font-size: clamp(2rem, 3.4vw, 3.4rem); line-height: 1.04; margin: 10px 0 16px; letter-spacing: -0.01em; }
+  .tf p { color: var(--tf-mute); font-size: 1.1rem; line-height: 1.55; margin: 0; max-width: 34ch; }
+  .tf-play, .tf-cta { margin-top: 24px; display: inline-flex; align-items: center; min-height: 46px; padding: 0 20px; border-radius: 999px; border: 1px solid var(--tf-ink); background: transparent; color: var(--tf-ink); font: inherit; font-size: 0.95rem; cursor: pointer; text-decoration: none; transition: background .2s, color .2s, transform .2s; }
+  .tf-cta { background: var(--tf-ink); color: var(--tf-bg); }
+  .tf-play:hover, .tf-cta:hover { transform: translateY(-1px); }
+  .tf-play[aria-pressed='true'] { background: var(--tf-ink); color: var(--tf-bg); }
+  .tf-progress { position: absolute; left: max(5vw, 40px); bottom: 36px; width: min(30rem, 36vw); height: 1px; background: color-mix(in srgb, var(--tf-ink) 20%, transparent); }
+  .tf-progress i { display: block; height: 100%; background: var(--tf-accent); transform-origin: 0 50%; transform: scaleX(0); }
+  .tf-stills { display: none; list-style: none; margin: 0; padding: 80px max(5vw, 20px); }
+  :global(.tf-static).tf { height: auto; }
+  :global(.tf-static) .tf-stage { display: none; }
+  :global(.tf-static) .tf-stills { display: grid; gap: 64px; }
+  .tf-stills li { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 48px; align-items: center; }
+  .tf-stills canvas { width: 100%; aspect-ratio: 4 / 5; height: auto; max-width: 520px; }
+  .tf-stills canvas.framed { border: 9px solid #24221F; padding: 4%; background: #F7F4EE; box-shadow: 0 30px 60px -30px rgba(0,0,0,.6); }
+  @media (max-width: 760px) {
+    .tf { height: 560vh; }
+    .tf-box { right: auto; left: 50%; top: 9svh; height: auto; width: min(70vw, 46svh); transform: translateX(-50%) scale(calc(1 - 0.1 * var(--tf-frame))); }
+    .tf-label { display: none; }
+    .tf-steps { left: 20px; right: 20px; top: auto; bottom: 64px; transform: none; width: auto; min-height: 15rem; }
+    .tf h3 { font-size: 1.8rem; margin: 6px 0 10px; }
+    .tf p { font-size: 1rem; }
+    .tf-progress { left: 20px; right: 20px; width: auto; bottom: 30px; }
+    .tf-stills li { grid-template-columns: 1fr; gap: 20px; }
+  }
+</style>

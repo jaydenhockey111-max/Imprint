@@ -1,0 +1,29 @@
+---
+import '@fontsource/instrument-serif';
+import '@fontsource-variable/instrument-sans';
+import Transformation from '../components/Transformation.astro';
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Imprint: the signature transformation (prototype)</title>
+  <meta name="description" content="Prototype of Imprint's signature sequence: a recording becomes measurements, then structures, then a finished artwork." />
+  <meta name="robots" content="noindex" /><meta name="theme-color" content="#0E1417" />
+</head>
+<body>
+  <div class="proto-bar" role="note">Signature transformation prototype · <a href="/creative-lab/">Back to the creative lab</a> · <a href="?motion=reduce">See the reduced-motion version</a></div>
+  <header class="intro"><h1>From a recording to an artwork</h1><p>Scroll to follow one voice note through the five stages. Scroll back to reverse it.</p></header>
+  <main><Transformation id="tf" cta="/directions/living-memory/#try" /></main>
+  <footer class="outro"><p>Every particle above is a moment of the recording, carried from the waveform to the spectrum to the lines of the finished piece.</p><a href="/creative-lab/">Back to the creative lab</a></footer>
+</body>
+</html>
+<style is:global>
+  body { margin: 0; background: #0E1417; color: #EDE6D8; font: 400 1.05rem/1.6 'Instrument Sans Variable', system-ui, sans-serif; --display: 'Instrument Serif', Georgia, serif; }
+  .proto-bar { font-size: .8125rem; text-align: center; padding: 6px; background: #000; color: #bbb; } .proto-bar a { color: #fff; }
+  .intro { min-height: 60svh; display: grid; align-content: end; padding: 0 max(5vw, 20px) 64px; }
+  .intro h1 { font-family: var(--display); font-weight: 400; font-size: clamp(2.6rem, 7vw, 6.5rem); line-height: 1; margin: 0; max-width: 14ch; }
+  .intro p { color: #A9A397; margin-top: 18px; }
+  .outro { padding: 120px max(5vw, 20px); color: #A9A397; } .outro a { color: #EDE6D8; }
+  :focus-visible { outline: 2px solid #D8A25E; outline-offset: 3px; }
+</style>

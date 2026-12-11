@@ -1,0 +1,20 @@
+---
+// Static SVG waveform of a sample recording (display only), drawn from precomputed peaks.
+import peaks from '../data/peaks.json';
+interface Props { recording: string; color?: string; height?: number; bars?: number; class?: string; label?: string }
+const { recording, color = 'currentColor', height = 120, bars = 180, class: cls, label } = Astro.props;
+const src = (peaks as Record<string, number[]>)[recording];
+const step = src.length / bars;
+const vals = Array.from({ length: bars }, (_, i) => {
+  let m = 0;
+  for (let k = Math.floor(i * step); k < Math.floor((i + 1) * step); k++) m = Math.max(m, src[k]);
+  return m;
+});
+const W = bars * 4;
+---
+<svg class={cls} viewBox={`0 0 ${W} ${height}`} preserveAspectRatio="none" role="img" aria-label={label ?? `Waveform of the ${recording} sample recording`}>
+  {vals.map((v, i) => {
+    const h = Math.max(1.5, v * (height - 4));
+    return <rect x={i * 4 + 0.75} y={(height - h) / 2} width="2.5" height={h} rx="1.25" fill={color} />;
+  })}
+</svg>

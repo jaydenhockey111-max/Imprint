@@ -1,0 +1,315 @@
+---
+// Direction C — The Future Artifact. An experimental studio: sculptural WebGL, specimen-plate data, precise type.
+import '@fontsource-variable/bricolage-grotesque';
+import '@fontsource-variable/geist';
+import features from '../../data/features.json';
+import { RECORDINGS } from '../../data/recordings.ts';
+const F = features as any;
+const spec = RECORDINGS.map((r) => {
+  const f = F[r.id];
+  return {
+    ...r,
+    dur: f.duration.toFixed(1),
+    tempo: f.tempo ? `${f.tempo}` : '—',
+    loud: Math.round(f.loudness * 100),
+    bright: Math.round(f.centroid * 100),
+    onsets: f.onsets.length,
+  };
+});
+const g = spec.find((s) => s.id === 'groove')!;
+---
+<!doctype html>
+<html lang="en" data-direction="future-artifact">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Imprint: sculptures cast from your recordings (Direction C prototype)</title>
+  <meta name="description" content="Imprint casts a recording into an original generative sculpture and print, computed in your browser. Prototype C, The Future Artifact." />
+  <meta name="robots" content="noindex" />
+  <meta name="theme-color" content="#DCDDD8" />
+  <link rel="preload" as="image" href="/art/matter-groove-mineral-hero-sm.webp" fetchpriority="high" />
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="proto-bar" role="note">Prototype C of three · <a href="/creative-lab/">Back to the creative lab</a></div>
+  <header class="nav">
+    <a class="mark" href="#top" aria-label="Imprint, top of page">imprint<span aria-hidden="true">/</span></a>
+    <nav aria-label="Sections"><a href="#specimens">Specimens</a><a href="#read">Read the object</a><a href="#try">Studio</a></nav>
+    <a class="btn btn-solid small" href="#try">Create your imprint</a>
+  </header>
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="hero-copy">
+        <h1>Sculptures and prints cast from your recordings</h1>
+        <p class="lede">Imprint measures a sound in your browser and computes an object from it. Loudness sets the width, pulse sets the twist, bright tones pleat the surface.</p>
+        <div class="actions">
+          <a class="btn btn-solid" href="#try">Create your imprint</a>
+          <a class="btn btn-line" href="#read">Read the object</a>
+        </div>
+        <p class="fact">One recording, one object. Same input, same object, every time.</p>
+      </div>
+      <div class="viewer" tabindex="0" aria-label="Interactive sculpture computed from the drum groove sample. Drag or use the arrow keys to turn it." data-viewer>
+        <img class="poster" src="/art/matter-groove-mineral-hero-sm.webp" alt="" width="800" height="1000" />
+        <canvas></canvas>
+        <dl class="plate" aria-live="polite">
+          <div><dt>Specimen</dt><dd data-plate-id>7beee70d9418</dd></div>
+          <div><dt>Source</dt><dd data-plate-src>{g.title}</dd></div>
+          <div><dt>Length</dt><dd data-plate-dur>{g.dur} s</dd></div>
+          <div><dt>Pulse</dt><dd data-plate-tempo>{g.tempo} BPM</dd></div>
+        </dl>
+        <button type="button" class="turn" data-turn aria-pressed="true">Pause turning</button>
+      </div>
+    </section>
+
+    <section class="specimens" id="specimens" aria-labelledby="spec-h">
+      <div class="sec-head"><h2 id="spec-h">Six recordings, six objects</h2><p>Same seed, same material. Only the sound changes. Select one to load it into the viewer above.</p></div>
+      <ol class="shelf">
+        {spec.map((s) => (
+          <li>
+            <button type="button" class="specimen" data-load={s.id} aria-label={`Load the ${s.title} sculpture into the viewer`}>
+              <img src={`/art/matter-${s.id}-mineral-sm.webp`} width="500" height="625" loading="lazy" alt="" />
+              <span class="s-t">{s.title}</span>
+              <span class="s-d"><span>{s.dur} s</span><span>{s.tempo === '—' ? 'no steady pulse' : `${s.tempo} BPM`}</span><span>brightness {s.bright}</span></span>
+            </button>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <section class="read" id="read" aria-labelledby="read-h">
+      <div class="read-img"><img src="/art/matter-groove-mineral-hero-sm.webp" width="800" height="1000" loading="lazy" alt="The drum groove sculpture: a brushed-steel ribbon looping and twisting above a pale grey floor" /></div>
+      <div class="read-copy">
+        <h2 id="read-h">How to read the object</h2>
+        <dl class="map">
+          <div><dt>Width</dt><dd>Loudness. The ribbon swells through loud passages and narrows to a blade in quiet ones.</dd></div>
+          <div><dt>Twist</dt><dd>A steady pulse turns the ribbon at its tempo; shifts in brightness add or release twist.</dd></div>
+          <div><dt>Pleats</dt><dd>Energy in the high frequencies. Bright sounds fold more, finer pleats.</dd></div>
+          <div><dt>Path</dt><dd>The balance of low and middle frequencies sets how far the loop reaches and folds back.</dd></div>
+          <div><dt>Gesture</dt><dd>The seed sets where the loop begins and the camera angle. It never decides what is loud.</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="three" aria-labelledby="three-h">
+      <div class="sec-head"><h2 id="three-h">One recording, three engines</h2><p>The drum groove sample, cast as an object, drawn as currents and set as a halftone score.</p></div>
+      <div class="plates">
+        <figure><img src="/art/matter-groove-mineral-sm.webp" width="500" height="625" loading="lazy" alt="Matter: steel ribbon sculpture" /><figcaption>Matter</figcaption></figure>
+        <figure><img src="/art/flow-groove-mineral-sm.webp" width="500" height="625" loading="lazy" alt="Flow: dense graphite lines with blue accents where the strongest hits fall" /><figcaption>Flow</figcaption></figure>
+        <figure><img src="/art/echo-groove-mineral-sm.webp" width="500" height="625" loading="lazy" alt="Echo: black halftone dots in rings, set to the beat" /><figcaption>Echo</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="try" id="try" aria-labelledby="try-h">
+      <div data-studio data-family="matter" data-recording="groove" data-palette="mineral" data-seed="6" class="studio">
+        <div class="panel">
+          <h2 id="try-h">Studio preview</h2>
+          <p class="intro">Real engines, running on this device. Six synthesized samples stand in for your own recording.</p>
+          <fieldset><legend>Input</legend><div class="seg">{RECORDINGS.map((r) => <button type="button" data-set-recording={r.id} aria-pressed="false">{r.title}</button>)}</div></fieldset>
+          <fieldset><legend>Engine</legend><div class="seg">
+            <button type="button" data-set-family="matter" aria-pressed="true">Matter</button>
+            <button type="button" data-set-family="flow" aria-pressed="false">Flow</button>
+            <button type="button" data-set-family="echo" aria-pressed="false">Echo</button>
+          </div></fieldset>
+          <fieldset><legend>Material</legend><div class="seg">
+            <button type="button" data-set-palette="mineral" aria-pressed="true">Steel</button>
+            <button type="button" data-set-palette="bone" aria-pressed="false">Porcelain</button>
+            <button type="button" data-set-palette="ember" aria-pressed="false">Bronze</button>
+            <button type="button" data-set-palette="oxblood" aria-pressed="false">Oxblood</button>
+            <button type="button" data-set-palette="celadon" aria-pressed="false">Celadon</button>
+          </div></fieldset>
+          <div class="row">
+            <button type="button" class="btn btn-line small" data-shuffle>New seed</button>
+            <button type="button" class="btn btn-line small" data-play aria-pressed="false">Play input</button>
+            <button type="button" class="btn btn-solid small" data-download>Export preview</button>
+          </div>
+          <audio data-studio-audio preload="none"></audio>
+          <dl class="readout"><div><dt>Seed</dt><dd data-studio-seed></dd></div><div><dt>Code</dt><dd><output data-studio-id>…</output></dd></div></dl>
+          <p class="meta"><span data-studio-desc></span> <span data-studio-status role="status"></span></p>
+        </div>
+        <div class="stage"><canvas data-studio-canvas aria-label="Live artwork preview"></canvas></div>
+      </div>
+    </section>
+
+    <section class="spec-foot" aria-labelledby="fmt-h">
+      <h2 id="fmt-h">Formats and privacy</h2>
+      <dl class="fmt">
+        <div><dt>Preview</dt><dd>Free, rendered on your device.</dd></div>
+        <div><dt>Digital edition</dt><dd>Print-ready file, up to 4800 × 6000 px, plus its recreation code. Not on sale yet.</dd></div>
+        <div><dt>Print</dt><dd>Archival print. Not available yet.</dd></div>
+        <div><dt>Audio</dt><dd>Decoded and measured in your browser. Never uploaded, never stored.</dd></div>
+      </dl>
+    </section>
+  </main>
+  <footer class="close">
+    <p class="close-line">Every memory has a shape.</p>
+    <a class="btn btn-solid" href="#try">Create your imprint</a>
+    <p class="foot">Prototype for review. Fonts: Bricolage Grotesque and Geist (SIL Open Font License). Every image on this page was computed by Imprint's engines from synthesized sample recordings.</p>
+  </footer>
+
+  <script>
+    import { mountStudios } from '../../scripts/studio-lite.ts';
+    import { RECORDINGS } from '../../data/recordings.ts';
+    import { FEATURES } from '../../scripts/art.ts';
+    import { gsap } from 'gsap';
+    mountStudios();
+    const host = document.querySelector<HTMLElement>('[data-viewer]')!;
+    const q = (s: string) => host.querySelector<HTMLElement>(s)!;
+    const start = async () => {
+      const { mountSculpture } = await import('../../scripts/sculpture.ts');
+      const h = mountSculpture(host, {
+        recording: 'groove', seed: '6', palette: 'mineral',
+        onChange: (id, rec) => {
+          const f = FEATURES[rec];
+          q('[data-plate-id]').textContent = id;
+          q('[data-plate-src]').textContent = RECORDINGS.find((r) => r.id === rec)!.title;
+          q('[data-plate-dur]').textContent = f.duration.toFixed(1) + ' s';
+          q('[data-plate-tempo]').textContent = f.tempo ? f.tempo + ' BPM' : 'none detected';
+        },
+      });
+      if (!h) return;
+      const turn = q('[data-turn]');
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { turn.setAttribute('aria-pressed', 'false'); turn.textContent = 'Turn slowly'; }
+      turn.addEventListener('click', () => { const on = h.toggle(); turn.setAttribute('aria-pressed', String(on)); turn.textContent = on ? 'Pause turning' : 'Turn slowly'; });
+      document.querySelectorAll<HTMLButtonElement>('[data-load]').forEach((b) => b.addEventListener('click', () => {
+        h.set(b.dataset.load!);
+        host.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' });
+      }));
+    };
+    if (document.readyState === 'complete') start(); else addEventListener('load', start);
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      gsap.from('.hero-copy > *', { y: 20, autoAlpha: 0, duration: 0.9, stagger: 0.07, ease: 'power3.out' });
+      gsap.from('.plate > div', { autoAlpha: 0, x: 12, duration: 0.6, stagger: 0.06, delay: 0.6, ease: 'power2.out' });
+    }
+  </script>
+</body>
+</html>
+
+<style is:global>
+  :root { --stone: #DCDDD8; --panel: #E8E9E5; --carbon: #0D0E0E; --graphite: #4A4C4F; --rule: #B9BBB6; --cobalt: #1F3FD1;
+    --display: 'Bricolage Grotesque Variable', system-ui, sans-serif; --sans: 'Geist Variable', system-ui, sans-serif; --pad: clamp(20px, 4vw, 56px); }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--stone); color: var(--carbon); font: 400 1rem/1.55 var(--sans); -webkit-font-smoothing: antialiased; }
+  img, canvas { display: block; max-width: 100%; }
+  .skip { position: absolute; left: 12px; top: -60px; background: var(--carbon); color: var(--stone); padding: 10px 14px; z-index: 20; }
+  .skip:focus { top: 12px; }
+  :focus-visible { outline: 2px solid var(--cobalt); outline-offset: 3px; }
+  .proto-bar { font-size: .8125rem; text-align: center; padding: 6px; background: var(--carbon); color: #c9cac5; } .proto-bar a { color: #fff; }
+  h1, h2 { font-family: var(--display); margin: 0; font-weight: 600; letter-spacing: -0.035em; font-variation-settings: 'wdth' 82; }
+  h2 { font-size: clamp(2rem, 4vw, 3.6rem); line-height: .98; max-width: 14ch; }
+  p { margin: 0; }
+  .nav { display: grid; grid-template-columns: 1fr auto auto; gap: 32px; align-items: center; padding: 16px var(--pad); border-bottom: 1px solid var(--rule); }
+  .mark { font-family: var(--display); font-weight: 700; font-size: 1.5rem; letter-spacing: -0.04em; color: var(--carbon); text-decoration: none; }
+  .mark span { color: var(--cobalt); }
+  .nav nav { display: flex; gap: 26px; }
+  .nav nav a { color: var(--carbon); text-decoration: none; font-size: .92rem; padding: 10px 0; background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size .25s; }
+  .nav nav a:hover { background-size: 100% 1px; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 22px; border-radius: 6px; font: 500 .95rem/1 var(--sans); text-decoration: none; cursor: pointer; border: 1px solid var(--carbon); transition: transform .15s, background .2s, color .2s; }
+  .btn.small { min-height: 44px; padding: 0 16px; font-size: .88rem; }
+  .btn-solid { background: var(--carbon); color: var(--stone); }
+  .btn-solid:hover { background: var(--cobalt); border-color: var(--cobalt); color: #fff; transform: translateY(-1px); }
+  .btn-line { background: transparent; color: var(--carbon); }
+  .btn-line:hover { background: var(--carbon); color: var(--stone); transform: translateY(-1px); }
+  .btn:active { transform: translateY(1px); }
+
+  .hero { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); min-height: calc(100svh - 108px); border-bottom: 1px solid var(--rule); }
+  .hero-copy { padding: clamp(40px, 8vh, 96px) var(--pad); display: flex; flex-direction: column; justify-content: flex-end; border-right: 1px solid var(--rule); }
+  h1 { font-size: clamp(3rem, 6vw, 6.2rem); line-height: .9; max-width: 9ch; font-variation-settings: 'wdth' 75; letter-spacing: -0.045em; }
+  .lede { margin-top: 28px; font-size: 1.12rem; color: var(--graphite); max-width: 40ch; }
+  .actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 30px; }
+  .fact { margin-top: 22px; font-size: .92rem; color: var(--cobalt); }
+  .viewer { position: relative; overflow: hidden; cursor: grab; touch-action: pan-y; min-height: 520px; }
+  .viewer:active { cursor: grabbing; }
+  .viewer .poster, .viewer canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .viewer canvas { opacity: 0; transition: opacity .5s; }
+  .viewer.live canvas { opacity: 1; }
+  .viewer.no-gl canvas { display: none; }
+  .plate { position: absolute; left: 24px; bottom: 24px; margin: 0; display: grid; grid-template-columns: auto auto; gap: 4px 22px; background: rgba(232,233,229,.86); padding: 14px 18px; border: 1px solid var(--rule); font-size: .82rem; }
+  .plate div { display: contents; }
+  .plate dt { color: var(--graphite); }
+  .plate dd { margin: 0; font-variant-numeric: tabular-nums; font-weight: 500; }
+  .turn { position: absolute; right: 24px; bottom: 24px; min-height: 44px; padding: 0 14px; border-radius: 6px; border: 1px solid var(--rule); background: rgba(232,233,229,.86); font: 500 .85rem var(--sans); cursor: pointer; }
+  .turn:hover { border-color: var(--carbon); }
+
+  .sec-head { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 24px; padding: 0 var(--pad); align-items: end; }
+  .sec-head p { color: var(--graphite); max-width: 46ch; }
+  .specimens { padding: 110px 0; border-bottom: 1px solid var(--rule); }
+  .shelf { list-style: none; padding: 0 var(--pad); margin: 56px 0 0; display: grid; grid-template-columns: repeat(6, 1fr); gap: 0; border-top: 1px solid var(--rule); }
+  .shelf li + li { border-left: 1px solid var(--rule); }
+  .specimen { all: unset; box-sizing: border-box; display: grid; gap: 6px; padding: 16px 14px 20px; cursor: pointer; width: 100%; transition: background .2s; }
+  .specimen:hover { background: var(--panel); }
+  .specimen:focus-visible { outline: 2px solid var(--cobalt); outline-offset: -2px; }
+  .specimen img { aspect-ratio: 4 / 5; width: 100%; height: auto; object-fit: cover; transition: transform .4s; }
+  .specimen:hover img { transform: scale(1.03); }
+  .s-t { font-family: var(--display); font-weight: 600; font-size: 1.15rem; letter-spacing: -0.02em; margin-top: 8px; }
+  .s-d { display: grid; font-size: .8rem; color: var(--graphite); font-variant-numeric: tabular-nums; }
+
+  .read { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); border-bottom: 1px solid var(--rule); }
+  .read-img { border-right: 1px solid var(--rule); }
+  .read-img img { width: 100%; height: 100%; object-fit: cover; aspect-ratio: 4 / 5; }
+  .read-copy { padding: 110px var(--pad); }
+  .map { margin: 48px 0 0; display: grid; gap: 0; }
+  .map div { display: grid; grid-template-columns: 8rem 1fr; gap: 16px; padding: 18px 0; border-top: 1px solid var(--rule); }
+  .map dt { font-family: var(--display); font-weight: 600; font-size: 1.2rem; letter-spacing: -0.02em; }
+  .map dd { margin: 0; color: var(--graphite); max-width: 42ch; }
+
+  .three { padding: 110px 0; border-bottom: 1px solid var(--rule); }
+  .plates { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; padding: 0 var(--pad); margin-top: 56px; }
+  .plates figure { margin: 0; }
+  .plates img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; outline: 1px solid var(--rule); }
+  .plates figcaption { margin-top: 12px; font-family: var(--display); font-weight: 600; font-size: 1.2rem; }
+
+  .try { padding: 110px 0; border-bottom: 1px solid var(--rule); }
+  .studio { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 48px; padding: 0 var(--pad); align-items: start; }
+  .intro { color: var(--graphite); margin: 16px 0 28px; max-width: 40ch; }
+  fieldset { border: 0; padding: 0; margin: 0 0 20px; }
+  legend { font-size: .8rem; color: var(--graphite); margin-bottom: 8px; }
+  .seg { display: flex; flex-wrap: wrap; gap: 6px; }
+  .seg button { min-height: 44px; padding: 0 14px; border-radius: 6px; border: 1px solid var(--rule); background: var(--panel); color: var(--carbon); font: 500 .88rem var(--sans); cursor: pointer; transition: border-color .15s, background .15s; }
+  .seg button:hover { border-color: var(--carbon); }
+  .seg button[aria-pressed='true'] { background: var(--carbon); color: var(--stone); border-color: var(--carbon); }
+  .row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 6px; }
+  .readout { display: grid; grid-template-columns: auto 1fr; gap: 4px 18px; margin: 22px 0 0; font-size: .88rem; }
+  .readout div { display: contents; }
+  .readout dt { color: var(--graphite); }
+  .readout dd { margin: 0; font-variant-numeric: tabular-nums; }
+  .meta { margin-top: 12px; font-size: .85rem; color: var(--graphite); }
+  .stage canvas { width: 100%; aspect-ratio: 4 / 5; height: auto; outline: 1px solid var(--rule); }
+
+  .spec-foot { padding: 110px var(--pad); border-bottom: 1px solid var(--rule); }
+  .fmt { display: grid; grid-template-columns: repeat(4, 1fr); margin: 48px 0 0; border-top: 1px solid var(--rule); }
+  .fmt div { padding: 18px 18px 0 0; }
+  .fmt div + div { padding-left: 18px; border-left: 1px solid var(--rule); }
+  .fmt dt { font-family: var(--display); font-weight: 600; font-size: 1.2rem; }
+  .fmt dd { margin: 8px 0 0; color: var(--graphite); }
+  .close { padding: 120px var(--pad) 48px; }
+  .close-line { font-family: var(--display); font-weight: 700; font-size: clamp(3rem, 10vw, 10rem); line-height: .86; letter-spacing: -0.05em; font-variation-settings: 'wdth' 75; margin-bottom: 40px; max-width: 12ch; }
+  .foot { margin-top: 90px; font-size: .8rem; color: var(--graphite); max-width: 80ch; }
+
+  @media (max-width: 1000px) {
+    .shelf { grid-template-columns: repeat(3, 1fr); }
+    .shelf li:nth-child(4) { border-left: 0; }
+    .shelf li:nth-child(n+4) { border-top: 1px solid var(--rule); }
+  }
+  @media (max-width: 860px) {
+    .nav { grid-template-columns: 1fr auto; } .nav nav { display: none; }
+    .hero { grid-template-columns: 1fr; }
+    .hero-copy { border-right: 0; order: 1; padding-top: 40px; }
+    .viewer { order: 0; height: 58svh; min-height: 360px; border-bottom: 1px solid var(--rule); }
+    h1 { font-size: clamp(2.8rem, 13vw, 4.2rem); }
+    .actions .btn { flex: 1 1 100%; }
+    .sec-head { grid-template-columns: 1fr; }
+    .shelf { grid-template-columns: repeat(2, 1fr); }
+    .shelf li:nth-child(odd) { border-left: 0; }
+    .shelf li:nth-child(4) { border-left: 1px solid var(--rule); }
+    .shelf li:nth-child(n+3) { border-top: 1px solid var(--rule); }
+    .read { grid-template-columns: 1fr; } .read-img { border-right: 0; }
+    .read-copy { padding: 72px var(--pad); }
+    .map div { grid-template-columns: 1fr; gap: 4px; }
+    .plates { grid-template-columns: 1fr; }
+    .studio { grid-template-columns: 1fr; } .stage { order: -1; }
+    .fmt { grid-template-columns: 1fr 1fr; } .fmt div:nth-child(3) { border-left: 0; padding-left: 0; }
+    .specimens, .three, .try { padding: 80px 0; }
+    .plate { left: 12px; bottom: 12px; font-size: .75rem; padding: 10px 12px; }
+    .turn { right: 12px; bottom: 12px; }
+  }
+</style>

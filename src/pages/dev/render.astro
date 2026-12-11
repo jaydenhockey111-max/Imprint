@@ -1,0 +1,39 @@
+---
+// Internal rendering harness used by tools/render-sheets.mjs (headless). Not linked from any page.
+---
+<html lang="en"><head><meta charset="utf-8"><title>Render harness</title><meta name="robots" content="noindex"></head>
+<body style="margin:0;background:#888">
+<canvas id="c"></canvas>
+<script>
+  import features from '../../data/features.json';
+  import { makeConfig, renderArtwork } from '../../render/artwork.ts';
+  import { serialize, artworkId } from '../../engine/config.ts';
+  import { analyzeSamples } from '../../engine/features/analyze.ts';
+  const canvas = document.getElementById('c') as HTMLCanvasElement;
+  (window as any).ImprintRender = {
+    features,
+    async render(job: any) {
+      const f = job.features ?? (features as any)[job.recording];
+      const cfg = makeConfig(job.family, f, String(job.seed), job.palette, job.params ?? {});
+      const res = await renderArtwork(cfg, canvas, job.width, job.height, { progress: job.progress, tiled: job.tiled });
+      const url = job.noImage ? null : canvas.toDataURL('image/png');
+      // pixel hash for determinism checks
+      const data = canvas.getContext('2d')!.getImageData(0, 0, canvas.width, canvas.height).data;
+      let h = 2166136261 >>> 0;
+      for (let i = 0; i < data.length; i += 7) { h ^= data[i]; h = Math.imul(h, 16777619) >>> 0; }
+      return { url, ms: res.ms, stats: res.stats, id: artworkId(res.config), config: serialize(res.config).length, pixelHash: h.toString(16) };
+    },
+    async analyzeUrl(url: string) {
+      const buf = await (await fetch(url)).arrayBuffer();
+      const ac = new OfflineAudioContext(1, 1, 22050);
+      const decoded = await ac.decodeAudioData(buf);
+      const len = Math.ceil(decoded.duration * 22050);
+      const off = new OfflineAudioContext(1, len, 22050);
+      const src = off.createBufferSource(); src.buffer = decoded; src.connect(off.destination); src.start();
+      const mono = await off.startRendering();
+      return analyzeSamples(mono.getChannelData(0), 22050);
+    },
+  };
+  (window as any).__ready = true;
+</script>
+</body></html>
