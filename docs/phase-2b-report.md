@@ -1,6 +1,6 @@
 # Imprint Phase 2B report: meaning, originality and creative experience
 
-Branch `claude/vibrant-wright-vvktsi`, fast-forwarded to the Phase 2A commit `5132de6` (the latest descendant on any branch; Impeccable was not in it, so it is vendored here). Date 2026-12-11. **Status: complete, awaiting founder approval.** Monetization, customer acquisition and the next phase have not started.
+Branch `claude/vibrant-wright-vvktsi`, fast-forwarded to the Phase 2A commit `5132de6` (the latest descendant on any branch; Impeccable was not in it, so it is vendored here). Date 2026-12-11. **Status: provisionally approved, pending independent QA and founder visual review.** Privacy follow-ups P1–P3 are described in `docs/PROJECT_STATUS.md`; where this report says links or metadata carry the word or date, P2/P3 supersede it. Monetization, customer acquisition and the next phase have not started.
 
 ## Run it
 

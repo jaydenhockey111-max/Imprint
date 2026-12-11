@@ -46,8 +46,11 @@ describe('personal inputs', () => {
   it('are recorded in the provenance and the artwork ID', () => {
     const p = P({ personal: { words: 'juniper', date: '2025-06-14' } });
     const cfg = toConfig(p);
-    expect(cfg.source).toMatchObject({ kind: 'composed', words: 'juniper', date: '2025-06-14' });
+    // the config records which kinds of input shaped it, never the word or the date
+    expect(cfg.source).toEqual({ kind: 'composed', mood: 'serene', composeVersion: 1, inputs: ['date', 'word'] });
+    expect(JSON.stringify(cfg)).not.toMatch(/juniper|2025|06-14/);
     expect(artworkId(cfg)).not.toBe(artworkId(toConfig(P())));
+    expect(artworkId(cfg)).not.toBe(artworkId(toConfig(P({ personal: { words: 'rosa', date: '2025-06-14' } }))));
     expect(provenanceLabel(p)).toBe('Composed · Serene · the date 14.06.2025 · the word “juniper” · not made from audio');
   });
   it('produce honest scores', () => {
@@ -97,7 +100,7 @@ describe('wallpaper text', () => {
     expect(link).not.toContain('for M.');
     const back = await decodeRecipe(link);
     expect(back.words!.text).toBe('');
-    expect(back.personal).toEqual({ date: '2019-09-21' });
+    expect(back.personal).toEqual({});
     expect(back.medium).toBe('echo');
     // the composition is the same, so the link reproduces the same artwork ID
     expect(artworkId(toConfig(back))).toBe(artworkId(toConfig(p)));
@@ -133,5 +136,58 @@ describe('PNG metadata', () => {
     expect(data.subarray(0, 11).toString()).toBe('Description');
     expect([...data.subarray(11, 16)]).toEqual([0, 0, 0, 0, 0]);
     expect(data.subarray(16).toString('utf8')).toBe('Composed · the word “juniper”');
+  });
+});
+
+async function rawRecipe(link: string) {
+  const b = atob(link.slice(3).replace(/-/g, '+').replace(/_/g, '/'));
+  const out = new Response(new Blob([Uint8Array.from(b, (c) => c.charCodeAt(0))]).stream().pipeThrough(new DecompressionStream('deflate-raw')));
+  return await out.text();
+}
+
+describe('private links (founder decision 2)', () => {
+  const mine = P({ medium: 'flow', personal: { words: 'juniper', date: '2025-06-14', intensity: 0.7 } });
+
+  it('by default carry the derived shape, not the word or date, and reproduce the same piece', async () => {
+    const link = await encodeRecipe(mine);
+    const raw = await rawRecipe(link);
+    expect(raw).not.toMatch(/juniper|2025|06-14|14\.06/);
+    const back = await decodeRecipe(link);
+    expect(back.personal).toEqual({ intensity: 0.7 });
+    expect(back.sealed?.inputs).toEqual(['date', 'word']);
+    expect(artworkId(toConfig(back))).toBe(artworkId(toConfig(mine)));
+    expect(toConfig(back).features).toEqual(toConfig(mine).features);
+    for (const m of ['echo', 'matter'] as const) expect(artworkId(toConfig({ ...back, medium: m }))).toBe(artworkId(toConfig({ ...mine, medium: m })));
+  });
+  it('say honestly that a private input shaped the piece', async () => {
+    const back = await decodeRecipe(await encodeRecipe(mine));
+    expect(provenanceLabel(back)).toBe('Composed · Serene · a date and a word, kept private by its maker · not made from audio');
+    expect(provenanceLabel(mine, undefined, { private: true })).toBe('Composed · Serene · a date and a word · not made from audio');
+    expect(scoresOf(back, toConfig(back).features).map((s) => s.kind)).toEqual(['feeling']);
+  });
+  it('keep the seal when re-shared, and drop it for the visitor\'s own word', async () => {
+    const back = await decodeRecipe(await encodeRecipe(mine));
+    const again = await decodeRecipe(await encodeRecipe({ ...back, palette: 'indigo' }));
+    expect(again.sealed).toBeTruthy();
+    expect(toConfig(again).features).toEqual(toConfig(mine).features);
+    // a project carrying its own word ignores a seal (a hand-made link cannot mix them)
+    const mixed = sanitizeProject({ ...back, personal: { words: 'rosa' } });
+    expect(mixed.sealed).toBeUndefined();
+    expect(sanitizeProject({ ...back, sealed: { ...back.sealed, inputs: ['name'] } }).sealed).toBeUndefined();
+  });
+  it('include the word and date only when the maker chooses to', async () => {
+    const link = await encodeRecipe(mine, { includePersonal: true });
+    expect(await rawRecipe(link)).toMatch(/juniper/);
+    const back = await decodeRecipe(link);
+    expect(back.personal).toEqual(mine.personal);
+    expect(back.sealed).toBeUndefined();
+    expect(artworkId(toConfig(back))).toBe(artworkId(toConfig(mine)));
+  });
+  it('leave plain moods and sound pieces as they were', async () => {
+    const plain = P();
+    expect(toConfig(plain).features).toEqual(composeFeatures('serene', '1407-1'));
+    const back = await decodeRecipe(await encodeRecipe(plain));
+    expect(back.sealed).toBeUndefined();
+    expect(artworkId(toConfig(back))).toBe(artworkId(toConfig(plain)));
   });
 });

@@ -8,7 +8,7 @@ The full master specification is [`imprint-context.md`](./imprint-context.md). R
 
 - Phases 0, 1, 1.5 and 1.75 (music-first repositioning) are done. Read `docs/phase-1.75-repositioning.md` and `docs/roadmap.md` before product work. Earlier reports and the pre-repositioning spec (`docs/history/`) are historical records: don't rewrite them.
 - Phase 1 (creative exploration) and Phase 1.5 (creative refinement) are done; see `docs/phase-1-report.md` and `docs/phase-1.5-report.md`. Phase 2 has not started.
-- Phases 1, 1.5, 1.75 and 2A (core creation studio, `/studio/`) are done; Phase 2B (meaning, originality, creative experience) is built and awaiting founder approval. Current state and founder decisions: `docs/PROJECT_STATUS.md`.
+- Phases 1, 1.5, 1.75 and 2A (core creation studio, `/studio/`) are done; Phase 2B (meaning, originality, creative experience) is provisionally approved, pending independent QA and founder visual review. Current state and founder decisions: `docs/PROJECT_STATUS.md`.
 - **No implementation starts without explicit owner approval** of the roadmap phase being started. The owner directs scope; never silently change it.
 
 ## Non-negotiable rules

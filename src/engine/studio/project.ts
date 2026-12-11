@@ -1,10 +1,10 @@
 // A Studio project: the person's choices. `toConfig` turns it into the canonical ImprintConfig.
 // Pure TypeScript (no DOM) so it runs in Node tests and in the browser.
 
-import type { ImprintConfig, Source } from '../config.ts';
+import type { ImprintConfig, PersonalKind, Source } from '../config.ts';
 import type { AudioFeatures } from '../features/analyze.ts';
 import type { FlowGesture, FlowStyle } from '../families/flow2.ts';
-import { COMPOSE_VERSION, composeFeatures, dateDigits, getMood, hasPersonal, MOODS, wordNotes, type Personal } from './moods.ts';
+import { COMPOSE_VERSION, composeFeatures, dateDigits, getMood, MOODS, wordNotes, type Personal } from './moods.ts';
 import { FORMATS, getFormat, type FormatId } from './formats.ts';
 import { PALETTES } from '../palettes.ts';
 
@@ -58,7 +58,25 @@ export interface Project {
   personal?: Personal;
   /** Optional text on wallpapers; a separate thing from the poster plate. */
   words?: Inscription;
+  /**
+   * A piece opened from a link whose maker kept their word or date private: the derived, quantized features
+   * stand in for the inputs, so the composition reproduces without the word or date being in the link.
+   */
+  sealed?: Sealed;
 }
+
+export interface Sealed { features: AudioFeatures; inputs: PersonalKind[] }
+
+/** Which private inputs shaped a composed piece: from its personal inputs, or from a sealed link. */
+export function personalKinds(p: Project): PersonalKind[] {
+  if (p.mode !== 'compose') return [];
+  const x = p.personal ?? {};
+  const k: PersonalKind[] = [];
+  if (dateDigits(x.date).length) k.push('date');
+  if (x.words && wordNotes(x.words).some((n) => n !== null)) k.push('word');
+  return k.length ? k : (p.sealed?.inputs ?? []);
+}
+const kindsPhrase = (k: PersonalKind[]) => k.map((x) => `a ${x}`).join(' and ');
 
 export const NO_INSCRIPTION: Inscription = { show: false, text: '', kind: 'phrase', place: 'low' };
 
@@ -115,6 +133,10 @@ export function sanitizeProject(x: any): Project {
       place: oneOf(x.words?.place, ['low', 'high', 'corner'] as const, 'low'),
     },
   };
+  if (p.mode === 'compose' && isFeatures(x.sealed?.features) && !personalKinds(p).length) {
+    const inputs = (['date', 'word'] as const).filter((k) => Array.isArray(x.sealed.inputs) && x.sealed.inputs.includes(k));
+    if (inputs.length) p.sealed = { features: quantizeFeatures(x.sealed.features), inputs };
+  }
   if (p.mode === 'audio' && isFeatures(x.audio?.features)) {
     p.audio = {
       kind: oneOf(x.audio.kind, ['file', 'mic', 'demo'] as const, 'file'),
@@ -154,10 +176,16 @@ export function quantizeFeatures(f: AudioFeatures): AudioFeatures {
 
 /** Composed features are cached: they are a pure function of (mood, seed). */
 const composedCache = new Map<string, AudioFeatures>();
+function personalKindsOf(x?: Personal) { return personalKinds({ mode: 'compose', personal: x } as Project); }
 function composed(mood: string, seed: string, personal?: Personal) {
   const k = mood + '|' + seed + '|' + JSON.stringify(personal ?? {});
   let f = composedCache.get(k);
-  if (!f) { f = composeFeatures(mood, seed, personal); composedCache.set(k, f); if (composedCache.size > 64) composedCache.delete(composedCache.keys().next().value!); }
+  if (!f) {
+    f = composeFeatures(mood, seed, personal);
+    // A word or date can be kept out of links, so its features must be able to travel instead: quantize them
+    // exactly as a link stores them. (Plain moods are recomputed from mood and seed and stay as in Phase 2A.)
+    if (personalKindsOf(personal).length) f = quantizeFeatures(f);
+    composedCache.set(k, f); if (composedCache.size > 64) composedCache.delete(composedCache.keys().next().value!); }
   return f;
 }
 
@@ -169,12 +197,11 @@ export function projectSource(p: Project): Source {
     return s;
   }
   const src: Source = { kind: 'composed', mood: p.mood, composeVersion: COMPOSE_VERSION };
-  if (hasPersonal(p.personal)) {
-    const x = p.personal!;
-    if (x.intensity !== undefined && Math.abs(x.intensity - 0.5) > 1e-3) src.intensity = x.intensity;
-    if (dateDigits(x.date).length) src.date = x.date;
-    if (x.words && wordNotes(x.words).some((n) => n !== null)) src.words = x.words;
-  }
+  const x = p.personal ?? {};
+  if (x.intensity !== undefined && Math.abs(x.intensity - 0.5) > 1e-3) src.intensity = x.intensity;
+  // Only the kinds of input are recorded, never the word or date, so the ID and the file don't carry them.
+  const kinds = personalKinds(p);
+  if (kinds.length) src.inputs = kinds;
   return src;
 }
 
@@ -197,7 +224,9 @@ export function toConfig(p: Project, seedOverride?: string): ImprintConfig {
   const seed = seedOverride ?? p.seed;
   const fmt = getFormat(p.format);
   const region = p.plate.show && fmt.plateRegion && fmt.id === 'poster' ? fmt.plateRegion : roomForWords(fmt.id, fmt.region, p.words);
-  const features = p.mode === 'audio' && p.audio ? p.audio.features : composed(p.mood, seed, p.personal);
+  const features = p.mode === 'audio' && p.audio ? p.audio.features
+    : p.sealed && !personalKindsOf(p.personal).length ? p.sealed.features
+    : composed(p.mood, seed, p.personal);
   const medium = p.medium ?? 'flow';
   const r3 = (x: number) => Math.round(x * 1000) / 1000;
   if (medium === 'echo') {
@@ -241,7 +270,7 @@ export function toConfig(p: Project, seedOverride?: string): ImprintConfig {
 }
 
 /** Human label for where the shape came from. Always shown with the artwork. */
-export function provenanceLabel(p: Project, demoTitle?: string): string {
+export function provenanceLabel(p: Project, demoTitle?: string, opts: { private?: boolean } = {}): string {
   const mmss = (s: number) => `${Math.floor(s / 60)}:${String(Math.round(s % 60)).padStart(2, '0')}`;
   if (p.mode === 'audio' && p.audio) {
     const a = p.audio;
@@ -252,8 +281,12 @@ export function provenanceLabel(p: Project, demoTitle?: string): string {
   }
   const bits = [getMood(p.mood).name];
   const x = p.personal ?? {};
-  if (x.date && dateDigits(x.date).length) bits.push(`the date ${formatDate(x.date)}`);
-  if (x.words && wordNotes(x.words).some((n) => n !== null)) bits.push(`the word “${x.words}”`);
+  const own = personalKindsOf(x);
+  if (own.length && opts.private) bits.push(kindsPhrase(own));
+  else if (own.length) {
+    if (own.includes('date')) bits.push(`the date ${formatDate(x.date!)}`);
+    if (own.includes('word')) bits.push(`the word “${x.words}”`);
+  } else if (p.mode === 'compose' && p.sealed) bits.push(`${kindsPhrase(p.sealed.inputs)}, kept private by its maker`);
   return `Composed · ${bits.join(' · ')} · not made from audio`;
 }
 
@@ -264,8 +297,8 @@ export function formatDate(iso: string) {
 }
 
 // ---------- recipe links ----------
-// The recipe carries the choices and, for audio pieces, the quantized features: never audio, file names,
-// titles, dates or inscriptions. It lives in the URL fragment, which browsers do not send to servers.
+// The recipe carries the choices and the quantized features of audio pieces (and, by default, of pieces shaped
+// by a word or date): never audio, file names, plate text or inscriptions. It lives in the URL fragment, which browsers do not send to servers.
 
 function b64url(bytes: Uint8Array) {
   let s = '';
@@ -281,14 +314,31 @@ async function pipe(bytes: Uint8Array, t: CompressionStream | DecompressionStrea
   return new Uint8Array(await out.arrayBuffer());
 }
 
-export async function encodeRecipe(p: Project): Promise<string> {
-  // personal inputs stay in the link because they shape the artwork; the Studio says so before copying.
-  const { plate, words, ...rest } = p;
+const to8 = (a: number[]) => a.map((x) => Math.round(x * 255));
+const from8 = (a: number[]) => a.map((x: number) => x / 255);
+function packFeatures(f: AudioFeatures) { return { ...f, envelope: to8(f.envelope), bands: to8(f.bands), spectro: to8(f.spectro.flat()), onsets: to8(f.onsets) }; }
+function unpackFeatures(f: any) {
+  const flat = from8(f.spectro);
+  f.envelope = from8(f.envelope); f.bands = from8(f.bands); f.onsets = from8(f.onsets);
+  f.spectro = Array.from({ length: 96 }, (_, i) => flat.slice(i * 16, i * 16 + 16));
+}
+
+/**
+ * By default a word or date is not written into the link: the piece's derived features travel instead, which
+ * reproduce the same composition and ID. Those features are still a function of the input, so the input is
+ * hidden from view, not secret: someone with the code could work a short word or a date back out.
+ * `includePersonal` writes the word and date themselves, so the visitor can see and edit them.
+ */
+export async function encodeRecipe(p: Project, opts: { includePersonal?: boolean } = {}): Promise<string> {
+  const { plate, words, sealed, ...rest } = p;
   const r: any = { ...rest, plate: { show: false, title: '', date: '', inscription: '' }, words: { ...(words ?? NO_INSCRIPTION), text: '' } };
-  if (p.mode === 'audio' && p.audio) {
-    const f = p.audio.features;
-    const to8 = (a: number[]) => a.map((x) => Math.round(x * 255));
-    r.audio = { ...p.audio, features: { ...f, envelope: to8(f.envelope), bands: to8(f.bands), spectro: to8(f.spectro.flat()), onsets: to8(f.onsets) } };
+  if (p.mode === 'audio' && p.audio) r.audio = { ...p.audio, features: packFeatures(p.audio.features) };
+  if (p.mode === 'compose') {
+    const own = personalKindsOf(p.personal);
+    if (own.length && !opts.includePersonal) {
+      r.personal = p.personal?.intensity !== undefined ? { intensity: p.personal.intensity } : {};
+      r.sealed = { features: packFeatures(toConfig(p).features), inputs: own };
+    } else if (!own.length && sealed) r.sealed = { features: packFeatures(sealed.features), inputs: sealed.inputs };
   }
   const bytes = new TextEncoder().encode(JSON.stringify(r));
   return 'r1.' + b64url(await pipe(bytes, new CompressionStream('deflate-raw')));
@@ -298,12 +348,7 @@ export async function decodeRecipe(s: string): Promise<Project> {
   if (!s.startsWith('r1.')) throw new Error('Unknown recipe version.');
   const bytes = await pipe(unb64url(s.slice(3)), new DecompressionStream('deflate-raw'));
   const r = JSON.parse(new TextDecoder().decode(bytes));
-  if (r.audio?.features) {
-    const f = r.audio.features;
-    const from8 = (a: number[]) => a.map((x: number) => x / 255);
-    const flat = from8(f.spectro);
-    f.envelope = from8(f.envelope); f.bands = from8(f.bands); f.onsets = from8(f.onsets);
-    f.spectro = Array.from({ length: 96 }, (_, i) => flat.slice(i * 16, i * 16 + 16));
-  }
+  if (r.audio?.features) unpackFeatures(r.audio.features);
+  if (r.sealed?.features) unpackFeatures(r.sealed.features);
   return sanitizeProject(r);
 }

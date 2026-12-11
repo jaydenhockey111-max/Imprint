@@ -59,7 +59,8 @@ export function mountExhibit(root: HTMLElement) {
         canvas.getContext('2d')!.putImageData(new ImageData(new Uint8ClampedArray(px.buffer as ArrayBuffer, 0, W * H * 4), W, H), 0, 0);
         el.dataset.live = 'true';
         if (!reduce) { el.dataset.fresh = el.dataset.fresh === 'a' ? 'b' : 'a'; }
-        link.href = `/studio/#r=${await encodeRecipe(p)}`;
+        // the visitor's own word, opened in their own Studio, stays editable there
+        link.href = `/studio/#r=${await encodeRecipe(p, { includePersonal: true })}`;
       }).catch(() => { el.dataset.unavailable = 'true'; }).finally(() => {
         if (++done === panels.length && g === gen) status.textContent = input.value.trim() ? `Drawn from “${input.value.trim()}”, on this device.` : 'Drawn from the feeling alone, on this device.';
       });

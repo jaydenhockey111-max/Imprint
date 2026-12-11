@@ -12,8 +12,9 @@ export type ParamValue = number | string | boolean;
  * so a "composed" piece can never be relabelled as audio-derived without becoming a different artwork.
  * It never holds audio, file names or other personal data.
  */
+export type PersonalKind = 'date' | 'word';
 export type Source =
-  | { kind: 'composed'; mood: string; composeVersion: number; intensity?: number; date?: string; words?: string }
+  | { kind: 'composed'; mood: string; composeVersion: number; intensity?: number; /** Which personal inputs shaped it, never their values. */ inputs?: PersonalKind[] }
   | { kind: 'file' | 'mic' | 'demo'; durationSec: number; segment?: [number, number]; demo?: string };
 
 export interface ImprintConfig {

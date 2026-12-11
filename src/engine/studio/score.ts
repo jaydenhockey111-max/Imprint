@@ -40,7 +40,8 @@ export function scoresOf(p: Project, features: AudioFeatures): Score[] {
   const k = x.intensity ?? 0.5;
   out.push({
     kind: 'feeling', values: features.envelope.filter((_, i) => i % 2 === 0), marks: [], title: m.name,
-    how: `${m.line} Intensity ${pct(k)}${Math.abs(k - 0.5) < 0.01 ? ', as designed' : k > 0.5 ? ': louder, busier, more turbulent' : ': quieter and calmer'}.`,
+    how: `${m.line} Intensity ${pct(k)}${Math.abs(k - 0.5) < 0.01 ? ', as designed' : k > 0.5 ? ': louder, busier, more turbulent' : ': quieter and calmer'}.`
+      + (out.length === 0 && p.sealed ? ` Its maker also used ${p.sealed.inputs.map((i) => `a ${i}`).join(' and ')} and kept ${p.sealed.inputs.length > 1 ? 'them' : 'it'} private.` : ''),
   });
   return out;
 }

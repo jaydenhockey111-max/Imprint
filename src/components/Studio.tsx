@@ -8,7 +8,7 @@ import { PALETTES, getPalette } from '../engine/palettes.ts';
 import { FORMATS, fitFormat, getFormat } from '../engine/studio/formats.ts';
 import { MOODS, getMood } from '../engine/studio/moods.ts';
 import {
-  decodeRecipe, encodeRecipe, formatDate, MEDIUMS, moodDefaults, newProject, NO_INSCRIPTION, provenanceLabel, quantizeFeatures, sanitizeProject, toConfig,
+  decodeRecipe, encodeRecipe, formatDate, MEDIUMS, personalKinds, moodDefaults, newProject, NO_INSCRIPTION, provenanceLabel, quantizeFeatures, sanitizeProject, toConfig,
   type Medium, type Project, type StartPoint,
 } from '../engine/studio/project.ts';
 import { scoresOf, type Score } from '../engine/studio/score.ts';
@@ -89,7 +89,8 @@ export default function Studio() {
   const setPersonal = (patch: Partial<NonNullable<Project['personal']>>, key: string) => commit((q) => {
     const next = { ...(q.personal ?? {}), ...patch };
     for (const k of Object.keys(next) as (keyof typeof next)[]) if (next[k] === undefined || next[k] === '') delete next[k];
-    return { ...q, mode: 'compose', personal: next };
+    const own = 'date' in patch || 'words' in patch;
+    return { ...q, mode: 'compose', personal: next, sealed: own ? undefined : q.sealed };
   }, key);
   const medium: Medium = p.medium ?? 'flow';
   const words = p.words ?? NO_INSCRIPTION;
@@ -104,7 +105,10 @@ export default function Studio() {
       commit(() => ({ ...r, varBase: r.seed.split('-')[0] || '1407' }));
       setStart(startOf(r));
       const s = scoresOf(r, toConfig(r).features)[0];
+      const sealedKinds = r.mode === 'compose' && r.sealed && !s.marks.length ? r.sealed.inputs : [];
       setShared(r.mode === 'audio' ? 'Someone shared a piece shaped by sound. The sound itself is not in the link, only its measured shape.'
+        : sealedKinds.includes('word') ? 'Someone made this from a word they kept private. Type your own word to see yours.'
+        : sealedKinds.includes('date') ? 'Someone made this from a date they kept private. Try a date that matters to you.'
         : s.kind === 'word' ? `Someone made this from the word ${s.title}. Type your own word to see yours.`
         : s.kind === 'date' ? `Someone made this from the date ${s.title}. Try a date that matters to you.`
         : `Someone made this from the feeling ${s.title}. Change anything to make it yours.`);
@@ -136,6 +140,8 @@ export default function Studio() {
   const fmt = getFormat(p.format);
   const pal = getPalette(p.palette);
   const label = provenanceLabel(p, DEMOS.find((d) => d.id === p.audio?.demo)?.title);
+  /** The same, naming only the kind of personal input (“a word”), for files and cards that leave this device. */
+  const privateLabel = provenanceLabel(p, DEMOS.find((d) => d.id === p.audio?.demo)?.title, { private: true });
   const scores = useMemo(() => scoresOf(p, cfg.features), [p, cfg.features]);
 
   const stageRef = useRef<HTMLDivElement>(null);
@@ -349,8 +355,9 @@ export default function Studio() {
     setTimeout(() => URL.revokeObjectURL(a.href), 4000);
   };
   const meta = () => ({
-    Title: (words.show && words.text) || p.plate.title || `${getMood(p.mood).name}`,
-    Description: label,
+    // No word, date, inscription or plate text in the file by default: only what kind of input shaped it.
+    Title: `Imprint · ${getMood(p.mood).name}`,
+    Description: privateLabel,
     Comment: `Imprint ${id} · ${cfg.algorithmVersion} · ${fmt.W} × ${fmt.H}. The same settings reproduce the same composition.`,
     Software: 'Imprint (made in the browser, on this device)',
   });
@@ -383,18 +390,33 @@ export default function Studio() {
   const canShareFile = !!lastFile && typeof navigator !== 'undefined' && !!navigator.canShare?.({ files: [lastFile] });
   const shareFile = (f: File | null) => f && navigator.share({ files: [f], title: 'Imprint' }).catch(() => {});
   const [link, setLink] = useState('');
-  const personalInLink = p.mode === 'compose' && !!(p.personal?.words || p.personal?.date);
+  const own = p.mode === 'compose' && (p.personal?.words || p.personal?.date) ? personalKinds(p) : [];
+  const ownWhat = own.map((k) => (k === 'word' ? 'word' : 'date')).join(' and ');
+  const [includeInput, setIncludeInput] = useState(false);
+  const personalInLink = own.length > 0 && includeInput;
+  useEffect(() => { setLink(''); }, [includeInput]);
   const copyLink = async () => {
-    const url = `${location.origin}/studio/#r=${await encodeRecipe(p)}`;
+    const url = `${location.origin}/studio/#r=${await encodeRecipe(p, { includePersonal: personalInLink })}`;
     setLink(url);
-    const what = personalInLink ? 'It includes your word or date, because they shape the piece. No audio, no wallpaper text.' : 'It carries your settings and derived shape: no audio and no wallpaper text.';
+    const what = personalInLink ? `It includes your ${ownWhat}, as you chose. No audio, no wallpaper text.`
+      : own.length ? `It opens the same piece without showing your ${ownWhat}. No audio, no wallpaper text.`
+      : 'It carries your settings and derived shape: no audio and no wallpaper text.';
     try { await navigator.clipboard.writeText(url); setNotice('Link copied. ' + what); }
     catch { setNotice('Copy the link below. ' + what); }
   };
 
+  const discloseBox = own.length > 0 && (
+    <>
+      <label className="st-check"><input type="checkbox" checked={includeInput} onChange={(e) => setIncludeInput(e.target.checked)} /> Include the {ownWhat} in the link</label>
+      <p className="st-fine">{includeInput
+        ? `The visitor sees your ${ownWhat} and can change ${own.length > 1 ? 'them' : 'it'}.`
+        : `Off: the link carries the piece’s derived shape instead, so it opens the same piece without showing your ${ownWhat}. The shape still follows from ${own.length > 1 ? 'them' : 'it'}, so this hides ${own.length > 1 ? 'them' : 'it'} from view; it is not encryption.`}</p>
+    </>
+  );
+
   // share card
   const [cardOpen, setCardOpen] = useState(false);
-  const [cardShowInput, setCardShowInput] = useState(true);
+  const [cardShowInput, setCardShowInput] = useState(false);
   const [cardFile, setCardFile] = useState<File | null>(null);
   const [cardBusy, setCardBusy] = useState(false);
   const cardRef = useRef<HTMLCanvasElement>(null);
@@ -411,12 +433,12 @@ export default function Studio() {
       }
       const c = cardRef.current!;
       c.width = 1080; c.height = 1350;
-      drawShareCard(c.getContext('2d')!, { p, main, others, score: scores[0], showInput: cardShowInput, mark: p.branding, provenance: label });
+      drawShareCard(c.getContext('2d')!, { p, main, others, score: scores[0], showInput: cardShowInput, mark: p.branding, provenance: cardShowInput ? label : privateLabel });
       const blob: Blob = await new Promise((res, rej) => c.toBlob((b) => (b ? res(b) : rej(new Error('Card could not be drawn.'))), 'image/png'));
       setCardFile(new File([blob], `imprint-card-${id}.png`, { type: 'image/png' }));
     } catch (e) { setNotice('The card could not be drawn: ' + (e as Error).message); }
     finally { setCardBusy(false); }
-  }, [p, medium, scores, cardShowInput, label, id]);
+  }, [p, medium, scores, cardShowInput, label, privateLabel, id]);
   useEffect(() => { if (cardOpen) { const t = setTimeout(makeCard, 300); return () => clearTimeout(t); } }, [cardOpen, makeCard]);
   const canShareCard = !!cardFile && typeof navigator !== 'undefined' && !!navigator.canShare?.({ files: [cardFile] });
 
@@ -596,10 +618,11 @@ export default function Studio() {
                 {canShareCard && <button type="button" className="st-btn" onClick={() => shareFile(cardFile)}>Share card</button>}
                 <button type="button" className="st-btn" onClick={copyLink}>Copy link</button>
               </div>
-              <p className="st-fine">The link opens this piece in the Studio, where anyone can change it into their own.{personalInLink ? ' It includes your word or date, because they shape the piece.' : ''} It never carries audio or wallpaper text.</p>
+              {discloseBox}
+              <p className="st-fine">The link opens this piece in the Studio, where anyone can change it into their own. It never carries audio or wallpaper text.</p>
             </div>
           )}
-          {!cardOpen && <button type="button" className="st-link st-copy" onClick={copyLink}>Copy link</button>}
+          {!cardOpen && <>{discloseBox}<button type="button" className="st-link st-copy" onClick={copyLink}>Copy link</button></>}
           {link && <input className="st-linkout" readOnly value={link} aria-label="Shareable link" onFocus={(e) => e.target.select()} />}
           <p className="st-fine">Made on this device. The same settings give the same composition; pixels can differ slightly between browsers. The file’s metadata notes what shaped it.</p>
         </section>
@@ -614,7 +637,7 @@ export default function Studio() {
         <legend className="sr-only">{asLook ? 'Look' : 'Feeling'}</legend>
         {MOODS.map((m) => (
           <label key={m.id} className="st-mood">
-            <input type="radio" name="mood" value={m.id} checked={p.mood === m.id} onChange={() => commit((q) => ({ ...q, mood: m.id, ...moodDefaults(m.id) }))} />
+            <input type="radio" name="mood" value={m.id} checked={p.mood === m.id} onChange={() => commit((q) => ({ ...q, mood: m.id, ...moodDefaults(m.id), sealed: q.mode === 'compose' ? undefined : q.sealed }))} />
             <span>{m.name}</span>
           </label>
         ))}

@@ -130,7 +130,8 @@ if (!only || only.includes('desktop')) {
   await medium(page, 'Matter');
   for (const f of ['Phone', 'Desktop', 'Poster']) { await fmt(page, f); await idle(page); ex[`matter-${f}`] = await exportNow(page, 'matter', f); }
   const meta = ex['flow-Phone'].text;
-  check('PNG metadata records what shaped it', /juniper/.test(meta.Description || '') && /not made from audio/i.test(meta.Description || '') && /flow@/.test(meta.Comment || ''), JSON.stringify(meta).slice(0, 200));
+  const metaAll = JSON.stringify(meta);
+  check('PNG metadata keeps technical provenance but not the word or date', /a date and a word/.test(meta.Description || '') && /not made from audio/i.test(meta.Description || '') && /flow@/.test(meta.Comment || '') && !/juniper|21\.09|2019/.test(metaAll), metaAll.slice(0, 220));
 
   // wallpaper text: off by default, on when asked
   await medium(page, 'Flow'); await fmt(page, 'Phone'); await idle(page);
@@ -141,7 +142,8 @@ if (!only || only.includes('desktop')) {
   await page.getByLabel(/Show the clock/).check(); await page.waitForTimeout(1400);
   await page.screenshot({ path: `${OUT}/studio-1440-phone-text-safe.png` });
   await page.getByLabel(/Show the clock/).uncheck();
-  await exportNow(page, 'flow-with-word', 'Phone');
+  const ww = await exportNow(page, 'flow-with-word', 'Phone');
+  check('an inscription is drawn but not written into the file metadata', !/juniper/.test(JSON.stringify(ww.text)), JSON.stringify(ww.text).slice(0, 120));
   await page.getByLabel('Write it on the wallpaper').uncheck(); await idle(page);
 
   // poster plate
@@ -167,16 +169,29 @@ if (!only || only.includes('desktop')) {
   await page.locator('.st-card').getByRole('button', { name: 'Copy link' }).click();
   const link = await page.getByLabel('Shareable link').inputValue();
   const id1 = await shownId(page);
+  check('by default the link does not spell out the word or date', !/juniper|2019/i.test(decodeURIComponent(link)));
   const b = await open({ width: 1440, height: 900 });
   await b.page.goto(link); await idle(b.page);
-  check('recipe link reproduces the same artwork ID in another browser context', id1 === await shownId(b.page), `${id1}`);
+  check('a private link reproduces the same artwork ID in another browser context', id1 === await shownId(b.page), `${id1}`);
   const banner = await b.page.locator('.st-shared').innerText().catch(() => '');
-  check('a shared link greets the visitor and invites their own', /Someone made this/.test(banner), banner);
+  check('the visitor is told a private word shaped it, and is invited to try their own', /kept private/.test(banner), banner);
+  const bProv = await b.page.locator('.st-prov').innerText();
+  check('the visitor never sees the word or date', !/juniper|21\.09/.test(await b.page.locator('main').innerText()), bProv);
   await b.page.screenshot({ path: `${OUT}/studio-1440-shared-link.png` });
   await b.page.getByRole('button', { name: 'Try a word' }).click();
   await b.page.waitForTimeout(200);
   check('Try a word focuses the word field', await b.page.evaluate(() => document.activeElement?.getAttribute('placeholder') === 'juniper'));
   await b.ctx.close();
+  // disclosure is an explicit choice
+  await page.getByLabel(/Include the .* in the link/).check();
+  await page.locator('.st-card').getByRole('button', { name: 'Copy link' }).click();
+  const link2 = await page.getByLabel('Shareable link').inputValue();
+  const c2 = await open({ width: 1440, height: 900 });
+  await c2.page.goto(link2); await idle(c2.page);
+  const banner2 = await c2.page.locator('.st-shared').innerText().catch(() => '');
+  check('with disclosure chosen, the link shows the word and reproduces the same ID', /juniper/.test(banner2) && id1 === await shownId(c2.page), banner2);
+  await c2.ctx.close();
+  await page.getByLabel(/Include the .* in the link/).uncheck();
 
   // audio
   await page.getByRole('tab', { name: /^A sound/ }).click();
@@ -274,15 +289,23 @@ if (!only || only.includes('widths')) {
   await page.keyboard.press('Tab');
   check('first Tab reaches the skip link', (await page.evaluate(() => document.activeElement?.textContent)) === 'Skip to the artwork');
   await ctx.close();
-  const g = await open({ width: 1440, height: 900 }, { noWebGL: true });
+  const g = await open({ width: 1440, height: 900 }, { noWebGL: true, acceptDownloads: true });
+  // a project saved with Matter, reopened where WebGL is unavailable
   await g.page.goto(BASE + '/studio/'); await idle(g.page);
-  await medium(g.page, 'Matter');
+  await g.page.evaluate(() => { const k = 'imprint.studio.project.v1'; const x = JSON.parse(localStorage.getItem(k) || '{}'); x.medium = 'matter'; localStorage.setItem(k, JSON.stringify(x)); });
+  await g.page.reload(); await g.page.waitForTimeout(3000);
   await g.page.waitForSelector('.st-error', { timeout: 20000 }).catch(() => {});
   const msg = await g.page.locator('.st-error').first().innerText().catch(() => '');
   check('without WebGL, Matter says so and offers Flow', msg !== '' && await g.page.getByRole('button', { name: 'Use Flow' }).count() > 0, msg);
   await g.page.getByRole('button', { name: 'Use Flow' }).click().catch(() => {});
   await idle(g.page);
   check('Flow still draws without WebGL', (await g.page.evaluate(() => document.querySelector('.st-sheet').dataset.medium)) === 'flow');
+  await medium(g.page, 'Echo'); await idle(g.page);
+  await exportNow(g.page, 'no-webgl-echo', 'Phone');
+  await g.page.getByRole('button', { name: 'Share card', exact: true }).first().click();
+  const cardOk = await g.page.waitForFunction(() => document.querySelector('.st-card-img')?.dataset.busy === 'false', null, { timeout: 60000 }).then(() => true, () => false);
+  check('without WebGL the share card still draws (Matter left out)', cardOk && !(await g.page.locator('.st-notice').innerText().catch(() => '')).includes('could not'));
+  check('no page errors without WebGL', g.errors.filter((e) => !/WebGL/i.test(e)).length === 0, g.errors.slice(0, 3).join(' | '));
   await g.ctx.close();
 }
 await browser.close();

@@ -190,3 +190,5 @@ Storage: one `localStorage` key, `imprint.studio.project.v1`, holding the projec
 | `src/scripts/exhibit.ts` | Landing exhibition: one input drawn by all three mediums, live, on the visitor's device. |
 | `src/pages/dev/studio-render.astro`, `tools/render-2b.mjs` | Renders the landing's example images (`public/art3/`) through the same code path as the Studio. |
 | `tools/qa-studio.mjs`, `tools/vitals.mjs` | Browser QA of the full journey; lab LCP/CLS/long-task measurement. |
+
+**Privacy follow-up (P2/P3).** `Source` (composed) records `inputs: ('date' | 'word')[]` instead of the values. `Project.sealed` holds the quantized derived features of a piece opened from a private link. `encodeRecipe(p, { includePersonal })` defaults to sealing. `provenanceLabel(p, demo, { private: true })` names only the kinds of input, for files and cards.
