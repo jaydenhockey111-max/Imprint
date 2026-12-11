@@ -1,0 +1,218 @@
+---
+// Temporary Phase 1 review page. Not a product page: noindex, no navigation from the prototypes' main flows.
+import '@fontsource-variable/geist';
+import '@fontsource-variable/newsreader';
+import LabExplorer from '../../components/LabExplorer.tsx';
+import manifest from '../../data/lab-manifest.json';
+import { ENGINES } from '../../data/mappings.ts';
+import { RECORDINGS } from '../../data/recordings.ts';
+
+const DIRECTIONS = [
+  { slug: 'gallery', href: '/directions/gallery/', name: 'A · Gallery', line: 'Ivory and charcoal, oversized serif, asymmetric hang. Sells the print as a framed fine-art object.', type: 'Newsreader + Hanken Grotesk', colour: 'Ivory #F1ECE2, ink #1F1E1B, gold #7A5A24', motion: 'One hero entrance; the artwork draws once. Everything else is still.' },
+  { slug: 'living-memory', href: '/directions/living-memory/', name: 'B · Living Memory', line: 'Night ground, a voice drawing itself in the hero, then the full scroll transformation. Sells the feeling first.', type: 'Instrument Serif + Instrument Sans', colour: 'Night #0E1417, paper #EDE6D8, ember #D8A25E', motion: 'Live draw-in hero, scroll-scrubbed transformation (no scroll lock).' },
+  { slug: 'future-artifact', href: '/directions/future-artifact/', name: 'C · Future Artifact', line: 'A live sculpture on a stone ground with a data plate. Sells the object and how to read it.', type: 'Bricolage Grotesque + Geist', colour: 'Stone #DCDDD8, carbon #0D0E0E, cobalt #1F3FD1', motion: 'Turntable sculpture (drag, arrow keys, pause); still under reduced motion.' },
+];
+const DEFAULTS: Record<string, { recording: string; palette: string; seed: string }> = {
+  flow: { recording: 'voice', palette: 'bone', seed: '7' },
+  matter: { recording: 'lullaby', palette: 'nocturne', seed: '3' },
+  echo: { recording: 'piano', palette: 'oxblood', seed: '5' },
+};
+const sheetsFor = (fam: string) => manifest.sheets.filter((s) => s.family === fam);
+const hiresFor = (fam: string) => manifest.hires.find((h) => h.family === fam)!;
+const detFor = (fam: string) => manifest.determinism.find((d) => d.family === fam)!;
+const timing = manifest.timings as Record<string, { thumbMedianMs: number; thumbSize: string }>;
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Imprint creative lab (Phase 1 review)</title>
+  <meta name="description" content="Internal Phase 1 review: three artwork engines, three landing directions and the signature transformation." />
+  <meta name="robots" content="noindex" /><meta name="theme-color" content="#F4F3EF" />
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top">
+    <p class="kicker">Imprint · Phase 1 creative lab · internal review page</p>
+    <h1>Three engines, three directions, one transformation</h1>
+    <p class="lede">Everything here renders in your browser from synthetic test recordings or a file you choose. No artwork, audio or measurement leaves the device. Nothing on this page is a final identity.</p>
+    <nav aria-label="Lab sections">
+      <a href="#directions">Landing directions</a><a href="#transformation">Transformation</a>
+      <a href="#flow">FLOW</a><a href="#matter">MATTER</a><a href="#echo">ECHO</a>
+      <a href="#own">Your own file</a><a href="#method">Method and measurements</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section id="directions" aria-labelledby="dir-h">
+      <h2 id="dir-h">Landing directions</h2>
+      <p class="note">Screenshots are headless Chromium (SwiftShader WebGL) at 1440 × 900 and 390 × 844. Open each page for the live version.</p>
+      <div class="dirs">
+        {DIRECTIONS.map((d) => (
+          <article class="dir">
+            <h3><a href={d.href}>{d.name}</a></h3>
+            <p>{d.line}</p>
+            <div class="dir-shots">
+              <a href={d.href} class="shot-d" tabindex="-1"><img src={`/lab/shots/${d.slug}-desktop.webp`} alt={`${d.name} at desktop width, first screen`} width="1440" height="900" loading="lazy" decoding="async" /></a>
+              <a href={d.href} class="shot-m" tabindex="-1"><img src={`/lab/shots/${d.slug}-mobile.webp`} alt={`${d.name} at phone width, first screen`} width="390" height="844" loading="lazy" decoding="async" /></a>
+            </div>
+            <dl class="facts"><div><dt>Type</dt><dd>{d.type}</dd></div><div><dt>Colour</dt><dd>{d.colour}</dd></div><div><dt>Motion</dt><dd>{d.motion}</dd></div></dl>
+            <p class="links"><a href={d.href}>Open the page</a> · <a href={`${d.href}?motion=reduce`}>Reduced motion</a> · <a href={`/lab/shots/${d.slug}-desktop-full.webp`}>Full desktop capture</a> · <a href={`/lab/shots/${d.slug}-mobile-full.webp`}>Full phone capture</a></p>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section id="transformation" aria-labelledby="tf-h">
+      <h2 id="tf-h">Signature transformation</h2>
+      <p>Recording → waveform → spectrum → structure → finished artwork. Each particle keeps its moment in time through all five stages, so what you watch is the same data rearranged, not a random cloud swapped for a picture.</p>
+      <ol class="tf-strip">
+        {['Recording', 'Waveform', 'Spectrum', 'Structure', 'Artwork'].map((s, i) => (
+          <li><img src={`/lab/tf/tf-1440-${i}.webp`} alt={`Transformation stage ${i + 1}: ${s}`} width="720" height="450" loading="lazy" decoding="async" /><span>{i + 1}. {s}</span></li>
+        ))}
+      </ol>
+      <p class="links"><a href="/transformation/">Open the standalone transformation</a> · <a href="/transformation/?motion=reduce">Reduced-motion version (five stills from the same data)</a> · <a href="/directions/living-memory/">In context (Direction B)</a></p>
+    </section>
+
+    {ENGINES.map((e) => {
+      const h = hiresFor(e.family), det = detFor(e.family), t = timing[e.family];
+      return (
+        <section id={e.family} class="engine" aria-labelledby={`${e.family}-h`}>
+          <h2 id={`${e.family}-h`}>{e.name} <span>“{e.movement}”</span></h2>
+          <p class="lede">{e.summary}</p>
+          <LabExplorer client:visible family={e.family} {...DEFAULTS[e.family]} />
+          <div class="cols">
+            <div>
+              <h3>What the audio controls</h3>
+              <table class="map"><thead><tr><th scope="col">Measured from the recording</th><th scope="col">Drives</th></tr></thead>
+                <tbody>{e.mappings.map((m) => <tr><td>{m.feature}</td><td>{m.drives}</td></tr>)}</tbody></table>
+            </div>
+            <div>
+              <h3>What the seed controls</h3><p>{e.seed}</p>
+              <h3>What the buyer can change</h3><p>{e.user}</p>
+              <h3>Print judgment</h3><p>{e.print}</p>
+              <h3>Determinism</h3>
+              <p>Same config rendered twice: pixel hash <code>{det.hashA}</code> and <code>{det.hashB}</code> ({det.sameInputsSameHash ? 'identical' : 'different'}). Seed changed: <code>{det.seedChangeHash}</code> ({det.seedChangeDiffers ? 'differs' : 'same'}). Measured in one Chromium/SwiftShader instance; WebGL output is not guaranteed pixel-identical across GPUs.</p>
+            </div>
+          </div>
+          <h3>Contact sheets</h3>
+          {sheetsFor(e.family).map((s) => (
+            <figure class="sheet">
+              <a href={s.sheet}><img src={s.sheet} alt={s.title} loading="lazy" decoding="async" /></a>
+            </figure>
+          ))}
+          <h3>High resolution</h3>
+          <div class="hires">
+            <a href={h.full}><img src={h.crop} alt={`${e.name} detail at 100% of a ${h.w} × ${h.h} render`} loading="lazy" decoding="async" /></a>
+            <p>{h.w} × {h.h} px ({h.print}) rendered in {h.ms} ms{e.family === 'matter' ? ' as tiles' : ''}; PNG {(h.bytesPng / 1e6).toFixed(1)} MB. The crop is a 100% detail. Thumbnail ({t.thumbSize}) median {Math.round(t.thumbMedianMs)} ms. <a href={h.full}>Whole piece, reduced</a>.</p>
+          </div>
+        </section>
+      );
+    })}
+
+    <section id="own" aria-labelledby="own-h">
+      <h2 id="own-h">Try your own recording</h2>
+      <p>Choose an audio file. It is decoded and measured in this tab; it is not uploaded, stored or sent anywhere. The measurements then appear as “Your file (local)” in each engine above.</p>
+      <label class="file"><span>Audio file</span><input id="own-file" type="file" accept="audio/*" /></label>
+      <p id="own-status" role="status" aria-live="polite"></p>
+      <div id="own-out" hidden>
+        <dl class="facts wide"></dl>
+        <div class="own-art">
+          <canvas data-own="flow" data-palette="bone" aria-label="FLOW from your file"></canvas>
+          <canvas data-own="matter" data-palette="nocturne" aria-label="MATTER from your file"></canvas>
+          <canvas data-own="echo" data-palette="oxblood" aria-label="ECHO from your file"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <section id="method" aria-labelledby="method-h">
+      <h2 id="method-h">Method and measurements</h2>
+      <div class="cols">
+        <div>
+          <h3>How a recording becomes numbers</h3>
+          <p>The file is decoded with the Web Audio API, mixed to mono and resampled to 22.05 kHz. Our own FFT (2048-point frames) produces: a 96-step loudness envelope, 16 log-spaced bands from 50 Hz to 10 kHz, a 96 × 16 spectrogram, brightness (spectral centroid), noise-likeness (flatness), rate of change (flux), onsets, tempo with a confidence value, silence share and a dominant pitch. Every value is rounded to three decimals and stored in a canonical config <code>{'{ algorithmVersion, seed, features, palette, params }'}</code>. The artwork is a pure function of that config; the audio itself is never needed again and cannot be recovered from the picture.</p>
+          <p>Test audio is six synthetic recordings generated by <code>tools/make-test-audio.ts</code> (no third-party audio). Known limit: the speech-like voice note reports a false 123 BPM pulse at confidence 0.34.</p>
+        </div>
+        <div>
+          <h3>Browser and Node give the same numbers</h3>
+          <p>The sample features shipped with the pages were measured in Node. This check re-measures each sample in your browser and reports the largest difference.</p>
+          <button id="parity-run" type="button">Run the check</button>
+          <table class="map"><thead><tr><th scope="col">Recording</th><th scope="col">Browser analysis</th><th scope="col">Largest difference</th><th scope="col">Field</th></tr></thead><tbody id="parity-out"></tbody></table>
+        </div>
+      </div>
+      <p class="links">Full write-up with performance figures, market research and the recommendation: <code>docs/phase-1-report.md</code> in the repository.</p>
+    </section>
+  </main>
+  <footer class="foot"><p>Test audio: synthetic, generated in-repo. Fonts: Geist and Newsreader (SIL Open Font License). Internal review page; it will be removed before launch.</p></footer>
+  <script>
+    import { mountOwnFile, mountParity } from '../../scripts/lab.ts';
+    mountOwnFile(); mountParity();
+  </script>
+</body>
+</html>
+<style is:global>
+  :root { --bg: #F4F3EF; --ink: #1B1B1A; --mute: #5C5B57; --line: #D6D4CD; --acc: #1F3FD1; color-scheme: light; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 400 1rem/1.6 'Geist Variable', system-ui, sans-serif; }
+  .skip { position: absolute; left: 12px; top: 12px; padding: 10px 14px; background: var(--ink); color: #fff; clip-path: inset(50%); }
+  .skip:focus { clip-path: none; }
+  :focus-visible { outline: 2px solid var(--acc); outline-offset: 3px; }
+  a { color: var(--ink); text-underline-offset: 3px; } a:hover { color: var(--acc); }
+  .top, main > section, .foot { max-width: 1280px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 48px); }
+  .top { padding-top: 56px; padding-bottom: 32px; border-bottom: 1px solid var(--line); }
+  .kicker { color: var(--mute); font-size: .875rem; margin: 0 0 12px; }
+  h1, h2 { font-family: 'Newsreader Variable', Georgia, serif; font-weight: 400; line-height: 1.05; letter-spacing: -.01em; margin: 0; }
+  h1 { font-size: clamp(2.2rem, 5vw, 4rem); max-width: 18ch; }
+  h2 { font-size: clamp(1.8rem, 3.4vw, 2.8rem); margin-bottom: 16px; } h2 span { color: var(--mute); font-style: italic; }
+  h3 { font-size: 1rem; font-weight: 600; margin: 28px 0 8px; }
+  .lede { max-width: 68ch; color: var(--mute); }
+  .note { color: var(--mute); font-size: .875rem; }
+  nav { display: flex; flex-wrap: wrap; gap: 4px 20px; margin-top: 24px; font-size: .9375rem; }
+  nav a { padding: 10px 0; }
+  main > section { padding-top: 72px; padding-bottom: 72px; border-bottom: 1px solid var(--line); }
+  .dirs { display: grid; gap: 56px; margin-top: 24px; }
+  .dir h3 { font-family: 'Newsreader Variable', Georgia, serif; font-weight: 400; font-size: 1.6rem; margin-top: 0; }
+  .dir-shots { display: grid; grid-template-columns: 1fr 22%; gap: 16px; align-items: start; margin: 16px 0; }
+  .dir-shots img, .tf-strip img, .sheet img, .hires img, .own-art canvas { display: block; width: 100%; height: auto; background: #E7E5DF; }
+  .dir-shots a { display: block; border: 1px solid var(--line); }
+  .facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 0; font-size: .9375rem; }
+  .facts.wide { grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); margin: 16px 0; }
+  .facts dt { color: var(--mute); font-size: .8125rem; } .facts dd { margin: 0; }
+  .links { font-size: .9375rem; line-height: 2.2; }
+  .tf-strip { list-style: none; padding: 0; margin: 24px 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
+  .tf-strip span { display: block; font-size: .875rem; margin-top: 6px; }
+  .cols { display: grid; grid-template-columns: 1.2fr 1fr; gap: 48px; }
+  .map { width: 100%; border-collapse: collapse; font-size: .9375rem; }
+  .map th, .map td { text-align: left; vertical-align: top; padding: 8px 12px 8px 0; border-bottom: 1px solid var(--line); }
+  .map th { font-weight: 600; font-size: .8125rem; color: var(--mute); }
+  .sheet { margin: 0 0 32px; } .sheet figcaption { font-size: .875rem; color: var(--mute); margin-bottom: 8px; }
+  .hires { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: start; }
+  code { font-size: .875em; background: #E8E6E0; padding: 1px 5px; border-radius: 3px; }
+  button, select, input[type=file] { font: inherit; }
+  button { min-height: 44px; padding: 0 16px; border: 1px solid var(--ink); background: var(--ink); color: #fff; border-radius: 4px; cursor: pointer; }
+  button:hover { background: var(--acc); border-color: var(--acc); } button:disabled { opacity: .5; cursor: progress; }
+  .file { display: grid; gap: 6px; max-width: 420px; margin-top: 16px; }
+  .own-art { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .own-art canvas { aspect-ratio: 4 / 5; }
+  .foot { padding-top: 32px; padding-bottom: 48px; color: var(--mute); font-size: .875rem; }
+  /* explorer */
+  .lx { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(280px, 1fr); gap: 32px; margin: 32px 0 16px; align-items: start; }
+  .lx-stage { background: #E7E5DF; max-height: 78vh; margin: 0 auto; width: 100%; }
+  .lx-stage canvas { display: block; width: 100%; height: 100%; }
+  .lx-panel { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 20px; }
+  .lx-f { display: grid; gap: 4px; font-size: .875rem; } .lx-f > span { color: var(--mute); } .lx-f output { color: var(--ink); }
+  .lx-f select, .lx-f input:not([type=range]):not([type=checkbox]) { min-height: 44px; padding: 0 10px; border: 1px solid var(--line); background: #fff; border-radius: 4px; width: 100%; }
+  .lx-f input[type=range] { width: 100%; min-height: 32px; accent-color: var(--acc); }
+  .lx-f input[type=checkbox] { width: 22px; height: 22px; accent-color: var(--acc); }
+  .lx-seed { display: grid; grid-template-columns: 44px 1fr 44px; gap: 6px; } .lx-seed button { padding: 0; }
+  .lx-actions { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+  .lx-actions button:first-child { background: transparent; color: var(--ink); }
+  .lx-meta { grid-column: 1 / -1; font-size: .8125rem; color: var(--mute); margin: 0; }
+  @media (max-width: 900px) {
+    .lx, .cols, .hires { grid-template-columns: 1fr; }
+    .tf-strip { grid-template-columns: repeat(2, 1fr); }
+    .facts { grid-template-columns: 1fr; }
+    .own-art { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 520px) { .lx-panel { grid-template-columns: 1fr; } .dir-shots { grid-template-columns: 1fr 34%; } }
+</style>

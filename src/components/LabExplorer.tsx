@@ -57,12 +57,13 @@ export default function LabExplorer({ family, recording, palette, seed }: { fami
     const c = canvas.current;
     if (!c) return;
     let cancelled = false;
-    const id = requestAnimationFrame(async () => {
+    let t = 0;
+    const id = requestAnimationFrame(() => { t = window.setTimeout(async () => {
       const features = rec === 'own' && own ? own : undefined;
       const r = await paint(c, { family, recording: rec === 'own' ? 'voice' : rec, features, seed: sd, palette: pal, params });
       if (!cancelled) startTransition(() => setInfo({ id: r.id, ms: r.ms, json: r.json }));
-    });
-    return () => { cancelled = true; cancelAnimationFrame(id); };
+    }, 0); });
+    return () => { cancelled = true; cancelAnimationFrame(id); clearTimeout(t); };
   }, [family, rec, pal, sd, params, aspect, own]);
 
   const download = async (scale: number) => {
@@ -85,7 +86,7 @@ export default function LabExplorer({ family, recording, palette, seed }: { fami
 
   return (
     <div className="lx">
-      <div className="lx-stage" style={{ aspectRatio: String(aspect) }}>
+      <div className="lx-stage" style={{ aspectRatio: String(aspect), width: `min(100%, calc(78vh * ${aspect}))` }}>
         <canvas ref={canvas} aria-label={`${family} artwork preview`} />
       </div>
       <div className="lx-panel">

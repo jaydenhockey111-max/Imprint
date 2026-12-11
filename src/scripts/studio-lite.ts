@@ -36,6 +36,8 @@ function mount(el: HTMLElement) {
     busy = true;
     el.setAttribute('aria-busy', 'true');
     if (status) status.textContent = state.family === 'matter' ? 'Casting the sculpture…' : 'Drawing…';
+    // Let the pressed state and status text paint before the synchronous render blocks the thread.
+    await new Promise((res) => requestAnimationFrame(() => setTimeout(res, 0)));
     try {
       const r = await paint(canvas, state);
       if (idOut) idOut.textContent = r.id;

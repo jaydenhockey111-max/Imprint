@@ -11,7 +11,9 @@
     "test": "vitest run",
     "audio": "node --experimental-strip-types tools/make-test-audio.ts",
     "sheets": "node tools/render-sheets.mjs",
-    "shots": "node tools/shoot-pages.mjs"
+    "shots": "node tools/shoot-pages.mjs",
+    "qa": "node tools/qa.mjs",
+    "parity": "node tools/parity-check.mjs"
   },
   "dependencies": {
     "@astrojs/react": "^7.1.10",

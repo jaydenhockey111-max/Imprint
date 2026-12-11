@@ -168,7 +168,7 @@ const swatches = PALETTES.filter((p) => ['bone', 'celadon', 'oxblood', 'indigo',
 
 <style is:global>
   :root {
-    --ivory: #F1ECE2; --wall: #E8E1D4; --ink: #1F1E1B; --stone: #5E5A52; --gold: #7A5A24; --hair: #CFC6B6;
+    --ivory: #F1ECE2; --wall: #E8E1D4; --ink: #1F1E1B; --stone: #4D4943; --gold: #694C1C; --hair: #CFC6B6;
     --serif: 'Newsreader Variable', Georgia, serif; --sans: 'Hanken Grotesk Variable', system-ui, sans-serif;
     --wrap: min(1320px, 100% - 2 * clamp(20px, 5vw, 72px));
   }
@@ -182,7 +182,8 @@ const swatches = PALETTES.filter((p) => ['bone', 'celadon', 'oxblood', 'indigo',
   .skip:focus { top: 12px; }
   :focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
   .proto-bar { font-size: 0.8125rem; text-align: center; padding: 6px; background: var(--ink); color: #D9D3C7; }
-  .proto-bar a { color: #fff; }
+  .proto-bar a { color: #fff; } .proto-bar a:focus-visible { outline-color: #fff; }
+  .chips button:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
   h1, h2, h3 { font-family: var(--serif); font-weight: 340; letter-spacing: -0.01em; margin: 0; }
   h2 { font-size: clamp(2rem, 3.6vw, 3.4rem); line-height: 1.06; max-width: 18ch; }
   h3 { font-size: 1.45rem; line-height: 1.2; margin-top: 18px; }

@@ -14,9 +14,17 @@ export class MatterRenderer {
   pivot = new THREE.Group();
   key: THREE.DirectionalLight;
   floor: THREE.Mesh;
-  envTex: THREE.Texture;
+  envTex!: THREE.Texture;
   current: MatterScene | null = null;
   contextLost = false;
+
+  private buildEnvironment() {
+    this.envTex?.dispose();
+    const pmrem = new THREE.PMREMGenerator(this.renderer);
+    this.envTex = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+    pmrem.dispose();
+    this.scene.environment = this.envTex;
+  }
 
   constructor(opts: MatterRendererOptions = {}) {
     const canvas = opts.canvas ?? document.createElement('canvas');
@@ -28,11 +36,9 @@ export class MatterRenderer {
     this.renderer.shadowMap.enabled = opts.shadows !== false;
     this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); this.contextLost = true; });
-    canvas.addEventListener('webglcontextrestored', () => { this.contextLost = false; if (this.current) this.setScene(this.current); });
-
-    const pmrem = new THREE.PMREMGenerator(this.renderer);
-    this.envTex = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
-    this.scene.environment = this.envTex;
+    // The PMREM environment is a GPU render target, so it is rebuilt after a context restore.
+    canvas.addEventListener('webglcontextrestored', () => { this.contextLost = false; this.buildEnvironment(); if (this.current) this.setScene(this.current); });
+    this.buildEnvironment();
     this.scene.environmentIntensity = 0.55;
 
     this.key = new THREE.DirectionalLight(0xffffff, 2.4);
