@@ -1,0 +1,310 @@
+{
+  "note": "Vendored project skills. Update procedure: see CLAUDE.md.",
+  "vendoredOn": "2026-12-11",
+  "skills": [
+    {
+      "name": "design-taste-frontend",
+      "tier": "required",
+      "repo": "https://github.com/Leonxlnx/taste-skill",
+      "commit": "952435f63ace",
+      "path": "skills/taste-skill",
+      "license": "MIT"
+    },
+    {
+      "name": "algorithmic-art",
+      "tier": "required",
+      "repo": "https://github.com/anthropics/skills",
+      "commit": "c82f95bc9d46",
+      "path": "skills/algorithmic-art",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "skill-creator",
+      "tier": "required",
+      "repo": "https://github.com/anthropics/skills",
+      "commit": "c82f95bc9d46",
+      "path": "skills/skill-creator",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "threejs",
+      "tier": "required",
+      "repo": "https://github.com/mengto/skills",
+      "commit": "ff2e339f75fc",
+      "path": "agent-skills/web-design/threejs",
+      "license": "MIT"
+    },
+    {
+      "name": "gsap",
+      "tier": "required",
+      "repo": "https://github.com/mengto/skills",
+      "commit": "ff2e339f75fc",
+      "path": "agent-skills/web-design/gsap",
+      "license": "MIT"
+    },
+    {
+      "name": "cinematic-gsap-lenis-motion-system",
+      "tier": "required",
+      "repo": "https://github.com/mengto/skills",
+      "commit": "ff2e339f75fc",
+      "path": "agent-skills/web-design/cinematic-gsap-lenis-motion-system",
+      "license": "MIT"
+    },
+    {
+      "name": "cinematic-scroll-storytelling",
+      "tier": "required",
+      "repo": "https://github.com/mengto/skills",
+      "commit": "ff2e339f75fc",
+      "path": "agent-skills/web-design/cinematic-scroll-storytelling",
+      "license": "MIT"
+    },
+    {
+      "name": "build-threejs-scroll-worlds",
+      "tier": "required",
+      "repo": "https://github.com/mengto/skills",
+      "commit": "ff2e339f75fc",
+      "path": "agent-skills/web-design/build-threejs-scroll-worlds",
+      "license": "MIT"
+    },
+    {
+      "name": "build-awwwards-quality-sites",
+      "tier": "required",
+      "repo": "https://github.com/mengto/skills",
+      "commit": "ff2e339f75fc",
+      "path": "agent-skills/web-design/build-awwwards-quality-sites",
+      "license": "MIT"
+    },
+    {
+      "name": "scroll-scrubbed-visual-sequence",
+      "tier": "required",
+      "repo": "https://github.com/mengto/skills",
+      "commit": "ff2e339f75fc",
+      "path": "agent-skills/web-design/scroll-scrubbed-visual-sequence",
+      "license": "MIT"
+    },
+    {
+      "name": "scroll-scrubbed-word-reveal",
+      "tier": "required",
+      "repo": "https://github.com/mengto/skills",
+      "commit": "ff2e339f75fc",
+      "path": "agent-skills/web-design/scroll-scrubbed-word-reveal",
+      "license": "MIT"
+    },
+    {
+      "name": "staggered-word-reveal",
+      "tier": "required",
+      "repo": "https://github.com/mengto/skills",
+      "commit": "ff2e339f75fc",
+      "path": "agent-skills/web-design/staggered-word-reveal",
+      "license": "MIT"
+    },
+    {
+      "name": "ambient-section-particles",
+      "tier": "required",
+      "repo": "https://github.com/mengto/skills",
+      "commit": "ff2e339f75fc",
+      "path": "agent-skills/web-design/ambient-section-particles",
+      "license": "MIT"
+    },
+    {
+      "name": "build-interactive-particle-trail",
+      "tier": "required",
+      "repo": "https://github.com/mengto/skills",
+      "commit": "ff2e339f75fc",
+      "path": "agent-skills/web-design/build-interactive-particle-trail",
+      "license": "MIT"
+    },
+    {
+      "name": "animation-systems",
+      "tier": "required",
+      "repo": "https://github.com/mengto/skills",
+      "commit": "ff2e339f75fc",
+      "path": "agent-skills/web-design/animation-systems",
+      "license": "MIT"
+    },
+    {
+      "name": "editorial-portfolio-chapters",
+      "tier": "required",
+      "repo": "https://github.com/mengto/skills",
+      "commit": "ff2e339f75fc",
+      "path": "agent-skills/web-design/editorial-portfolio-chapters",
+      "license": "MIT"
+    },
+    {
+      "name": "hover-particle-dissolve",
+      "tier": "required",
+      "repo": "https://github.com/mengto/skills",
+      "commit": "ff2e339f75fc",
+      "path": "agent-skills/3d/hover-particle-dissolve",
+      "license": "MIT"
+    },
+    {
+      "name": "interactive-topography",
+      "tier": "required",
+      "repo": "https://github.com/mengto/skills",
+      "commit": "ff2e339f75fc",
+      "path": "agent-skills/3d/interactive-topography",
+      "license": "MIT"
+    },
+    {
+      "name": "3d-retina-resolution",
+      "tier": "required",
+      "repo": "https://github.com/mengto/skills",
+      "commit": "ff2e339f75fc",
+      "path": "agent-skills/3d/3d-retina-resolution",
+      "license": "MIT"
+    },
+    {
+      "name": "animate-chrome-wordmarks",
+      "tier": "required",
+      "repo": "https://github.com/mengto/skills",
+      "commit": "ff2e339f75fc",
+      "path": "agent-skills/procedural-film/animate-chrome-wordmarks",
+      "license": "MIT"
+    },
+    {
+      "name": "no-ai-design-slop",
+      "tier": "required",
+      "repo": "https://github.com/mengto/skills",
+      "commit": "ff2e339f75fc",
+      "path": "agent-skills/ui/no-ai-design-slop",
+      "license": "MIT"
+    },
+    {
+      "name": "audit-ai-design-slop",
+      "tier": "required",
+      "repo": "https://github.com/mengto/skills",
+      "commit": "ff2e339f75fc",
+      "path": "agent-skills/ui/audit-ai-design-slop",
+      "license": "MIT"
+    },
+    {
+      "name": "optimize-web-animations",
+      "tier": "required",
+      "repo": "https://github.com/mengto/skills",
+      "commit": "ff2e339f75fc",
+      "path": "agent-skills/codex/optimize-web-animations",
+      "license": "MIT"
+    },
+    {
+      "name": "audit-reference-originality",
+      "tier": "required",
+      "repo": "https://github.com/mengto/skills",
+      "commit": "ff2e339f75fc",
+      "path": "agent-skills/codex/audit-reference-originality",
+      "license": "MIT"
+    },
+    {
+      "name": "stitched-full-page-capture",
+      "tier": "required",
+      "repo": "https://github.com/mengto/skills",
+      "commit": "ff2e339f75fc",
+      "path": "agent-skills/codex/stitched-full-page-capture",
+      "license": "MIT"
+    },
+    {
+      "name": "frontend-design",
+      "tier": "supplementary",
+      "repo": "https://github.com/anthropics/skills",
+      "commit": "c82f95bc9d46",
+      "path": "skills/frontend-design",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "canvas-design",
+      "tier": "supplementary",
+      "repo": "https://github.com/anthropics/skills",
+      "commit": "c82f95bc9d46",
+      "path": "skills/canvas-design",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "webapp-testing",
+      "tier": "supplementary",
+      "repo": "https://github.com/anthropics/skills",
+      "commit": "c82f95bc9d46",
+      "path": "skills/webapp-testing",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "gsap-core",
+      "tier": "supplementary",
+      "repo": "https://github.com/greensock/gsap-skills",
+      "commit": "aed9cfd32777",
+      "path": "skills/gsap-core",
+      "license": "MIT"
+    },
+    {
+      "name": "gsap-timeline",
+      "tier": "supplementary",
+      "repo": "https://github.com/greensock/gsap-skills",
+      "commit": "aed9cfd32777",
+      "path": "skills/gsap-timeline",
+      "license": "MIT"
+    },
+    {
+      "name": "gsap-scrolltrigger",
+      "tier": "supplementary",
+      "repo": "https://github.com/greensock/gsap-skills",
+      "commit": "aed9cfd32777",
+      "path": "skills/gsap-scrolltrigger",
+      "license": "MIT"
+    },
+    {
+      "name": "gsap-plugins",
+      "tier": "supplementary",
+      "repo": "https://github.com/greensock/gsap-skills",
+      "commit": "aed9cfd32777",
+      "path": "skills/gsap-plugins",
+      "license": "MIT"
+    },
+    {
+      "name": "gsap-utils",
+      "tier": "supplementary",
+      "repo": "https://github.com/greensock/gsap-skills",
+      "commit": "aed9cfd32777",
+      "path": "skills/gsap-utils",
+      "license": "MIT"
+    },
+    {
+      "name": "gsap-react",
+      "tier": "supplementary",
+      "repo": "https://github.com/greensock/gsap-skills",
+      "commit": "aed9cfd32777",
+      "path": "skills/gsap-react",
+      "license": "MIT"
+    },
+    {
+      "name": "gsap-performance",
+      "tier": "supplementary",
+      "repo": "https://github.com/greensock/gsap-skills",
+      "commit": "aed9cfd32777",
+      "path": "skills/gsap-performance",
+      "license": "MIT"
+    },
+    {
+      "name": "gsap-frameworks",
+      "tier": "supplementary",
+      "repo": "https://github.com/greensock/gsap-skills",
+      "commit": "aed9cfd32777",
+      "path": "skills/gsap-frameworks",
+      "license": "MIT"
+    },
+    {
+      "name": "web-design-guidelines",
+      "tier": "supplementary",
+      "repo": "https://github.com/vercel-labs/agent-skills",
+      "commit": "18e8440f8e9e",
+      "path": "skills/web-design-guidelines",
+      "license": "MIT"
+    },
+    {
+      "name": "vercel-react-best-practices",
+      "tier": "supplementary",
+      "repo": "https://github.com/vercel-labs/agent-skills",
+      "commit": "18e8440f8e9e",
+      "path": "skills/react-best-practices",
+      "license": "MIT"
+    }
+  ]
+}

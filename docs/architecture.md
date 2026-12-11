@@ -1,0 +1,111 @@
+# Architecture decision record: Imprint v1
+
+**Status:** Proposed. Awaiting owner approval. **Date:** 2026-12-11
+
+## Constraints that drive the design
+
+- No server-side compute and no runtime AI or paid APIs. Every byte of art and audio processing runs in the browser.
+- Static hosting must be enough for the free preview. Payments come later through a hosted provider.
+- Landing: LCP ≤ 2.5 s, INP ≤ 200 ms, CLS ≤ 0.1 under representative conditions. Lazy-load the heavy 3D.
+- One signature 3D scene, three 2D/3D art families, deterministic output, and high-resolution export within mobile memory limits.
+- Smallest coherent dependency set.
+
+## Decision
+
+| Concern | Choice | Version checked on npm, 2026-12-11 | License |
+|---|---|---|---|
+| Site framework | **Astro**, static output, multi-page | astro 7.5.0 | MIT |
+| Language | TypeScript (strict) | typescript 7.0.2 | Apache-2.0 |
+| Interactive UI | **React 19, used only as the Studio island** (`@astrojs/react`) | react 19.3.1 | MIT |
+| 2D art (families A and C) | Our own Canvas2D renderer. SVG output for vector-capable styles. | none | n/a |
+| 3D art (family B) and landing scene | **Three.js**, lazy-loaded, WebGL2 | three 0.187.0 | MIT |
+| Motion | **GSAP + ScrollTrigger** (SplitText if needed). CSS for simple transitions. | gsap 3.15.1 | GSAP Standard "no charge" license, see note |
+| Noise / PRNG | Our own (sfc32 PRNG + 2D/3D simplex). `simplex-noise` is the fallback. | simplex-noise 4.0.3 | MIT |
+| Audio analysis | Web Audio `decodeAudioData` + our own radix-2 FFT in a Worker. Meyda only if feature quality demands it. | meyda 5.6.3 (not adopted) | MIT |
+| Recording | `MediaRecorder` + `getUserMedia`, behind an explicit permission prompt | none | n/a |
+| Export | `OffscreenCanvas` in a Worker, tiled rendering, PNG via `convertToBlob`, pHYs DPI chunk written by us | none | n/a |
+| Local persistence | `localStorage` for versioned configs. IndexedDB only if we keep derived features. | none | n/a |
+| Unit tests | Vitest: engine determinism and feature extraction | vitest 5.1.2 | MIT |
+| E2E / visual | Playwright, pinned to the container's 1.63 browsers | @playwright/test 1.63.x | Apache-2.0 |
+
+### Rejected or deferred
+
+- **Next.js:** needs a server or edge runtime for most of its value, and we need neither for v1. Astro gives zero-JS static pages by default, which helps LCP. Revisit only if we need server-side payment verification on the same host. A small serverless function on the static host can also do that.
+- **Plain Vite SPA:** viable, but it gives worse first paint and SEO for the landing and gallery, and we would rebuild routing by hand.
+- **p5.js in production:** LGPL-2.1, about 1 MB, and global-state ergonomics. Keep it to `algorithmic-art` exploration sketches only.
+- **Lenis smooth scroll:** counts as scroll hijacking under the spec. Native scroll + ScrollTrigger is the default.
+- **React Three Fiber:** adds a reconciler for one scene. Use plain Three.js with imperative lifecycle management.
+- **Preact instead of React:** smaller, but the official GSAP-React and Vercel React skills target React. Revisit if the Studio bundle is too heavy.
+- **Tailwind:** not needed. Use CSS custom properties for tokens plus scoped Astro styles.
+
+### GSAP license note
+
+Since 2025, GSAP and all its plugins are free for commercial use under GreenSock's Standard "no charge" license ([Webflow announcement](https://webflow.com/blog/gsap-becomes-free)). The license is not OSI open source and has restrictions. GreenSock's licensing page historically required a Business license when *multiple customers are charged for something built with GSAP*. We charge customers for artwork, not for software built with GSAP, but **the owner should read the current license text before launch** (https://gsap.com/standard-license). If it is ambiguous, the CSS/WAAPI fallback for motion is feasible.
+
+## Module layout (planned)
+
+```
+src/
+  engine/            # pure TS: no DOM, framework or UI imports. Runs in Worker and Node.
+    config.ts        # canonical ImprintConfig schema, versioning, serialize/parse, hash
+    prng.ts          # sfc32 + seed derivation (cyrb128 / FNV for text and dates)
+    noise.ts         # simplex 2D/3D
+    features/        # audio feature vector: envelope, spectral bands, onsets/tempo, silence
+    families/
+      contour/       # (A) flow-field / contour linework  → Canvas2D + SVG
+      spectral/      # (B) spectral particle sculpture   → WebGL (Three.js)
+      harmonic/      # (C) radial harmonic engraving     → Canvas2D + SVG
+    palettes.ts
+  render/            # adapters: canvas2d, svg, three; tiled export
+  workers/           # audio.worker.ts, render.worker.ts
+  studio/            # React island: controls, undo stack, sheets
+  scenes/            # landing transformation scene (Three.js + GSAP)
+  pages/             # Astro pages: index, gallery, studio, review, about, privacy, help
+  styles/            # tokens.css (colors, type scale, spacing, motion)
+tests/
+  engine/            # Vitest: golden-config determinism, feature extraction fixtures
+  e2e/               # Playwright: flows, a11y, reduced motion, export dimensions
+tools/
+```
+
+## Canonical configuration
+
+```ts
+interface ImprintConfig {
+  v: 1;                      // schema version
+  algorithm: 'contour@1' | 'spectral@1' | 'harmonic@1';
+  seed: string;              // e.g. derived hash, or user-chosen
+  source: { kind: 'audio' | 'date' | 'text'; label?: string };  // no raw data
+  features: number[];        // fixed-length, quantized (e.g. 3 decimals) feature vector
+  palette: string;           // palette id
+  params: Record<string, number | string | boolean>;  // style, density, flow, type, layout
+  format: { aspect: '4:5' | '1:1' | '2:3' | ...; };
+}
+```
+
+- Serialize with stable key order and quantized numbers. Hash the result to get the artwork ID.
+- Features are quantized so that decoding differences between browsers don't change the art. **This needs verification in Phase 2:** decoders can differ slightly across browsers, and quantization reduces that drift but does not guarantee identical features.
+- The engine never sees raw audio after feature extraction. Raw `AudioBuffer`s are released after analysis.
+
+## Audio pipeline (Phase 2)
+
+1. Accept the file (size cap to be decided, e.g. 50 MB and 10 min) or a recording. `decodeAudioData`. A decode failure produces a readable, specific error.
+2. Downmix to mono and resample to a fixed analysis rate (e.g. 22 050 Hz) through an `OfflineAudioContext` for consistency.
+3. In a Worker, with cancellable progress: RMS envelope (N buckets), log-spaced spectral bands (e.g. 24), spectral centroid/flux, onset density and a tempo estimate where confident, and a silence ratio.
+4. Edge cases: near-silence → a "quiet" mapping, not a crash. Under 1 s → warn and use the envelope only. Long input → sample windows.
+5. Feature → geometry mapping is documented per family and shown to the user ("the loud passage at 0:42 became this ridge").
+
+## Export (Phase 5)
+
+- Preview: on-screen resolution, free, watermark-free or watermarked (an owner decision).
+- High-res: tiled render into an `OffscreenCanvas` in a Worker. Cap the canvas area per device (iOS Safari has strict canvas memory limits; verify on device). Stitch tiles by streaming them into a PNG encoder, or into a single canvas where memory allows.
+- Print sizes: 300 DPI at e.g. 8×10 in (2400×3000 px), 12×16 in (3600×4800 px), 18×24 in (5400×7200 px). Larger sizes require tiling and SVG where possible.
+- The paid tier needs real server-side fulfillment (see the roadmap, Phase 5). Client-side gating is not security.
+
+## Hosting
+
+Any static host. Candidates: Cloudflare Pages, Netlify, Vercel, GitHub Pages. Pick it in Phase 5 together with the payment provider, because some combinations simplify webhook verification. Fees vary, so verify current pricing then.
+
+## Font and asset register
+
+_Empty. Record every font and image with its license here before it ships._
