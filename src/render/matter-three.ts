@@ -4,7 +4,7 @@ import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment
 import type { MatterScene } from '../engine/families/matter.ts';
 import { mix } from '../engine/palettes.ts';
 
-export interface MatterRendererOptions { canvas?: HTMLCanvasElement; pixelRatio?: number; shadows?: boolean }
+export interface MatterRendererOptions { canvas?: HTMLCanvasElement; pixelRatio?: number; shadows?: boolean; /** Leave the background transparent; the caller paints the backdrop (tiled exports). */ transparent?: boolean }
 
 export class MatterRenderer {
   renderer: THREE.WebGLRenderer;
@@ -20,6 +20,7 @@ export class MatterRenderer {
   envTex!: THREE.Texture;
   current: MatterScene | null = null;
   contextLost = false;
+  transparent = false;
 
   private buildEnvironment() {
     this.envTex?.dispose();
@@ -31,7 +32,9 @@ export class MatterRenderer {
 
   constructor(opts: MatterRendererOptions = {}) {
     const canvas = opts.canvas ?? document.createElement('canvas');
-    this.renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true, powerPreference: 'high-performance' });
+    this.transparent = !!opts.transparent;
+    this.renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: this.transparent, preserveDrawingBuffer: true, powerPreference: 'high-performance' });
+    if (this.transparent) this.renderer.setClearColor(0x000000, 0);
     this.renderer.setPixelRatio(opts.pixelRatio ?? Math.min(2, window.devicePixelRatio || 1));
     this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
     this.renderer.toneMappingExposure = 1.0;
@@ -113,7 +116,7 @@ export class MatterRenderer {
     bx.fillStyle = gr; bx.fillRect(0, 0, 512, 512);
     this.backdrop = new THREE.CanvasTexture(bc);
     this.backdrop.colorSpace = THREE.SRGBColorSpace;
-    this.scene.background = this.backdrop;
+    this.scene.background = this.transparent ? null : this.backdrop;
     this.renderer.toneMappingExposure = s.dark ? 1.1 : 0.95;
     this.scene.environmentIntensity = s.material.metalness > 0.5 ? 0.9 : 0.5;
     const az = s.view.lightAz, el = s.view.lightEl;

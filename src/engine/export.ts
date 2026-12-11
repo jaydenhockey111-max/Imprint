@@ -25,10 +25,10 @@ export function compositeOverlays(band: Uint8ClampedArray, W: number, y0: number
 
 export async function exportPng(
   scene: StrandSet, W: number, H: number,
-  opts: { overlays?: Overlay[]; ppi?: number; bandRows?: number; onProgress?: (p: number) => void; signal?: { aborted: boolean } } = {},
+  opts: { overlays?: Overlay[]; ppi?: number; text?: Record<string, string>; bandRows?: number; onProgress?: (p: number) => void; signal?: { aborted: boolean } } = {},
 ): Promise<Uint8Array[]> {
   const bandRows = opts.bandRows ?? 256;
-  const png = new PngStream(W, H, { ppi: opts.ppi });
+  const png = new PngStream(W, H, { ppi: opts.ppi, text: opts.text });
   for (let y0 = 0; y0 < H; y0 += bandRows) {
     if (opts.signal?.aborted) throw new Error('Export cancelled.');
     const y1 = Math.min(H, y0 + bandRows);

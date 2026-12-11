@@ -91,8 +91,100 @@ export function getMood(id: string): Mood {
 
 const q = (x: number) => Math.round(Math.min(1, Math.max(0, x)) * 1000) / 1000;
 
-/** Build a feature vector for a mood. Pure and deterministic for (mood, seed). */
-export function composeFeatures(moodId: string, seed: string): AudioFeatures {
+/**
+ * Optional personal inputs layered on a mood. Each one has a fixed, explainable mapping (see `scoreOf`):
+ * - intensity scales how loud, busy and changeable the composed sound is (0.5 = the mood as designed);
+ * - a date's digits become the swells of the envelope, in order (0 = quiet, 9 = loud);
+ * - a word's letters become the melody line across the bands, in order (a = low, z = high).
+ * None of this reads meaning into the input: the mapping is the whole story.
+ */
+export interface Personal { intensity?: number; date?: string; words?: string }
+
+/** Digits of an ISO date (YYYY-MM-DD) in the order people write it here: day, month, year. */
+export function dateDigits(date: string | undefined): number[] {
+  const m = (date ?? '').match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  if (!m) return [];
+  return (m[3] + m[2] + m[1]).split('').map(Number);
+}
+
+/** Letters of a word or short phrase, normalised: accents removed, a–z kept, spaces kept as rests. */
+export function wordNotes(words: string | undefined): (number | null)[] {
+  const s = (words ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z ]/g, '').replace(/ +/g, ' ').trim().slice(0, 24);
+  return s.split('').map((c) => (c === ' ' ? null : (c.charCodeAt(0) - 97) / 25));
+}
+
+/** True when any personal input actually changes the features. */
+export function hasPersonal(x?: Personal) {
+  return !!x && ((x.intensity !== undefined && Math.abs(x.intensity - 0.5) > 1e-3) || dateDigits(x.date).length > 0 || wordNotes(x.words).some((n) => n !== null));
+}
+
+/** Smooth bump curve through a sequence of values spread evenly over t in 0..1. */
+function through(values: number[], t: number) {
+  const n = values.length;
+  const x = t * n - 0.5;
+  let s = 0, w = 0;
+  for (let i = 0; i < n; i++) { const k = Math.exp(-((x - i) ** 2) / 0.32); s += values[i] * k; w += k; }
+  return w > 0 ? s / w : 0;
+}
+
+/** Build a feature vector for a mood. Pure and deterministic for (mood, seed, personal). */
+export function composeFeatures(moodId: string, seed: string, personal?: Personal): AudioFeatures {
+  if (!hasPersonal(personal)) return composeMood(moodId, seed);
+  const base = composeMood(moodId, seed);
+  const k = Math.min(1, Math.max(0, personal!.intensity ?? 0.5));
+  const gain = 0.55 + 0.9 * k; // 0.55 .. 1.45, 1 at 0.5
+  const digits = dateDigits(personal!.date);
+  const notes = wordNotes(personal!.words);
+  const sung = notes.filter((n): n is number => n !== null);
+  // envelope: the date's digits as swells (blended with the mood's own phrasing), then intensity
+  const envelope = base.envelope.map((v, i) => {
+    const t = i / (ENVELOPE_LEN - 1);
+    const d = digits.length ? 0.18 + 0.82 * (through(digits, t) / 9) : v;
+    const mixed = digits.length ? 0.72 * d + 0.28 * v : v;
+    return q(0.5 + (mixed - 0.5) * (0.6 + 0.8 * k) + (k - 0.5) * 0.25);
+  });
+  // spectral body: the word's letters steer where the energy sits across the bands, slot by slot
+  const spectro = base.spectro.map((row, ti) => {
+    const t = ti / (SPECTRO_TIME - 1);
+    const slot = Math.min(notes.length - 1, Math.floor(t * notes.length));
+    const note = notes.length ? notes[slot] : null;
+    const env = envelope[Math.min(ENVELOPE_LEN - 1, Math.round(t * (ENVELOPE_LEN - 1)))];
+    return row.map((v, b) => {
+      let x = v;
+      if (sung.length) {
+        const c = 0.08 + 0.84 * (note ?? 0.5);
+        const body = Math.exp(-((b / (BAND_COUNT - 1) - c) ** 2) / (2 * 0.09 * 0.09));
+        x = note === null ? v * 0.35 : 0.3 * v + 0.7 * (0.15 + 0.85 * body) * (0.3 + 0.7 * env);
+      }
+      return q(x * (0.75 + 0.25 * gain));
+    });
+  });
+  // onsets: every letter starts a note; the date adds its strongest digits
+  let onsets = [...base.onsets];
+  if (sung.length) onsets = notes.map((n, i) => (n === null ? -1 : q((i + 0.12) / notes.length))).filter((x) => x >= 0);
+  if (digits.length) {
+    const strong = digits.map((d, i) => [d, (i + 0.5) / digits.length] as const).filter(([d]) => d >= 7).map(([, t]) => q(t));
+    onsets = [...new Set([...onsets, ...strong])].sort((a, b) => a - b);
+  }
+  // intensity thins or multiplies onsets deterministically
+  if (k < 0.45) onsets = onsets.filter((_, i) => i % 2 === 0);
+  const bands = Array.from({ length: BAND_COUNT }, (_, b) => q(spectro.reduce((s, row) => s + row[b], 0) / SPECTRO_TIME / 0.9));
+  const centroidAcc = sung.length ? 0.08 + 0.84 * (sung.reduce((a, b) => a + b, 0) / sung.length) + 0.1 : base.centroid;
+  return {
+    ...base,
+    envelope, spectro, bands, onsets,
+    loudness: q(base.loudness * (0.7 + 0.6 * k)),
+    dynamics: q(base.dynamics * (digits.length ? 1.1 : 1)),
+    flux: q(base.flux * gain),
+    flatness: q(base.flatness * (0.8 + 0.4 * k)),
+    centroid: q(centroidAcc),
+    pitch: sung.length ? q(sung.reduce((a, b) => a + b, 0) / sung.length) : base.pitch,
+    onsetRate: Math.round((onsets.length / base.duration) * 100) / 100,
+    tempo: base.tempo ? Math.round(base.tempo * (0.85 + 0.3 * k)) : 0,
+  };
+}
+
+function composeMood(moodId: string, seed: string): AudioFeatures {
   const m = getMood(moodId).shape;
   const rng = createRng(`compose@${COMPOSE_VERSION}|${moodId}|${seed}`);
   const r = rng.range(0, Math.PI * 2);

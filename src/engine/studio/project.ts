@@ -4,12 +4,26 @@
 import type { ImprintConfig, Source } from '../config.ts';
 import type { AudioFeatures } from '../features/analyze.ts';
 import type { FlowGesture, FlowStyle } from '../families/flow2.ts';
-import { COMPOSE_VERSION, composeFeatures, getMood, MOODS } from './moods.ts';
+import { COMPOSE_VERSION, composeFeatures, dateDigits, getMood, hasPersonal, MOODS, wordNotes, type Personal } from './moods.ts';
 import { FORMATS, getFormat, type FormatId } from './formats.ts';
 import { PALETTES } from '../palettes.ts';
 
 export const PROJECT_VERSION = 1;
 export const STUDIO_ALGORITHM = 'flow@2';
+
+/** The artistic mediums. FLOW is the flagship and default; each renders the same features differently. */
+export type Medium = 'flow' | 'echo' | 'matter';
+export const MEDIUMS: { id: Medium; name: string; algorithm: string; line: string }[] = [
+  { id: 'flow', name: 'Flow', algorithm: 'flow@2', line: 'Silk strands that follow one gesture' },
+  { id: 'echo', name: 'Echo', algorithm: 'echo@1', line: 'A ring of dots, like a score you can read' },
+  { id: 'matter', name: 'Matter', algorithm: 'matter@2', line: 'A single sculpted ribbon, lit like an object' },
+];
+
+/** Where a piece begins. A starting point only decides which input the Studio shows first; all of them feed one project. */
+export type StartPoint = 'feeling' | 'sound' | 'moment' | 'words';
+
+/** What a person may write on a wallpaper. Off by default; nothing is written unless they choose it. */
+export interface Inscription { show: boolean; text: string; kind: 'phrase' | 'date' | 'title' | 'initials'; place: 'low' | 'high' | 'corner' }
 
 export interface AudioInput {
   kind: 'file' | 'mic' | 'demo';
@@ -38,7 +52,15 @@ export interface Project {
   plate: { show: boolean; title: string; date: string; inscription: string };
   branding: boolean; // small Imprint mark, social formats only
   audio?: AudioInput;
+  /** Phase 2B. Optional on read so Phase 2A projects and links still open. */
+  medium?: Medium;
+  /** Personal inputs for composed pieces: intensity 0..1, an ISO date, a short word or phrase. */
+  personal?: Personal;
+  /** Optional text on wallpapers; a separate thing from the poster plate. */
+  words?: Inscription;
 }
+
+export const NO_INSCRIPTION: Inscription = { show: false, text: '', kind: 'phrase', place: 'low' };
 
 export function moodDefaults(moodId: string) {
   const m = getMood(moodId).start;
@@ -49,6 +71,7 @@ export function newProject(seed = '1407', mood = 'serene'): Project {
   return {
     v: PROJECT_VERSION, mode: 'compose', mood, seed, style: 'silk', format: 'phone',
     plate: { show: false, title: '', date: '', inscription: '' }, branding: true,
+    medium: 'flow', personal: {}, words: { ...NO_INSCRIPTION },
     ...moodDefaults(mood),
   };
 }
@@ -83,6 +106,14 @@ export function sanitizeProject(x: any): Project {
       inscription: String(x.plate?.inscription ?? '').slice(0, 120),
     },
     branding: x.branding !== false,
+    medium: oneOf(x.medium, ['flow', 'echo', 'matter'] as const, 'flow'),
+    personal: sanitizePersonal(x.personal),
+    words: {
+      show: !!x.words?.show,
+      text: String(x.words?.text ?? '').slice(0, 40),
+      kind: oneOf(x.words?.kind, ['phrase', 'date', 'title', 'initials'] as const, 'phrase'),
+      place: oneOf(x.words?.place, ['low', 'high', 'corner'] as const, 'low'),
+    },
   };
   if (p.mode === 'audio' && isFeatures(x.audio?.features)) {
     p.audio = {
@@ -94,6 +125,15 @@ export function sanitizeProject(x: any): Project {
     };
   } else p.mode = 'compose';
   return p;
+}
+
+export function sanitizePersonal(x: any): Personal {
+  const out: Personal = {};
+  if (!x || typeof x !== 'object') return out;
+  if (typeof x.intensity === 'number' && Number.isFinite(x.intensity)) out.intensity = Math.round(Math.min(1, Math.max(0, x.intensity)) * 100) / 100;
+  if (typeof x.date === 'string' && dateDigits(x.date).length) out.date = x.date;
+  if (typeof x.words === 'string') { const w = x.words.slice(0, 24); if (wordNotes(w).some((n) => n !== null)) out.words = w; }
+  return out;
 }
 
 function isFeatures(f: any): f is AudioFeatures {
@@ -114,10 +154,10 @@ export function quantizeFeatures(f: AudioFeatures): AudioFeatures {
 
 /** Composed features are cached: they are a pure function of (mood, seed). */
 const composedCache = new Map<string, AudioFeatures>();
-function composed(mood: string, seed: string) {
-  const k = mood + '|' + seed;
+function composed(mood: string, seed: string, personal?: Personal) {
+  const k = mood + '|' + seed + '|' + JSON.stringify(personal ?? {});
   let f = composedCache.get(k);
-  if (!f) { f = composeFeatures(mood, seed); composedCache.set(k, f); if (composedCache.size > 64) composedCache.delete(composedCache.keys().next().value!); }
+  if (!f) { f = composeFeatures(mood, seed, personal); composedCache.set(k, f); if (composedCache.size > 64) composedCache.delete(composedCache.keys().next().value!); }
   return f;
 }
 
@@ -128,15 +168,55 @@ export function projectSource(p: Project): Source {
     if (p.audio.kind === 'demo' && p.audio.demo) s.demo = p.audio.demo;
     return s;
   }
-  return { kind: 'composed', mood: p.mood, composeVersion: COMPOSE_VERSION };
+  const src: Source = { kind: 'composed', mood: p.mood, composeVersion: COMPOSE_VERSION };
+  if (hasPersonal(p.personal)) {
+    const x = p.personal!;
+    if (x.intensity !== undefined && Math.abs(x.intensity - 0.5) > 1e-3) src.intensity = x.intensity;
+    if (dateDigits(x.date).length) src.date = x.date;
+    if (x.words && wordNotes(x.words).some((n) => n !== null)) src.words = x.words;
+  }
+  return src;
+}
+
+/**
+ * When a wallpaper carries a line of text, the composition makes room for it, so the words sit on calm ground
+ * instead of on the strands. Depends only on whether a line is shown and where (never on the words themselves),
+ * so a recipe link, which leaves the text out, still reproduces the same composition.
+ */
+export function roomForWords(format: string, region: [number, number, number, number], w?: Inscription): [number, number, number, number] {
+  if (!w?.show || format === 'poster' || format === 'desktop') return region;
+  const [a, b, c, d] = region;
+  const high = w.place === 'high';
+  if (format === 'phone') return high ? [a, 0.42, c, d] : [a, b, c, 0.76];
+  if (format === 'story') return high ? [a, 0.25, c, d] : [a, b, c, 0.71];
+  return high ? [a, 0.16, c, d] : [a, b, c, 0.84];
 }
 
 /** The canonical config for a project, optionally overriding the seed (for variation thumbnails). */
 export function toConfig(p: Project, seedOverride?: string): ImprintConfig {
   const seed = seedOverride ?? p.seed;
   const fmt = getFormat(p.format);
-  const region = p.plate.show && fmt.plateRegion ? fmt.plateRegion : fmt.region;
-  const features = p.mode === 'audio' && p.audio ? p.audio.features : composed(p.mood, seed);
+  const region = p.plate.show && fmt.plateRegion && fmt.id === 'poster' ? fmt.plateRegion : roomForWords(fmt.id, fmt.region, p.words);
+  const features = p.mode === 'audio' && p.audio ? p.audio.features : composed(p.mood, seed, p.personal);
+  const medium = p.medium ?? 'flow';
+  const r3 = (x: number) => Math.round(x * 1000) / 1000;
+  if (medium === 'echo') {
+    return {
+      algorithmVersion: 'echo@1', seed, features, palette: p.palette,
+      params: {
+        density: r3(0.7 + 0.6 * p.texture), echoes: r3(0.2 + 1.6 * p.movement), dot: r3(0.6 + 0.5 * p.weight),
+        margin: 0.06, trace: p.sheen > 0.66, region: region.join(','),
+      },
+      source: projectSource(p), format: fmt.id,
+    };
+  }
+  if (medium === 'matter') {
+    return {
+      algorithmVersion: 'matter@2', seed, features, palette: p.palette,
+      params: { form: 'ribbon', sculpt: r3(0.4 + 1.2 * p.movement), detail: r3(0.6 + 0.8 * p.texture), twist: r3(0.4 + 0.6 * p.bend), region: region.join(',') },
+      source: projectSource(p), format: fmt.id,
+    };
+  }
   return {
     algorithmVersion: STUDIO_ALGORITHM,
     seed,
@@ -170,7 +250,17 @@ export function provenanceLabel(p: Project, demoTitle?: string): string {
     if (a.kind === 'mic') return `From sound · listened via microphone · ${seg}`;
     return `From sound · your file · ${seg}`;
   }
-  return `Composed · ${getMood(p.mood).name} · not made from audio`;
+  const bits = [getMood(p.mood).name];
+  const x = p.personal ?? {};
+  if (x.date && dateDigits(x.date).length) bits.push(`the date ${formatDate(x.date)}`);
+  if (x.words && wordNotes(x.words).some((n) => n !== null)) bits.push(`the word “${x.words}”`);
+  return `Composed · ${bits.join(' · ')} · not made from audio`;
+}
+
+/** 2025-06-14 → 14.06.2025 */
+export function formatDate(iso: string) {
+  const m = iso.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  return m ? `${m[3]}.${m[2]}.${m[1]}` : iso;
 }
 
 // ---------- recipe links ----------
@@ -192,8 +282,9 @@ async function pipe(bytes: Uint8Array, t: CompressionStream | DecompressionStrea
 }
 
 export async function encodeRecipe(p: Project): Promise<string> {
-  const { plate, ...rest } = p;
-  const r: any = { ...rest, plate: { show: false, title: '', date: '', inscription: '' } };
+  // personal inputs stay in the link because they shape the artwork; the Studio says so before copying.
+  const { plate, words, ...rest } = p;
+  const r: any = { ...rest, plate: { show: false, title: '', date: '', inscription: '' }, words: { ...(words ?? NO_INSCRIPTION), text: '' } };
   if (p.mode === 'audio' && p.audio) {
     const f = p.audio.features;
     const to8 = (a: number[]) => a.map((x) => Math.round(x * 255));

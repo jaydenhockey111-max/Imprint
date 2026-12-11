@@ -1,0 +1,161 @@
+[
+ {
+  "file": "ex-juniper-flow.webp",
+  "id": "1e28d78382a4",
+  "label": "Composed · Serene · the word “juniper” · not made from audio",
+  "project": {
+   "mode": "compose",
+   "personal": {
+    "words": "juniper"
+   },
+   "mood": "serene",
+   "palette": "celadon",
+   "medium": "flow",
+   "format": "poster",
+   "varBase": "1407",
+   "seed": "1407-1",
+   "texture": 0.3,
+   "movement": 0.12,
+   "gesture": "sweep",
+   "bend": 0.55,
+   "air": 0.85,
+   "sheen": 0.5,
+   "weight": 0.85
+  }
+ },
+ {
+  "file": "ex-juniper-echo.webp",
+  "id": "cab4b3335457",
+  "label": "Composed · Serene · the word “juniper” · not made from audio",
+  "project": {
+   "mode": "compose",
+   "personal": {
+    "words": "juniper"
+   },
+   "mood": "serene",
+   "palette": "celadon",
+   "medium": "echo",
+   "format": "poster",
+   "varBase": "1407",
+   "seed": "1407-1",
+   "texture": 0.3,
+   "movement": 0.12,
+   "gesture": "sweep",
+   "bend": 0.55,
+   "air": 0.85,
+   "sheen": 0.5,
+   "weight": 0.85
+  }
+ },
+ {
+  "file": "ex-juniper-matter.webp",
+  "id": "5fa184a6072f",
+  "label": "Composed · Serene · the word “juniper” · not made from audio",
+  "project": {
+   "mode": "compose",
+   "personal": {
+    "words": "juniper"
+   },
+   "mood": "serene",
+   "palette": "celadon",
+   "medium": "matter",
+   "format": "poster",
+   "varBase": "1407",
+   "seed": "1407-1",
+   "texture": 0.3,
+   "movement": 0.12,
+   "gesture": "sweep",
+   "bend": 0.55,
+   "air": 0.85,
+   "sheen": 0.5,
+   "weight": 0.85
+  }
+ },
+ {
+  "file": "live-phone.webp",
+  "id": "3698fc481019",
+  "label": "Composed · Euphoric · the word “ines” · not made from audio",
+  "project": {
+   "mode": "compose",
+   "personal": {
+    "words": "ines"
+   },
+   "mood": "euphoric",
+   "palette": "ember",
+   "medium": "flow",
+   "format": "phone",
+   "seed": "2207-3",
+   "texture": 0.6,
+   "movement": 0.5,
+   "gesture": "arc",
+   "bend": 1.25,
+   "air": 0.4,
+   "sheen": 0.9,
+   "weight": 1.05
+  }
+ },
+ {
+  "file": "live-desktop.webp",
+  "id": "f8370c92f6b0",
+  "label": "Composed · Serene · the date 21.09.2019 · not made from audio",
+  "project": {
+   "mode": "compose",
+   "mood": "serene",
+   "personal": {
+    "date": "2019-09-21"
+   },
+   "palette": "celadon",
+   "medium": "flow",
+   "format": "desktop",
+   "seed": "5150-2",
+   "texture": 0.3,
+   "movement": 0.2,
+   "gesture": "sweep",
+   "bend": 0.55,
+   "air": 0.85,
+   "sheen": 0.5,
+   "weight": 0.9
+  }
+ },
+ {
+  "file": "live-post.webp",
+  "id": "874fbc6e0209",
+  "label": "Composed · Energetic · the word “rosa” · not made from audio",
+  "project": {
+   "mode": "compose",
+   "personal": {
+    "words": "rosa"
+   },
+   "mood": "energetic",
+   "palette": "indigo",
+   "medium": "echo",
+   "format": "square",
+   "seed": "8020-4",
+   "texture": 0.7,
+   "movement": 0.6,
+   "sheen": 0.8,
+   "weight": 1.1,
+   "branding": false
+  }
+ },
+ {
+  "file": "live-story.webp",
+  "id": "a093f02cd0ca",
+  "label": "Composed · Energetic · the word “rosa” · not made from audio",
+  "project": {
+   "mode": "compose",
+   "personal": {
+    "words": "rosa"
+   },
+   "mood": "energetic",
+   "palette": "indigo",
+   "medium": "flow",
+   "format": "story",
+   "seed": "8020-4",
+   "texture": 0.7,
+   "movement": 0.6,
+   "gesture": "wave",
+   "branding": false
+  }
+ }
+]

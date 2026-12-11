@@ -18,13 +18,23 @@ function chunk(type: string, data: Uint8Array): Uint8Array {
   return out;
 }
 
+/** iTXt payload: keyword, no compression, no language tag, UTF-8 text. */
+export function itxt(key: string, text: string): Uint8Array {
+  const k = new TextEncoder().encode(key.replace(/[^\x20-\x7e]/g, '').slice(0, 79));
+  const t = new TextEncoder().encode(text);
+  const out = new Uint8Array(k.length + 5 + t.length);
+  out.set(k, 0); // then: NUL, flag 0, method 0, empty language NUL, empty translated keyword NUL
+  out.set(t, k.length + 5);
+  return out;
+}
+
 export class PngStream {
   private writer: WritableStreamDefaultWriter<Uint8Array>;
   private collected: Promise<Uint8Array[]>;
   private rows = 0;
   private prev: Uint8Array;
   readonly head: Uint8Array[];
-  constructor(readonly W: number, readonly H: number, opts: { ppi?: number } = {}) {
+  constructor(readonly W: number, readonly H: number, opts: { ppi?: number; text?: Record<string, string> } = {}) {
     const cs = new CompressionStream('deflate'); // zlib format, as PNG's IDAT requires
     this.writer = cs.writable.getWriter() as WritableStreamDefaultWriter<Uint8Array>;
     this.collected = (async () => {
@@ -44,6 +54,8 @@ export class PngStream {
       pv.setUint32(0, ppm); pv.setUint32(4, ppm); p[8] = 1;
       this.head.push(chunk('pHYs', p));
     }
+    // Source information travels as PNG text metadata (iTXt, UTF-8), not as words painted on the wallpaper.
+    for (const [k, v] of Object.entries(opts.text ?? {})) this.head.push(chunk('iTXt', itxt(k, v)));
   }
   /** Add `rows` rows of RGBA pixels (top to bottom). Uses the Up filter, which suits smooth artwork. */
   async addRows(rgba: Uint8Array | Uint8ClampedArray, rows: number) {

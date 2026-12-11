@@ -1,7 +1,6 @@
 ---
-// Imprint: unified creative direction (Phase 1.5 prototype).
-// Living Memory's story, Gallery's restraint and presentation, Future Artifact's scale of type and cinema.
-// Night is the sound; paper is the print. The page travels from one to the other once.
+// Imprint landing (Phase 2B). Night is the input; paper is where the art lives.
+// Hero → one word read by three mediums (live) → how a sound becomes a piece → where it lives → begin with → privacy.
 import '@fontsource/instrument-serif';
 import '@fontsource/instrument-serif/400-italic.css';
 import '@fontsource-variable/geist';
@@ -16,7 +15,7 @@ import geist from '@fontsource-variable/geist/files/geist-latin-wght-normal.woff
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Imprint: art that feels like you</title>
-  <meta name="description" content="Imprint makes original artwork from a mood you choose or music you love, drawn on your device for your phone, desktop, social posts or wall. Prototype." />
+  <meta name="description" content="Make wallpapers and prints from a feeling, a song, a date or a word. Imprint draws them on your device, in seconds. Prototype." />
   <meta name="robots" content="noindex" />
   <meta name="theme-color" content="#11161C" />
   <link rel="preload" as="font" type="font/woff2" href={serif} crossorigin />
@@ -27,13 +26,12 @@ import geist from '@fontsource-variable/geist/files/geist-latin-wght-normal.woff
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
-  <p class="proto" role="note">Prototype · <a href="/creative-lab/">Creative lab</a></p>
   <header class="nav">
     <a class="mark" href="#top" aria-label="Imprint, top of page">Imprint</a>
     <nav aria-label="Page">
-      <a href="#listen">How it works</a>
-      <a href="#print">The print</a>
-      <a class="btn btn-line small" href="/studio/">Create</a>
+      <a href="#exhibit">Try a word</a>
+      <a href="#lives">Where it lives</a>
+      <a class="btn btn-line small" href="/studio/">Open the Studio</a>
     </nav>
   </header>
 
@@ -52,53 +50,99 @@ import geist from '@fontsource-variable/geist/files/geist-latin-wght-normal.woff
       </div>
       <div class="h-copy">
         <h1>Art that feels <em>like you</em></h1>
-        <p class="lede">Start from a mood, or let a song you love shape it. Imprint draws an original piece in thousands of hair-fine lines, on your device, sized for your phone, your desktop or your wall.</p>
+        <p class="lede">Make wallpapers and prints from a feeling, a song, a date or a word. Imprint draws each piece in seconds, on your device, for your phone, your desktop or your wall.</p>
         <div class="actions">
-          <a class="btn btn-paper" href="/studio/">Create your artwork</a>
-          <a class="btn btn-ghost" href="#listen">See sound become art</a>
+          <a class="btn btn-paper" href="/studio/">Make yours</a>
+          <a class="btn btn-ghost" href="#exhibit">Try it with a word</a>
         </div>
       </div>
-      <p class="h-label" aria-hidden="true"><span>From sound · synthetic voice demo, 0:18</span>Flow · Nocturne · seed 12</p>
+      <p class="h-label" aria-hidden="true"><span>Flow, from an 18-second synthetic voice demo</span>Nocturne · seed 12</p>
       <figure class="sr-only"><figcaption>Behind the headline: an artwork drawn from an 18-second synthetic voice demonstration, a luminous current of silver and gold strands sweeping across a night-blue ground.</figcaption></figure>
     </section>
 
-    <section class="intro" aria-labelledby="intro-h">
-      <h2 id="intro-h">Choose a mood and it is yours in seconds. Bring a song and its sound becomes the shape.</h2>
+    <section class="exhibit" id="exhibit" aria-labelledby="ex-h">
+      <div class="ex-copy">
+        <h2 id="ex-h">One word, three artworks</h2>
+        <p>Type a name or a word. Its letters, in order, set where the line sits: <em>a</em> low, <em>z</em> high. Pick a feeling for colour and pace. Flow, Echo and Matter each read it their own way.</p>
+        <label class="ex-field"><span class="sr-only">A name or a word</span><input class="ex-word" type="text" value="juniper" maxlength="24" autocomplete="off" spellcheck="false" /></label>
+        <canvas class="ex-score" role="img" aria-label="The letters of juniper as a line"></canvas>
+        <div class="ex-moods" role="group" aria-label="Feeling">
+          <button type="button" class="ex-mood" data-mood="serene" aria-pressed="true">Serene</button>
+          <button type="button" class="ex-mood" data-mood="euphoric" aria-pressed="false">Euphoric</button>
+          <button type="button" class="ex-mood" data-mood="melancholic" aria-pressed="false">Melancholic</button>
+          <button type="button" class="ex-mood" data-mood="energetic" aria-pressed="false">Energetic</button>
+          <button type="button" class="ex-mood" data-mood="ethereal" aria-pressed="false">Ethereal</button>
+          <button type="button" class="ex-mood" data-mood="intense" aria-pressed="false">Intense</button>
+        </div>
+        <p class="ex-status" role="status">Drawn on this device.</p>
+      </div>
+      <div class="ex-wall">
+        <figure class="ex-piece" data-medium="flow">
+          <div class="ex-frame"><img src="/art3/ex-juniper-flow.webp" alt="" width="720" height="900" loading="lazy" decoding="async" /><canvas aria-hidden="true"></canvas></div>
+          <figcaption><strong>Flow</strong> Silk strands follow one gesture. <a class="ex-open" href="/studio/">Make this one</a></figcaption>
+        </figure>
+        <figure class="ex-piece" data-medium="echo">
+          <div class="ex-frame"><img src="/art3/ex-juniper-echo.webp" alt="" width="720" height="900" loading="lazy" decoding="async" /><canvas aria-hidden="true"></canvas></div>
+          <figcaption><strong>Echo</strong> A ring of dots you can read like a score. <a class="ex-open" href="/studio/">Make this one</a></figcaption>
+        </figure>
+        <figure class="ex-piece" data-medium="matter">
+          <div class="ex-frame"><img src="/art3/ex-juniper-matter.webp" alt="" width="720" height="900" loading="lazy" decoding="async" /><canvas aria-hidden="true"></canvas></div>
+          <figcaption><strong>Matter</strong> One ribbon, lit like a sculpture. <a class="ex-open" href="/studio/">Make this one</a></figcaption>
+        </figure>
+      </div>
     </section>
 
-    <Signature id="listen" cta="/studio/" />
+    <Signature id="listen" recording="piano" seed="7" palette="nocturne" cta="/studio/" />
 
-    <section class="print" id="print" aria-labelledby="print-h">
-      <div class="print-wall">
-        <figure class="framed">
-          <img src="/art2/print-lullaby-indigo.webp" srcset="/art2/print-lullaby-indigo-sm.webp 800w, /art2/print-lullaby-indigo.webp 1600w" sizes="(max-width: 760px) 80vw, 38vw" width="1600" height="2000" loading="lazy" decoding="async" alt="An artwork in indigo and slate with a thread of ochre: a current of fine lines curling into two eddies, drawn from a 28-second lullaby" />
+    <section class="lives" id="lives" aria-labelledby="lives-h">
+      <h2 id="lives-h">Sized for where you’ll see it</h2>
+      <p class="lives-lede">Each format is composed again, not cropped, so the clock, the dock and app buttons land on calm ground. Text is optional and off by default.</p>
+      <div class="lives-grid">
+        <figure class="lv lv-desk">
+          <div class="desk"><div class="desk-screen"><img src="/art3/live-desktop.webp" alt="A desktop wallpaper in pale celadon: one combed current of green and rose strands crossing the screen" width="1600" height="900" loading="lazy" decoding="async" /><span class="desk-bar" aria-hidden="true"></span><span class="desk-dock" aria-hidden="true"></span></div><div class="desk-stand" aria-hidden="true"></div></div>
+          <figcaption>Desktop, 3840 × 2160. Flow, from the date 21.09.2019.</figcaption>
         </figure>
-        <figure class="loupe">
-          <img src="/art2/print-detail.webp" width="600" height="600" loading="lazy" decoding="async" alt="Detail of the same print at full size: individual hair-fine lines overlapping like silk" />
-          <figcaption>Actual size, 2 in across</figcaption>
+        <figure class="lv lv-phone">
+          <div class="phone"><img src="/art3/live-phone.webp" alt="A phone lock screen with a dark wallpaper: a glowing knot of amber strands below the clock" width="645" height="1398" loading="lazy" decoding="async" /><span class="ph-time" aria-hidden="true">9:41</span><span class="ph-date" aria-hidden="true">Saturday 14 June</span></div>
+          <figcaption>Phone, 1290 × 2796. Flow, from the word “ines”.</figcaption>
+        </figure>
+        <figure class="lv lv-print">
+          <div class="framed"><img src="/art2/print-lullaby-indigo.webp" srcset="/art2/print-lullaby-indigo-sm.webp 800w, /art2/print-lullaby-indigo.webp 1600w" sizes="(max-width: 760px) 80vw, 30vw" width="1600" height="2000" loading="lazy" decoding="async" alt="A framed print in indigo and slate: a current of fine lines curling into two eddies" /></div>
+          <img class="loupe" src="/art2/print-detail.webp" width="600" height="600" loading="lazy" decoding="async" alt="Detail of the same print at full size: individual hair-fine lines overlapping like silk" />
+          <figcaption>Print, 16 × 20 in at 300 ppi. Flow, from a 28-second synthetic lullaby demo. The circle shows it at actual size.</figcaption>
+        </figure>
+        <figure class="lv lv-post">
+          <div class="post"><img src="/art3/live-post.webp" alt="A square post: a ring of indigo dots and amber ticks on pale paper" width="1080" height="1080" loading="lazy" decoding="async" /></div>
+          <figcaption>Square post, 2160 × 2160. Echo, from the word “rosa”.</figcaption>
         </figure>
       </div>
-      <div class="print-copy">
-        <p class="eyebrow">What you receive</p>
-        <h2 id="print-h">Close up, it is still <em>drawing</em></h2>
-        <p>Each piece is ten thousand strands of translucent ink laid over one another, so it holds up at arm’s length and at a fingertip. The lullaby behind this text is 28 seconds long; its quiet ending is the open paper on the right.</p>
-        <dl class="spec">
-          <div><dt>Size</dt><dd>Up to 16 × 20 in at 300 ppi (4800 × 6000 px)</dd></div>
-          <div><dt>Edition</dt><dd>One set of choices, one composition. The saved settings reproduce it.</dd></div>
-          <div><dt>Plate</dt><dd>Your title, date and inscription, where the shape came from, and the artwork’s code</dd></div>
-          <div><dt>Status</dt><dd>Free to make and download now. Printed posters are not available yet.</dd></div>
-        </dl>
-      </div>
+    </section>
+
+    <section class="begin" aria-labelledby="begin-h">
+      <h2 id="begin-h">Start with whatever you have</h2>
+      <dl class="begin-list">
+        <div><dt>A feeling</dt><dd>Six to choose from, each with its own colour, pace and movement. Set how strong it is. Ready the moment the Studio opens.</dd></div>
+        <div><dt>A sound</dt><dd>A song you own, a voice note, or a few seconds played out loud to your microphone. Its loudness, pitch and rhythm become the shape. Analysed on your device, never uploaded.</dd></div>
+        <div><dt>A moment</dt><dd>A date that matters. Its digits, in order, become the swells of the piece.</dd></div>
+        <div><dt>A word</dt><dd>A name, initials or a word. Its letters become the line.</dd></div>
+      </dl>
+      <p class="begin-note">Imprint doesn’t guess what your inputs mean. Each one has one fixed, visible rule, shown next to the artwork. The same choices always give the same composition.</p>
     </section>
 
     <section class="close" aria-labelledby="close-h">
-      <h2 id="close-h">Your music never leaves your device</h2>
-      <p>When you bring a song, Imprint measures it in your browser, keeps about 1,700 numbers and forgets the audio. The artwork cannot be played back, and it doesn’t pretend to be. Pieces made from a mood say so on the artwork.</p>
+      <div>
+        <h2 id="close-h">Made on your device</h2>
+        <p>There is no account and no upload. When you bring a sound, Imprint measures it in your browser, keeps about 1,700 numbers and forgets the audio. The artwork can’t be played back. Every format is free to download while Imprint is a prototype; prints are not for sale yet.</p>
+      </div>
       <a class="btn btn-ink" href="/studio/">Open the Studio</a>
     </section>
   </main>
-  <footer class="foot"><span class="mark">Imprint</span><span>Every memory has a shape.</span></footer>
+  <footer class="foot"><span class="mark">Imprint</span><span>Prototype · <a href="/creative-lab/">Creative lab</a></span></footer>
 
+  <script>
+    import { mountExhibit } from '../scripts/exhibit.ts';
+    mountExhibit(document.querySelector<HTMLElement>('.exhibit')!);
+  </script>
   <script>
     // Hero depth: three layers drift with the pointer (or touch) and a raking light follows it across the strands.
     const hero = document.querySelector<HTMLElement>('.hero')!;
@@ -151,7 +195,6 @@ import geist from '@fontsource-variable/geist/files/geist-latin-wght-normal.woff
   </style>
 
   <style>
-    .proto { position: fixed; z-index: 40; right: 1rem; bottom: 1rem; margin: 0; font-size: .78rem; color: var(--mist); background: rgb(17 22 28 / .82); padding: .45rem .8rem; border-radius: 999px; backdrop-filter: blur(6px); }
     .nav { position: absolute; z-index: 20; inset: 0 0 auto 0; display: flex; justify-content: space-between; align-items: center; padding: 1.4rem clamp(1.5rem, 4vw, 3.5rem); }
     .mark { font: 400 1.7rem/1 var(--display); text-decoration: none; letter-spacing: -.01em; }
     .nav nav { display: flex; gap: 1.8rem; align-items: center; font-size: .95rem; }
@@ -175,41 +218,85 @@ import geist from '@fontsource-variable/geist/files/geist-latin-wght-normal.woff
     .h-label { position: absolute; right: clamp(1.5rem, 4vw, 3.5rem); bottom: clamp(3rem, 9vh, 6rem); margin: 0; font-size: .82rem; color: var(--mist); text-align: right; line-height: 1.5; }
     .h-label span { display: block; color: var(--paper); }
 
-    .intro { padding: clamp(6rem, 16vh, 11rem) clamp(1.5rem, 4vw, 3.5rem) clamp(2rem, 6vh, 4rem); }
-    .intro h2 { font: 400 clamp(2.1rem, 4.4vw, 4.6rem)/1.02 var(--display); letter-spacing: -.015em; max-width: 22ch; margin: 0; text-wrap: balance; }
 
-    /* The print, on paper */
-    .print { background: var(--paper); color: var(--ink); display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: clamp(2rem, 6vw, 7rem); align-items: center; padding: clamp(5rem, 14vh, 10rem) clamp(1.5rem, 5vw, 5rem); }
-    .print-wall { position: relative; }
-    .framed { margin: 0; background: #FBF8F2; padding: clamp(1.2rem, 3vw, 2.6rem); box-shadow: 0 0 0 1px rgb(40 30 20 / .08), 0 40px 70px -36px rgb(40 30 20 / .55); max-width: 34rem; }
-    .framed img { display: block; width: 100%; height: auto; }
-    .loupe { position: absolute; right: 0; bottom: -2.5rem; width: clamp(9rem, 17vw, 15rem); margin: 0; }
-    .loupe img { display: block; width: 100%; height: auto; border-radius: 50%; box-shadow: 0 0 0 6px var(--paper), 0 24px 40px -20px rgb(40 30 20 / .6); }
-    .loupe figcaption { font-size: .8rem; color: var(--ink-2); text-align: center; margin-top: .9rem; }
-    .eyebrow { font: 500 .8rem/1 var(--text); letter-spacing: .14em; text-transform: uppercase; color: var(--gold-ink); margin: 0 0 1.2rem; }
-    .print-copy h2, .hands h2, .close h2 { font: 400 clamp(2.6rem, 5.4vw, 5.6rem)/.95 var(--display); letter-spacing: -.02em; margin: 0 0 1.6rem; text-wrap: balance; }
-    .print-copy h2 em, .close h2 em { color: var(--gold-ink); }
-    .print-copy > p { font-size: 1.1rem; line-height: 1.6; color: var(--ink-2); max-width: 32rem; margin: 0 0 2.4rem; }
-    .spec { margin: 0; border-top: 1px solid rgb(23 23 26 / .14); max-width: 32rem; }
-    .spec div { display: grid; grid-template-columns: 6.5rem 1fr; gap: 1rem; padding: .95rem 0; border-bottom: 1px solid rgb(23 23 26 / .14); }
-    .spec dt { font-weight: 500; }
-    .spec dd { margin: 0; color: var(--ink-2); }
+    h2 { text-wrap: balance; }
+    .sec-h { font: 400 clamp(2.6rem, 5.4vw, 5.4rem)/.95 var(--display); letter-spacing: -.02em; margin: 0 0 1.4rem; }
 
-    .hands { background: var(--paper); color: var(--ink); padding: clamp(3rem, 8vh, 6rem) clamp(1.5rem, 5vw, 5rem) clamp(5rem, 14vh, 10rem); }
-    .hands-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: clamp(1rem, 2.4vw, 2.4rem); align-items: end; }
-    .hand { margin: 0; }
-    .hand img { display: block; width: 100%; height: auto; }
-    .h2 { margin-bottom: 4rem; }
-    .hand figcaption { margin-top: 1rem; color: var(--ink-2); max-width: 24rem; line-height: 1.5; }
-    .hand strong { display: block; font: 400 1.9rem/1.1 var(--display); color: var(--ink); margin-bottom: .2rem; }
+    /* Exhibition: one word, three mediums, drawn live */
+    .exhibit { display: grid; grid-template-columns: minmax(18rem, 26rem) minmax(0, 1fr); gap: clamp(2rem, 4vw, 4.5rem); align-items: center; padding: clamp(5rem, 13vh, 9rem) clamp(1.5rem, 4vw, 3.5rem); }
+    .ex-copy h2 { font: 400 clamp(2.6rem, 4.6vw, 4.8rem)/.95 var(--display); letter-spacing: -.02em; margin: 0 0 1.3rem; }
+    .ex-copy > p { color: #DDD7CB; font-size: 1.05rem; line-height: 1.6; margin: 0 0 1.8rem; max-width: 26rem; }
+    .ex-copy em { font-family: var(--display); font-size: 1.15em; color: var(--gold); }
+    .ex-field input { width: 100%; background: transparent; border: 0; border-bottom: 1px solid rgb(242 237 227 / .4); color: var(--paper); font: 400 clamp(2.6rem, 4vw, 3.6rem)/1.1 var(--display); padding: .2rem 0 .4rem; border-radius: 0; }
+    .ex-field input:focus { outline: none; border-bottom-color: var(--gold); }
+    .ex-score { display: block; width: 100%; height: 3.6rem; margin: 1rem 0 1.2rem; }
+    .ex-moods { display: flex; flex-wrap: wrap; gap: .1rem .95rem; }
+    .ex-mood { background: none; border: 0; padding: 0; min-height: 44px; color: var(--mist); font: 400 1.3rem/1 var(--display); cursor: pointer; border-bottom: 1px solid transparent; transition: color .2s, border-color .2s; }
+    .ex-mood:hover { color: var(--paper); }
+    .ex-mood[aria-pressed='true'] { color: var(--paper); border-bottom-color: var(--gold); }
+    .ex-status { font-size: .85rem; color: var(--mist); margin: 1.2rem 0 0; min-height: 1.4em; }
+    .ex-wall { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(.8rem, 1.6vw, 1.6rem); align-items: start; }
+    .ex-piece { margin: 0; }
+    .ex-piece:nth-child(2) { margin-top: clamp(2rem, 6vh, 4.5rem); }
+    .ex-piece:nth-child(3) { margin-top: clamp(1rem, 3vh, 2.2rem); }
+    .ex-frame { position: relative; aspect-ratio: 4 / 5; background: #0D1115; box-shadow: 0 30px 60px -34px rgb(0 0 0 / .9); overflow: hidden; }
+    .ex-frame img, .ex-frame canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+    .ex-frame canvas { opacity: 0; transition: opacity .5s ease; }
+    .ex-piece[data-live='true'] canvas { opacity: 1; }
+    .ex-piece[data-fresh='a'] canvas { animation: ex-in-a .6s cubic-bezier(.2,.7,.2,1); }
+    .ex-piece[data-fresh='b'] canvas { animation: ex-in-b .6s cubic-bezier(.2,.7,.2,1); }
+    @keyframes ex-in-a { from { opacity: .4; filter: blur(8px); } }
+    @keyframes ex-in-b { from { opacity: .4; filter: blur(8px); } }
+    .ex-piece[data-unavailable='true'] canvas { display: none; }
+    .ex-piece figcaption { margin-top: .9rem; font-size: .9rem; line-height: 1.5; color: var(--mist); }
+    .ex-piece strong { display: block; font: 400 1.6rem/1.1 var(--display); color: var(--paper); margin-bottom: .2rem; }
+    .ex-open { display: inline-block; margin-top: .3rem; color: var(--paper); text-underline-offset: .25em; }
 
-    .close { background: var(--paper); color: var(--ink); text-align: center; padding: clamp(4rem, 12vh, 9rem) 1.5rem clamp(5rem, 14vh, 10rem); border-top: 1px solid rgb(23 23 26 / .1); }
-    .close h2 { margin-inline: auto; max-width: 16ch; }
-    .close > p { color: var(--ink-2); font-size: 1.1rem; max-width: 34rem; margin: 0 auto 2.2rem; }
-    .close .fine { font-size: .9rem; margin-top: 1.4rem; }
+    /* Where it lives: on paper */
+    .lives { background: var(--paper); color: var(--ink); padding: clamp(5rem, 13vh, 9rem) clamp(1.5rem, 5vw, 5rem); }
+    .lives h2 { font: 400 clamp(2.6rem, 5vw, 5.2rem)/.95 var(--display); letter-spacing: -.02em; margin: 0 0 1.2rem; max-width: 14ch; }
+    .lives-lede { color: var(--ink-2); font-size: 1.08rem; line-height: 1.6; max-width: 34rem; margin: 0 0 clamp(3rem, 7vh, 5rem); }
+    .lives-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: clamp(1.5rem, 3vw, 3rem) clamp(1rem, 2vw, 2rem); align-items: end; }
+    .lv { margin: 0; }
+    .lv figcaption { margin-top: 1rem; font-size: .88rem; color: var(--ink-2); line-height: 1.5; max-width: 26rem; }
+    .lv img { display: block; width: 100%; height: auto; }
+    .lv-desk { grid-column: 1 / 9; }
+    .lv-phone { grid-column: 9 / 13; justify-self: center; width: min(100%, 15rem); }
+    .lv-print { grid-column: 2 / 7; position: relative; margin-top: clamp(1rem, 4vh, 3rem); }
+    .lv-post { grid-column: 8 / 12; }
+    .desk-screen { position: relative; border: clamp(6px, .8vw, 12px) solid #1B1C1E; border-radius: 10px 10px 4px 4px; overflow: hidden; background: #1B1C1E; box-shadow: 0 40px 70px -40px rgb(40 30 20 / .6); }
+    .desk-bar { position: absolute; inset: 0 0 auto 0; height: 2.8%; background: rgb(255 255 255 / .35); backdrop-filter: blur(6px); }
+    .desk-dock { position: absolute; left: 32%; right: 32%; bottom: 2.5%; height: 6%; border-radius: 10px; background: rgb(255 255 255 / .38); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .5); }
+    .desk-stand { width: 18%; height: clamp(1.4rem, 3vw, 2.6rem); margin: 0 auto; background: linear-gradient(#cfcac0, #b9b3a7); clip-path: polygon(20% 0, 80% 0, 100% 100%, 0 100%); }
+    .phone { position: relative; border: 7px solid #111214; border-radius: 2.4rem; overflow: hidden; background: #111; box-shadow: 0 40px 60px -34px rgb(40 30 20 / .7); }
+    .phone img { aspect-ratio: 1290 / 2796; }
+    .ph-time { position: absolute; left: 0; right: 0; top: 11%; text-align: center; font: 300 clamp(2.6rem, 4.4vw, 3.6rem)/1 var(--text); color: rgb(255 248 236 / .92); letter-spacing: -.02em; }
+    .ph-date { position: absolute; left: 0; right: 0; top: 8%; text-align: center; font: 500 .72rem/1 var(--text); color: rgb(255 248 236 / .85); }
+    .framed { background: #FBF8F2; padding: clamp(1rem, 2.4vw, 2.2rem); box-shadow: 0 0 0 1px rgb(40 30 20 / .08), 0 40px 70px -36px rgb(40 30 20 / .55); }
+    .loupe { position: absolute; right: -1.5rem; bottom: 4.5rem; width: clamp(7.5rem, 12vw, 11rem) !important; border-radius: 50%; box-shadow: 0 0 0 6px var(--paper), 0 24px 40px -20px rgb(40 30 20 / .6); }
+    .post { background: #fff; padding: .8rem .8rem 2.6rem; box-shadow: 0 0 0 1px rgb(40 30 20 / .1), 0 30px 50px -36px rgb(40 30 20 / .5); position: relative; }
+    .post::after { content: ''; position: absolute; left: .8rem; bottom: 1rem; width: 4.2rem; height: .55rem; border-radius: 4px; background: rgb(23 23 26 / .14); box-shadow: 5rem 0 0 rgb(23 23 26 / .08); }
+
+    /* Begin with: an editorial list, not cards */
+    .begin { background: var(--paper); color: var(--ink); padding: 0 clamp(1.5rem, 5vw, 5rem) clamp(5rem, 12vh, 8rem); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: 1rem clamp(2rem, 6vw, 6rem); border-top: 1px solid rgb(23 23 26 / .1); padding-top: clamp(4rem, 10vh, 7rem); }
+    .begin h2 { font: 400 clamp(2.4rem, 4.4vw, 4.4rem)/.95 var(--display); letter-spacing: -.02em; margin: 0; max-width: 11ch; }
+    .begin-list { margin: 0; }
+    .begin-list div { display: grid; grid-template-columns: 11rem 1fr; gap: 1.5rem; padding: 1.1rem 0; border-bottom: 1px solid rgb(23 23 26 / .14); }
+    .begin-list div:first-child { border-top: 1px solid rgb(23 23 26 / .14); }
+    .begin-list dt { font: 400 1.9rem/1 var(--display); }
+    .begin-list dd { margin: 0; color: var(--ink-2); line-height: 1.55; }
+    .begin-note { grid-column: 2; color: var(--ink-2); font-size: .95rem; margin: 1.2rem 0 0; max-width: 38rem; }
+
+    .close { background: var(--paper); color: var(--ink); display: flex; justify-content: space-between; align-items: end; gap: 2rem; padding: clamp(3rem, 8vh, 5rem) clamp(1.5rem, 5vw, 5rem) clamp(4rem, 10vh, 7rem); border-top: 1px solid rgb(23 23 26 / .1); }
+    .close h2 { font: 400 clamp(2.2rem, 3.6vw, 3.6rem)/1 var(--display); letter-spacing: -.02em; margin: 0 0 1rem; }
+    .close p { color: var(--ink-2); font-size: 1.02rem; max-width: 40rem; margin: 0; line-height: 1.6; }
     .foot { background: var(--paper); color: var(--ink-2); display: flex; justify-content: space-between; padding: 1.6rem clamp(1.5rem, 5vw, 5rem) 2.4rem; border-top: 1px solid rgb(23 23 26 / .1); font-size: .9rem; }
     .foot .mark { color: var(--ink); font-size: 1.4rem; }
 
+    @media (max-width: 1000px) {
+      .exhibit { grid-template-columns: 1fr; }
+      .ex-copy > p { max-width: 34rem; }
+    }
     @media (max-width: 760px) {
       .nav nav > a:not(.btn) { display: none; }
       .h-art img { object-position: 50% 0; }
@@ -217,12 +304,18 @@ import geist from '@fontsource-variable/geist/files/geist-latin-wght-normal.woff
       .h-copy h1 { font-size: clamp(3.2rem, 15vw, 4.6rem); margin-bottom: 1.2rem; }
       .lede { margin-bottom: 1.5rem; }
       .h-label { display: none; }
-      .print { grid-template-columns: 1fr; }
-      .loupe { width: 8.5rem; right: -.4rem; bottom: -2rem; }
-      .hands-grid { grid-template-columns: 1fr 1fr; }
-      .h1 { grid-column: 1 / -1; }
-      .h2 { margin-bottom: 0; }
-      .proto { position: absolute; left: 1.25rem; right: auto; top: 4.6rem; bottom: auto; }
+      .ex-wall { grid-template-columns: repeat(3, 72vw); overflow-x: auto; scroll-snap-type: x mandatory; margin: 0 calc(-1 * clamp(1.5rem, 4vw, 3.5rem)); padding: 0 clamp(1.5rem, 4vw, 3.5rem) 1rem; }
+      .ex-piece { scroll-snap-align: center; margin-top: 0 !important; }
+      .lives-grid { grid-template-columns: 1fr 1fr; }
+      .lv-desk { grid-column: 1 / -1; }
+      .lv-phone { grid-column: 1; width: 100%; }
+      .lv-post { grid-column: 2; align-self: center; }
+      .lv-print { grid-column: 1 / -1; margin-right: 2rem; }
+      .loupe { right: -1.6rem; bottom: 5.5rem; }
+      .begin { grid-template-columns: 1fr; }
+      .begin-list div { grid-template-columns: 1fr; gap: .4rem; }
+      .begin-note { grid-column: 1; }
+      .close { flex-direction: column; align-items: flex-start; }
     }
   </style>
 </body>

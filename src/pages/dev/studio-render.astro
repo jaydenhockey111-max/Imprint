@@ -1,0 +1,41 @@
+---
+// Internal harness for tools/render-2b.mjs (headless): renders Studio projects exactly as the Studio does,
+// including wallpaper text. Not linked from any page.
+import '@fontsource/instrument-serif';
+import '@fontsource/instrument-serif/400-italic.css';
+import '@fontsource-variable/geist';
+---
+<html lang="en"><head><meta charset="utf-8"><title>Studio render harness</title><meta name="robots" content="noindex"></head>
+<body style="margin:0;background:#888">
+<canvas id="c"></canvas>
+<script>
+  import { familyOf } from '../../engine/config.ts';
+  import { generateFlow2 } from '../../engine/families/flow2.ts';
+  import { rasterize } from '../../engine/raster.ts';
+  import { getFormat } from '../../engine/studio/formats.ts';
+  import { newProject, sanitizeProject, toConfig, provenanceLabel } from '../../engine/studio/project.ts';
+  import { artworkId } from '../../engine/config.ts';
+  import { drawEchoBand, echoSceneFor } from '../../render/echo-sheet.ts';
+  import { renderMatter } from '../../studio/matter-view.ts';
+  import { drawOverlay, fontsReady } from '../../studio/plate.ts';
+  const canvas = document.getElementById('c') as HTMLCanvasElement;
+  (window as any).StudioRender = {
+    async render(job: { project: any; W?: number; H?: number; type?: string; quality?: number }) {
+      await fontsReady();
+      const p = sanitizeProject({ ...newProject('1407-1', 'serene'), ...job.project });
+      const f = getFormat(p.format);
+      const W = job.W ?? Math.round(f.W / 3), H = job.H ?? Math.round((f.H / f.W) * W);
+      const cfg = toConfig(p);
+      canvas.width = W; canvas.height = H;
+      const ctx = canvas.getContext('2d')!;
+      const fam = familyOf(cfg);
+      if (fam === 'flow') { const px = rasterize(generateFlow2(cfg, W / H), W, H); ctx.putImageData(new ImageData(new Uint8ClampedArray(px.buffer), W, H), 0, 0); }
+      else if (fam === 'echo') drawEchoBand(ctx, echoSceneFor(cfg, W, H), W, H, 0);
+      else { const px = await renderMatter(cfg, W, H, 'full'); ctx.putImageData(new ImageData(new Uint8ClampedArray(px.buffer), W, H), 0, 0); }
+      drawOverlay(ctx, p, W, H, provenanceLabel(p), artworkId(cfg));
+      return { url: canvas.toDataURL(job.type ?? 'image/webp', job.quality ?? 0.9), id: artworkId(cfg), label: provenanceLabel(p) };
+    },
+  };
+  (window as any).__ready = true;
+</script>
+</body></html>

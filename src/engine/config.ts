@@ -13,7 +13,7 @@ export type ParamValue = number | string | boolean;
  * It never holds audio, file names or other personal data.
  */
 export type Source =
-  | { kind: 'composed'; mood: string; composeVersion: number }
+  | { kind: 'composed'; mood: string; composeVersion: number; intensity?: number; date?: string; words?: string }
   | { kind: 'file' | 'mic' | 'demo'; durationSec: number; segment?: [number, number]; demo?: string };
 
 export interface ImprintConfig {
