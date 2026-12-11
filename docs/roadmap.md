@@ -1,8 +1,8 @@
 # Imprint implementation roadmap
 
-**Revision 2 (Phase 1.75, 2026-12-11).** Music-first repositioning. The Phase 0–1.5 roadmap is kept at `docs/history/roadmap-v1.md`; the reasoning is in `docs/phase-1.75-repositioning.md`.
+**Revision 3 (Phase 2C, 2026-12-11): proposed for founder approval.** Imprint 2.0: *Everything leaves an imprint.* The music-first roadmap (Revision 2) is kept at `docs/history/roadmap-v2-music-first.md`, and the first one at `docs/history/roadmap-v1.md`. The reasoning is in `docs/imprint-2.0-strategy.md`.
 
-Each phase starts only after owner approval. Each ends with a demo, real screenshots and a short report: what works, measured results, failures and open risks. Durations are rough estimates for agent-assisted work, not promises.
+Each phase starts only after owner approval. Each ends with a demo, real screenshots and a short report: what works, measured results, failures and open risks. A phase that fails its gate stops, and the plan is revised before the next phase starts.
 
 ---
 
@@ -11,58 +11,93 @@ Each phase starts only after owner approval. Each ends with a demo, real screens
 | Phase | Result | Record |
 |---|---|---|
 | 0: Preparation | Skills vendored, `CLAUDE.md`, architecture ADR, research | `docs/skill-readiness-report.md`, `docs/architecture.md` |
-| 1: Art prototypes and directions | FLOW, MATTER, ECHO; three landing directions; engine scaffold, local analysis, tests | `docs/phase-1-report.md` |
-| 1.5: Creative refinement | `flow@2` silk engine and ink rasterizer, audio-driven `matter@2`, unified landing, signature sequence, worker | `docs/phase-1.5-report.md` |
-| 1.75: Repositioning | Music-first product, input strategy, Studio v1 definition, this roadmap | `docs/phase-1.75-repositioning.md` |
-| 2A: Core creation studio | `/studio/`: six composed moods (no audio needed), variations, palettes, Texture/Movement/Gesture, plate, undo/redo, local save; upload, synthetic demos and experimental Listen; five recomposed formats with streaming PNG export; recipe links; minimal landing update. **Awaiting founder approval.** | `docs/phase-2a-report.md`, `docs/PROJECT_STATUS.md` |
+| 1: Art prototypes | FLOW, MATTER, ECHO; landing directions; engine, local analysis, tests | `docs/phase-1-report.md` |
+| 1.5: Creative refinement | `flow@2`, `matter@2`, unified landing, signature sequence, Worker | `docs/phase-1.5-report.md` |
+| 1.75: Repositioning | Music-first product and Studio v1 definition | `docs/phase-1.75-repositioning.md` |
+| 2A: Core creation studio | `/studio/`: moods, sound, formats, streaming export, recipe links | `docs/phase-2a-report.md` |
+| 2B: Meaning and originality | Personal inputs (feeling, date, word); Flow, Echo and Matter in the Studio; landing exhibition. Follow-ups P1–P3 (private links, clean metadata, no-WebGL fallback). **Provisionally approved, pending independent QA and founder visual review.** | `docs/phase-2b-report.md`, `docs/PROJECT_STATUS.md` |
+| 2C: Imprint 2.0 strategy and handoff | Strategy, universal input architecture, retention and monetization plan, Claude/Codex handoff (`AGENTS.md`, `.agents/skills`). No product code changed. **Awaiting founder approval.** | `docs/imprint-2.0-strategy.md` and companions |
 
-## Phase 2: Studio v1 (approved with revisions; 2A built, see above)
+## Phase 3A: Universal transformation engine (lab only)
 
-Founder decisions D1–D7 are recorded in `docs/PROJECT_STATUS.md`. Below is the original Phase 2 proposal, kept for reference; the founder reordered it so that no-audio creation comes first and Listen is experimental.
+**Goal:** prove that text, images, data and arbitrary files become art that is beautiful, *different per input*, deterministic and private, using the existing engines. No Studio or landing redesign.
+**Skills:** `algorithmic-art` (lead), `canvas-design`, `webapp-testing`, `optimize-web-animations` (Worker performance).
+**Build:** the adapters (`text@1`, `image@1`, `audio@1` wrapper, `data@1`, `file@1`), `map@1`, `mix@1`, Worker analysis with limits and cancellation, a creative-lab review page, a synthetic or original test corpus, and a differentiation tool. Design: `docs/universal-input-architecture.md`.
+**Acceptance criteria:**
+1. Same input → same config and ID (3 runs; Worker and Node).
+2. All Phase 2B tests pass; existing audio, mood, word and date IDs are unchanged.
+3. Sensitivity cases (architecture §4.5) pass; trivial edits don't change the ID.
+4. **Gate:** the differentiation metric (architecture §10.4) passes on a corpus of at least 40 inputs, **and** the founder's blind match of 6 renders to 6 inputs is well above chance.
+5. Leave-one-out: every input in every combination changes the piece.
+6. Every edge case (empty, one character, repeated characters, uniform or noisy image, constant data, malformed CSV, corrupt image, a 1 GB file, cancellation) gives a defined result or a typed error, never a hang.
+7. No network requests during analysis; configs, links and metadata contain no input content, file names or digests.
+8. Analysis time and peak memory measured for each input type, with the targets in architecture §8 met or the misses explained.
+9. A contact sheet of the corpus in Flow, Echo and Matter, inspected by eye, with weak cases named.
+**Exit:** if gate 4 fails, rework the mappings or propose `flow@3` geometry before Phase 3C.
 
-**Goal:** a person turns a song (including one they only stream) into a FLOW artwork for their phone, desktop, social or wall, without an account or payment.
-**Skills:** `algorithmic-art`, `design-taste-frontend`, `vercel-react-best-practices`, `webapp-testing`, `web-design-guidelines`.
+## Phase 3B: User evidence (before the UI redesign)
 
-1. **Engine:** `source` provenance and `format` in the canonical config; safe-zone composition per format (ships as `flow@3` if geometry changes, with `flow@2` kept renderable); `composeFeatures`; streaming PNG encoder (`CompressionStream`, pHYs); recipe link codec.
-2. **Inputs:** Upload (song-length files, segment picker); Listen (microphone, processing off, level meter, countdown, cancel); Compose (no audio, labelled); Demo (synthetic placeholders, labelled as placeholders until licensed music arrives).
-3. **Studio page:** six variations, eight palettes, Texture/Movement/Gesture, Phone/Desktop/Square/Story/Poster with safe-zone overlays, title plate with provenance, undo/reset, local save, PNG export in the Worker, Web Share, recipe link.
-4. **Tests:** golden configs per format; exact export dimensions and PNG validity; recipe round-trip; provenance label present on every plate; silence, short input, a 10-minute file, a corrupt file, microphone denied.
-5. **QA:** 1440×900, 1024, 768 and 390×844 in Chromium; keyboard; reduced motion; **Listen on one real iPhone and one real Android phone** (founder hardware; the container has no microphone).
+**Goal:** learn which inputs people bring and whether the reveal surprises them, using lab-quality outputs and a simple prototype.
+**Acceptance criteria:**
+1. 10–15 moderated sessions, recruited outside the founder's circle where possible, with notes and consent.
+2. Recorded per session: the inputs people chose, unprompted reactions to the reveal, whether they tried a second input, what they would share, and what they would pay for (stated, clearly marked as weak evidence).
+3. A privacy-friendly analytics design (D6) approved, with each event listed.
+4. A written decision: which 3–4 lead examples the landing will use, and whether to proceed to 3C.
 
-**Exit:** a report with measured render and export times, export dimensions, real-device Listen results and screenshots.
-**Out of scope:** the landing rewrite, payments, accounts, analytics, print fulfilment, MATTER/ECHO in the studio, animated editions.
+## Phase 3C: Universal Studio and landing
 
-## Phase 2B (was Phase 3): landing refinement and validation, after the studio review
+**Goal:** Import → Transform → Discover → Personalize → Collect → Share or Own, on one input surface, in the existing design language.
+**Skills:** `design-taste-frontend` (lead), `impeccable`, `no-ai-design-slop`, `vercel-react-best-practices`, `gsap-*`, `build-threejs-scroll-worlds`, `audit-reference-originality`.
+**Acceptance criteria:**
+1. One input surface accepts typing or pasting, dropping a file, recording, and examples; the input type is detected locally, with no type or engine picker before the first piece.
+2. First preview within 1.5 s of input on a mid-range Android phone (measured on a real device) and within 0.5 s on desktop; the reveal has a reduced-motion still.
+3. Discover shows all three mediums and at least three honest, input-specific readings generated from the mapping.
+4. Existing Personalize controls, formats and exports keep working (2B QA suite green).
+5. Sharing is private by default (decisions S5 and P2): unit tests and browser QA show no input content in links, cards or metadata.
+6. Accessibility: keyboard, focus, contrast and screen-reader labels; reduced motion; 390 px and 1440 px; LCP ≤ 2.5 s and CLS ≤ 0.1 measured; INP measured.
+7. The originality audit is run against real reference visuals (needs the missing references, see `docs/agent-compatibility.md` §5).
+8. PDF text input only if the pdf.js security review (architecture §3.6) is approved.
 
-**Skills:** `design-taste-frontend`, `no-ai-design-slop`, `audit-ai-design-slop`, `build-threejs-scroll-worlds`, `gsap-scrolltrigger`, `audit-reference-originality`.
+## Phase 4A: Local-first collections
 
-1. Hero: "Your music. Your masterpiece." with one primary CTA into the Studio. Keep the art-as-room hero.
-2. Re-voice the signature sequence for a song, driven by a licensed demo track.
-3. New sections: "Where it lives" (lock screen, desktop and framed poster as generic outlines) and "Bring any song" (the four modes and their labels).
-4. Remove the AI-looking patterns listed in the repositioning doc §7 (repeated italic accent words, the statement band, the style triptych, the centred close, eyebrow labels).
-5. About/privacy/help pages: local processing, provenance and reproducibility.
-6. **Validation:** 10–15 moderated sessions (can a streaming user make a wallpaper they would actually use within 3 minutes?); founder real-hardware review; LCP/INP/CLS measured with stated conditions.
+**Acceptance criteria:**
+1. Save, organize (named collections, a piece in several), revisit, reinterpret in another medium, and combine saved pieces: all work offline after the first load.
+2. Originals are not stored unless the person ticks the explicit option; the stored size is shown; delete-one and clear-all work.
+3. Collection export and import round-trip exactly (IDs identical).
+4. Yearly or monthly views and a "year in Imprints" composition, generated on request only.
+5. Collection export as a contact sheet and a printable PDF book.
+6. The Phase 2B localStorage project migrates into the library.
+7. No streaks, notifications or engagement prompts (decision R2).
+8. Storage measured with 1,000 pieces: size, load time, memory.
 
-## Phase 4: Monetization pilot (owner decisions first)
+## Phase 4B: Sharing the transformation
 
-Pick one or two experiments from the repositioning doc §6: printed poster via print-on-demand (server render from the recipe, with explicit consent and features only), pay-what-you-want, gift edition, musician licence. These need a hosted checkout or a merchant of record and server-side fulfilment; client-side gating is never security. If the owner is a minor, a parent or guardian owns the payment account and contracts. Legal check on song and artist names on sold prints first.
+**Acceptance criteria:**
+1. Before/after cards with abstracted input representations; original content only by explicit choice.
+2. A reveal-clip spike: codecs, file size and time on one iPhone and one Android phone. Build it only if it's under 10 s to produce and under 8 MB.
+3. Challenge links open the Studio ready for the recipient's own input; sealed, as P2.
+4. Combined pieces from two people's sealed inputs.
+5. Aggregate share and challenge counts only, through the approved analytics (no content, no IDs).
 
-**Exit:** one real end-to-end purchase (the owner's card, refunded) with evidence. Until then the product is not "launched".
+## Phase 5: Monetization pilot (owner decisions first)
 
-## Phase 5: Browser QA, performance and launch review
+One offer: Physical Editions (printed poster). Hosted checkout or a merchant of record; server render from the config only, with explicit consent; legal review; a parent or guardian owns accounts and contracts if required.
+**Acceptance criteria:** one real end-to-end purchase (the founder's card, refunded) with evidence; real orders from people outside the founder's circle; print colour checked against the screen. Until then the product is not "launched".
 
-Playwright matrix (Chromium here; WebKit and Firefox if available; report the gaps) at 1440/1024/768/390/360; accessibility (keyboard, focus, contrast, screen readers, reduced motion, 200% zoom); long-session memory (Studio open 10 minutes, 100 regenerations); privacy (the network log during the full flow shows no audio or features leaving the device, except an opted-in print order); legal pages; trademark search for the name and tagline.
+## Phase 6: Launch QA and project skills
 
-## Phase 6: Project skills from real conventions
-
-`skill-creator`: `imprint-brand`, `imprint-generative-engine`, `imprint-motion`, `imprint-audio`, `imprint-export`, `imprint-quality-gate`, built from the conventions actually established.
+Browser matrix (Chromium; WebKit and Firefox where available, with gaps reported), real devices, accessibility, long-session memory, privacy network log, legal pages, trademark search for the name and tagline. Then `skill-creator`: `imprint-brand`, `imprint-generative-engine`, `imprint-inputs`, `imprint-motion`, `imprint-export`, `imprint-quality-gate`, built from established conventions and mirrored into `.agents/skills`.
 
 ---
 
 ## Owner decisions needed now
 
-See `docs/phase-1.75-repositioning.md` §11 (D1–D7): positioning, FLOW-only studio, the social mark, demo music sourcing, Listen in Phase 2, analytics, and the Phase 2 scope.
+S1–S9 in `docs/imprint-2.0-strategy.md` §10 and R1–R7 in `docs/retention-and-monetization.md` §6.
 
 ## Top risks
 
-See `docs/phase-1.75-repositioning.md` §10. The three that decide the product: microphone quality on real phones (R1), whether people see *their* song in the art (R2), and whether anyone pays for prints (R5).
+1. **Convergence:** different inputs look alike (Phase 3A gate).
+2. **Novelty without return:** collections may not bring people back (measured from 4A).
+3. **No willingness to pay:** untested (Phase 5).
+4. **Sensitive inputs leak through sharing:** mitigated by sealed-by-default sharing and tests; still the highest-impact failure.
+5. **No real-device evidence yet** for Matter, export memory or analysis speed on phones.

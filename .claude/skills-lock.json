@@ -315,6 +315,15 @@
       "license": "Apache-2.0",
       "vendoredOn": "2026-12-11",
       "note": "Skill v4.13.8. Its scripts/impeccable launcher downloads a platform binary from GitHub releases; it has not been run here. Use the reference docs directly (the skill's documented fallback)."
+    },
+    {
+      "name": "caveman",
+      "tier": "optional",
+      "repo": "https://github.com/JuliusBrussee/caveman",
+      "commit": "c5fea1e0b4f1",
+      "path": "skills/caveman",
+      "license": "Apache-2.0",
+      "note": "Installed with `npx skills add` (canonical copy in .agents/skills/caveman, symlinked from .claude/skills/caveman; also pinned in root skills-lock.json). Instructions only: no scripts or hooks. LICENSE copied from upstream at the pinned commit. Sibling skills ultracave/megacave (aliases /caveman ultra, /caveman wenyan) are not installed."
     }
   ]
 }

@@ -1,8 +1,26 @@
 # Imprint: project status
 
-**Updated 2026-12-11 · Branch `claude/vibrant-wright-vvktsi` (from Phase 2A `5132de6`) · Phase 2B provisionally approved, pending independent QA (to be done in Codex) and founder visual review. Privacy and compatibility follow-ups (P1–P3 below) are done. Monetization, acquisition and later phases have not started.**
+**Updated 2026-12-11 · Branch `claude/vibrant-wright-vvktsi` · Phase 2C (Imprint 2.0 strategy and Claude/Codex handoff) written, awaiting founder approval. Phase 2B is provisionally approved, pending independent QA (to be done in Codex) and founder visual review; its privacy and compatibility follow-ups (P1–P3) are done and re-verified. Phase 3A (universal transformation engine) is designed, not approved and not started. Monetization has not started.**
 
-## Positioning (founder-approved, Phase 1.75 revisions)
+## Phase 2C: Imprint 2.0 strategy and handoff (2026-12-11, awaiting approval)
+
+**Proposed positioning:** *Everything leaves an imprint.* *Turn anything into something beautiful.* A universal personal art platform: text, images, audio, data, PDF text (later) and any file (labelled as a digital fingerprint), alone or combined, become deterministic art in Flow, Echo and Matter on the device. Statistics, never claimed meaning.
+
+| Document | Contents |
+|---|---|
+| `docs/imprint-2.0-strategy.md` | Evidence against hypotheses, a critical review of the founder's assumptions, the journey (Import → Transform → Discover → Personalize → Collect → Share or Own), sequence, success measures, decisions S1–S9 |
+| `docs/universal-input-architecture.md` | Adapters, descriptors, mappings, combination by role, config and provenance, limits and security, performance targets, reuse, Phase 3A acceptance criteria |
+| `docs/retention-and-monetization.md` | Local-first collections, sharing the transformation, four revenue categories and why client-side gating can't protect digital ones, pilot design, decisions R1–R7 |
+| `docs/agent-compatibility.md` | Shared instructions, Codex skill discovery (verified from Codex source), the skill inventory and dependencies, Claude-only capabilities, missing references, handoff checklist |
+| `AGENTS.md` | Codex entry point |
+| `docs/roadmap.md` | Revision 3: phases 3A–6 with acceptance criteria (Revision 2 archived in `docs/history/`) |
+
+- **Codex compatibility (done):** `.agents/skills/<name>` directory symlinks to the 40 vendored skills in `.claude/skills/` (Codex reads `.agents/skills`, not `.claude/skills`). Caveman's upstream Apache-2.0 LICENSE was added and the skill was pinned in `.claude/skills-lock.json`. All 41 skills meet Codex's frontmatter limits. The official Codex docs site was unreachable from this container, and Codex itself was not run here.
+- **No product code changed in 2C.** `npx vitest run`: 48/48 (includes the five P2 privacy tests).
+- **Phase 3A brief received during 2C:** it asks for the "approved" 2.0 strategy, which is exactly what 2C produces and the founder hasn't approved yet. Implementation is therefore paused at this gate. Its Step 1 (agent compatibility) was done as part of 2C. The 3A design and acceptance criteria are ready.
+- **Pending founder decisions:** S1–S9 (strategy), R1–R7 (retention and monetization).
+
+## Positioning (founder-approved, Phase 1.75 revisions; superseded by Phase 2C if approved)
 
 **Art that feels like you.** Imprint is a personalized generative art studio inspired by music, mood, identity and imagination. Music is the main marketing angle, not a limit on creation: the first-time path needs no audio, microphone, account or external service. Turning real audio into art is a signature feature, and audio-derived pieces are always labelled apart from composed ones.
 
@@ -54,6 +72,7 @@
 
 ## Next (each needs founder approval)
 
+0. **Founder review of Phase 2C** (decisions S1–S9, R1–R7). Then Phase 3A per `docs/roadmap.md`.
 1. **Independent QA (Codex) and founder visual review of Phase 2B.**
 2. Real-device pass: iPhone and Android for Listen, export memory at poster size, layout.
 3. Licensed demo music (D4). Analytics plan (D6), privacy-friendly, not built.

@@ -192,3 +192,13 @@ Storage: one `localStorage` key, `imprint.studio.project.v1`, holding the projec
 | `tools/qa-studio.mjs`, `tools/vitals.mjs` | Browser QA of the full journey; lab LCP/CLS/long-task measurement. |
 
 **Privacy follow-up (P2/P3).** `Source` (composed) records `inputs: ('date' | 'word')[]` instead of the values. `Project.sealed` holds the quantized derived features of a piece opened from a private link. `encodeRecipe(p, { includePersonal })` defaults to sealing. `provenanceLabel(p, demo, { private: true })` names only the kinds of input, for files and cards.
+
+## Phase 2C planned changes (2026-12-11, proposed, not implemented)
+
+Imprint 2.0's universal input layer is designed in `docs/universal-input-architecture.md`. In short: versioned adapters (`text@1`, `image@1`, `audio@1`, `data@1`, `file@1`; `pdf@1` deferred) in `src/engine/inputs/` run in the Worker and return quantized descriptors; `map@1` turns them into the existing feature shape plus structural choices (Flow gesture and style, Echo layout, Matter form, palette tendency); `mix@1` combines up to four inputs by role. `Source` gains a `kind: 'input'` variant that records kinds, adapters and roles only. The three families are unchanged; a `flow@3` is proposed only if the Phase 3A differentiation gate fails.
+
+- **No new runtime dependency in Phase 3A** (own CSV parser, own text segmentation for determinism, `createImageBitmap` and `OffscreenCanvas` for images, Web Crypto for digests).
+- **Proposed later dependency:** Mozilla pdf.js (Apache-2.0) for PDF text, in its own Worker with `isEvalSupported: false` (CVE-2024-4367), text extraction only. It needs a security review and owner approval before it's added here.
+- **Storage (Phase 4A):** IndexedDB through a small wrapper of our own; configs, settings and thumbnails only; originals only by explicit choice. See `docs/retention-and-monetization.md`.
+- **Agent tooling:** `AGENTS.md` and `.agents/skills/` (directory symlinks to `.claude/skills/`) for Codex. See `docs/agent-compatibility.md`.
+

@@ -8,7 +8,7 @@ The full master specification is [`imprint-context.md`](./imprint-context.md). R
 
 - Phases 0, 1, 1.5 and 1.75 (music-first repositioning) are done. Read `docs/phase-1.75-repositioning.md` and `docs/roadmap.md` before product work. Earlier reports and the pre-repositioning spec (`docs/history/`) are historical records: don't rewrite them.
 - Phase 1 (creative exploration) and Phase 1.5 (creative refinement) are done; see `docs/phase-1-report.md` and `docs/phase-1.5-report.md`. Phase 2 has not started.
-- Phases 1, 1.5, 1.75 and 2A (core creation studio, `/studio/`) are done; Phase 2B (meaning, originality, creative experience) is provisionally approved, pending independent QA and founder visual review. Current state and founder decisions: `docs/PROJECT_STATUS.md`.
+- Phases 1, 1.5, 1.75 and 2A (core creation studio, `/studio/`) are done; Phase 2B (meaning, originality, creative experience) is provisionally approved, pending independent QA and founder visual review. Phase 2C (Imprint 2.0 strategy, universal input architecture and the Claude/Codex handoff) is written and **awaiting founder approval**: read `docs/imprint-2.0-strategy.md` before product work. Phase 3A (universal transformation engine) is designed but not approved. Current state and founder decisions: `docs/PROJECT_STATUS.md`.
 - **No implementation starts without explicit owner approval** of the roadmap phase being started. The owner directs scope; never silently change it.
 
 ## Non-negotiable rules
@@ -22,7 +22,7 @@ The full master specification is [`imprint-context.md`](./imprint-context.md). R
 7. **Minimal dependencies.** Don't add a library when platform APIs or ~100 lines of our own code suffice. Check `docs/architecture.md` before adding any dependency, and record each addition there.
 8. **Licensed assets only.** Fonts and images must have a license that allows commercial web use. Record each in `docs/architecture.md`.
 
-## Skill routing (project skills live in `.claude/skills/`)
+## Skill routing (project skills live in `.claude/skills/`; Codex reads them through the `.agents/skills/` symlinks, see `AGENTS.md` and `docs/agent-compatibility.md`)
 
 Precedence when skills overlap: **engineering, accessibility and privacy constraints > Taste (composition) > algorithmic-art (artwork) > Meng To / GSAP (motion) > everything else.**
 
@@ -63,4 +63,4 @@ Taste's frontmatter registers a Stop hook (`gate.mjs --hook claude`) while the s
 
 ## Updating vendored skills
 
-Skills are vendored copies pinned in `.claude/skills-lock.json`, so they persist in every cloud session. To update one, re-clone its upstream, diff it against the vendored folder, review any new scripts or hooks, copy it over, and bump the commit in the lock file. Never install skills with unreviewed install scripts.
+Skills are vendored copies pinned in `.claude/skills-lock.json`, so they persist in every cloud session. To update one, re-clone its upstream, diff it against the vendored folder, review any new scripts or hooks, copy it over, and bump the commit in the lock file. A new skill also gets a directory symlink in `.agents/skills/` so Codex finds it. Never install skills with unreviewed install scripts. `AGENTS.md` repeats the non-negotiables for Codex: change both files together.
