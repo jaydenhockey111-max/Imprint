@@ -8,6 +8,7 @@ The full master specification is [`imprint-context.md`](./imprint-context.md). R
 
 - Phases 0, 1, 1.5 and 1.75 (music-first repositioning) are done. Read `docs/phase-1.75-repositioning.md` and `docs/roadmap.md` before product work. Earlier reports and the pre-repositioning spec (`docs/history/`) are historical records: don't rewrite them.
 - Phase 1 (creative exploration) and Phase 1.5 (creative refinement) are done; see `docs/phase-1-report.md` and `docs/phase-1.5-report.md`. Phase 2 has not started.
+- Phases 1, 1.5, 1.75 and 2A (core creation studio, `/studio/`) are done. Current state and founder decisions: `docs/PROJECT_STATUS.md`.
 - **No implementation starts without explicit owner approval** of the roadmap phase being started. The owner directs scope; never silently change it.
 
 ## Non-negotiable rules
@@ -54,7 +55,7 @@ Taste's frontmatter registers a Stop hook (`gate.mjs --hook claude`) while the s
 
 ## Engineering conventions
 
-- **Stack (proposed, pending owner approval):** Astro (static output) + TypeScript; one React island for the Studio; framework-free engine in `src/engine/`; Three.js lazy-loaded for the landing scene and the particle family; GSAP + ScrollTrigger; Vitest + Playwright. Full rationale is in `docs/architecture.md`.
+- **Stack (in use):** Astro (static output) + TypeScript; one React island for the Studio (`src/components/Studio.tsx`, engine glue in `src/engine/studio/`, browser helpers in `src/studio/`); framework-free engine in `src/engine/`; Three.js lazy-loaded for the landing scene and the particle family; GSAP + ScrollTrigger; Vitest + Playwright. Full rationale is in `docs/architecture.md`.
 - **Engine boundary:** `src/engine/` has no DOM, framework or UI imports. It must run in a Web Worker and in Node for tests. Rendering adapters and the UI live outside it.
 - **Playwright:** browsers are preinstalled at `/opt/pw-browsers` (Playwright 1.63). Pin `@playwright/test` to the matching version, or pass `executablePath: '/opt/pw-browsers/chromium'`. Never run `playwright install`. Use `--trace off` unless debugging.
 - **Quality gates** (see `imprint-context.md` → Quality gates): test 1440×900, 390×844 and intermediate widths, plus keyboard, focus, contrast, reduced motion, WebGL context loss, audio decode errors, silence, repeatability and export dimensions. Critique real screenshots and don't judge from code alone. Report failures plainly.

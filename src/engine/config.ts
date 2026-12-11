@@ -6,12 +6,30 @@ export type Family = 'flow' | 'matter' | 'echo';
 export const ALGORITHM_VERSION: Record<Family, string> = { flow: 'flow@2', matter: 'matter@2', echo: 'echo@1' };
 
 export type ParamValue = number | string | boolean;
+
+/**
+ * Where the artwork's shape came from. Part of the canonical config (and so of the artwork ID),
+ * so a "composed" piece can never be relabelled as audio-derived without becoming a different artwork.
+ * It never holds audio, file names or other personal data.
+ */
+export type Source =
+  | { kind: 'composed'; mood: string; composeVersion: number }
+  | { kind: 'file' | 'mic' | 'demo'; durationSec: number; segment?: [number, number]; demo?: string };
+
 export interface ImprintConfig {
   algorithmVersion: string; // e.g. 'flow@1'
   seed: string;
   features: AudioFeatures;
   palette: string;
   params: Record<string, ParamValue>;
+  /** Studio configs carry provenance and output format; lab configs from Phase 1–1.5 omit both. */
+  source?: Source;
+  format?: string;
+}
+
+/** True only when the features were measured from real audio. */
+export function isAudioDerived(cfg: Pick<ImprintConfig, 'source'>): boolean {
+  return !!cfg.source && cfg.source.kind !== 'composed';
 }
 
 export function familyOf(cfg: ImprintConfig): Family {

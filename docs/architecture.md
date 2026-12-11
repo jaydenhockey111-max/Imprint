@@ -155,3 +155,21 @@ No new dependencies are planned. Details are in `docs/phase-1.75-repositioning.m
 - **Sharing:** `src/engine/recipe.ts` puts quantized, deflated features plus params in the URL fragment (`#r=`), which browsers don't send to servers. Web Share Level 2 for image files where supported.
 - **Studio:** `src/components/Studio.tsx` (the React island stack already approved) on `src/pages/studio.astro`, reusing `flow-client.ts` and the Worker.
 - **Rejected input sources:** streaming-service APIs, tab/system audio capture of streaming players, song-recognition APIs, downloads from streaming or video sites (see the repositioning doc §3).
+
+## Phase 2A additions (2026-12-11, implemented)
+
+**No new dependencies.** Everything below uses platform APIs (`CompressionStream`, Web Workers, Web Audio, `AudioWorklet`, Canvas 2D) and our own code.
+
+| Module | Role |
+|---|---|
+| `src/engine/config.ts` | `source` (provenance: `composed`, `file`, `mic`, `demo`) and `format` are optional fields of `ImprintConfig`, inside the canonical serialization and the artwork ID. Phase 1–1.5 lab configs omit them and keep their IDs. |
+| `src/engine/families/flow2.ts` | New optional params `gesture` (`auto`/`sweep`/`wave`/`arc`) and `bend`. The seeded draws always happen, so `auto` (or omitting it) reproduces existing `flow@2` configs exactly (unit test). Studio configs stay `flow@2`. |
+| `src/engine/studio/moods.ts` | `composeFeatures(mood, seed)`: a pure, versioned (`composeVersion: 1`) feature vector for six moods. Never measured from audio; always paired with `source.kind = 'composed'`. |
+| `src/engine/studio/formats.ts` | Five output formats with pixel sizes, composition regions (recompose, don't crop) and safe zones. |
+| `src/engine/studio/project.ts` | The Studio project model, `toConfig`, `sanitizeProject`, feature quantization (1/255) and recipe links (`#r=r1.…`, deflate-raw + base64url; settings and quantized features only, never audio, titles, dates or inscriptions). |
+| `src/engine/png.ts`, `src/engine/export.ts` | Streaming PNG encoder (Up filter, sRGB, pHYs for 300 ppi) fed by the banded ink rasterizer; overlay patches (plate, mark) composited per band. |
+| `src/workers/studio.worker.ts` | Preview renders, exports and audio analysis off the main thread. |
+| `src/studio/*` | Main-thread helpers: worker client with latest-only scheduling, audio decode/segment/playback/microphone, plate and mark drawing (shared by preview and export). |
+| `src/components/Studio.tsx`, `src/pages/studio.astro`, `src/styles/studio.css` | The Studio island (`client:only="react"`). |
+
+Storage: one `localStorage` key, `imprint.studio.project.v1`, holding the project (choices, plate text and, for sound pieces, the ~1,700 derived numbers). Never audio.

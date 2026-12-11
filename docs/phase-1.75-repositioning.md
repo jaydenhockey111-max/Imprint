@@ -1,6 +1,6 @@
 # Imprint Phase 1.75: product repositioning
 
-Branch `claude/clever-keller-dhs9xw`, started from Phase 1.5 commit `8214a3f`. Date 2026-12-11. **Status: proposal, awaiting founder approval.** Documentation only. Nothing in this phase changes code, and Phase 2 has not started.
+Branch `claude/clever-keller-dhs9xw`, started from Phase 1.5 commit `8214a3f`. Date 2026-12-11. **Status: approved with revisions (D1 broadened to "Art that feels like you", D5 Listen experimental). See `docs/PROJECT_STATUS.md`.** Documentation only. Nothing in this phase changes code, and Phase 2 has not started.
 
 ## 0. The decision in one paragraph
 

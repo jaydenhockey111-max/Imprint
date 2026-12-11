@@ -1,0 +1,132 @@
+[
+  {
+    "name": "landing has a Create action",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "first artwork drawn on arrival (no audio, no account)",
+    "ok": true,
+    "detail": "801 ms after navigation"
+  },
+  {
+    "name": "six moods give six different artworks",
+    "ok": true,
+    "detail": "6 distinct"
+  },
+  {
+    "name": "variation sets the seed",
+    "ok": true,
+    "detail": "1407-3"
+  },
+  {
+    "name": "undo and redo",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "project persists on this device",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "Phone export is a PNG of 1290 × 2796",
+    "ok": true,
+    "detail": "1290 × 2796, 1.4 s, 2.7 MB"
+  },
+  {
+    "name": "Desktop export is a PNG of 3840 × 2160",
+    "ok": true,
+    "detail": "3840 × 2160, 2.5 s, 6.4 MB"
+  },
+  {
+    "name": "Square export is a PNG of 2160 × 2160",
+    "ok": true,
+    "detail": "2160 × 2160, 1.6 s, 4.6 MB"
+  },
+  {
+    "name": "Story export is a PNG of 1080 × 1920",
+    "ok": true,
+    "detail": "1080 × 1920, 1.0 s, 1.8 MB"
+  },
+  {
+    "name": "Poster export is a PNG of 4800 × 6000",
+    "ok": true,
+    "detail": "4800 × 6000, 7.0 s, 24.5 MB"
+  },
+  {
+    "name": "recipe link excludes personal text",
+    "ok": true,
+    "detail": "291 chars"
+  },
+  {
+    "name": "recipe link reproduces the same artwork ID on another browser context",
+    "ok": true,
+    "detail": "3f2c1463fd58 / 3f2c1463fd58"
+  },
+  {
+    "name": "uploaded file is analysed and labelled as from sound",
+    "ok": true,
+    "detail": "From sound · your file · 0:16 · Lock and home screen, 1290 × 2796"
+  },
+  {
+    "name": "different recordings give different artworks",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "unreadable file shows a clear error",
+    "ok": true,
+    "detail": "Your browser could not read this file as audio. MP3, M4A (AAC), WAV and OGG usually work."
+  },
+  {
+    "name": "silence is explained, not drawn",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "demo is labelled synthetic",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "no network request leaves this origin",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "no page errors (desktop)",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "no sideways scroll at 390",
+    "ok": true,
+    "detail": "0px"
+  },
+  {
+    "name": "tap targets at least 44 px tall",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "listen (fake device) produces a labelled artwork",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "no page errors (mobile)",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "reduced motion removes transitions",
+    "ok": true,
+    "detail": "0s"
+  },
+  {
+    "name": "first Tab reaches the skip link",
+    "ok": true,
+    "detail": ""
+  }
+]

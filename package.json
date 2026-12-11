@@ -3,7 +3,7 @@
   "private": true,
   "version": "0.1.0",
   "type": "module",
-  "description": "Imprint: generative artwork from recordings. Phase 1 creative R&D prototypes.",
+  "description": "Imprint: art that feels like you. Personalized generative art studio, made on your device.",
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
@@ -13,7 +13,8 @@
     "sheets": "node tools/render-sheets.mjs",
     "shots": "node tools/shoot-pages.mjs",
     "qa": "node tools/qa.mjs",
-    "parity": "node tools/parity-check.mjs"
+    "parity": "node tools/parity-check.mjs",
+    "qa:studio": "node tools/qa-studio.mjs docs/phase-2a/shots"
   },
   "dependencies": {
     "@astrojs/react": "^7.1.10",

@@ -1,0 +1,25 @@
+---
+// Imprint Studio (Phase 2A). One React island; the engine runs in Web Workers.
+import '@fontsource/instrument-serif';
+import '@fontsource-variable/geist';
+import '../styles/studio.css';
+import Studio from '../components/Studio.tsx';
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Imprint Studio: make art that feels like you</title>
+  <meta name="description" content="Make an original artwork from a mood or from your own music, for your phone, desktop, social posts or a printed poster. Everything is made on your device." />
+  <meta name="robots" content="noindex" />
+  <meta name="theme-color" content="#121519" />
+  <meta property="og:title" content="Imprint Studio" />
+  <meta property="og:description" content="Art that feels like you, made on your device." />
+</head>
+<body>
+  <a class="st-skip" href="#main">Skip to the artwork</a>
+  <Studio client:only="react" />
+  <noscript><p class="st-noscript">The Studio draws artwork with JavaScript in your browser. Please enable JavaScript to use it.</p></noscript>
+</body>
+</html>

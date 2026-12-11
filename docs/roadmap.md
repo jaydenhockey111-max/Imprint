@@ -14,8 +14,11 @@ Each phase starts only after owner approval. Each ends with a demo, real screens
 | 1: Art prototypes and directions | FLOW, MATTER, ECHO; three landing directions; engine scaffold, local analysis, tests | `docs/phase-1-report.md` |
 | 1.5: Creative refinement | `flow@2` silk engine and ink rasterizer, audio-driven `matter@2`, unified landing, signature sequence, worker | `docs/phase-1.5-report.md` |
 | 1.75: Repositioning | Music-first product, input strategy, Studio v1 definition, this roadmap | `docs/phase-1.75-repositioning.md` |
+| 2A: Core creation studio | `/studio/`: six composed moods (no audio needed), variations, palettes, Texture/Movement/Gesture, plate, undo/redo, local save; upload, synthetic demos and experimental Listen; five recomposed formats with streaming PNG export; recipe links; minimal landing update. **Awaiting founder approval.** | `docs/phase-2a-report.md`, `docs/PROJECT_STATUS.md` |
 
-## Phase 2: Studio v1 for music (proposed, awaiting approval)
+## Phase 2: Studio v1 (approved with revisions; 2A built, see above)
+
+Founder decisions D1–D7 are recorded in `docs/PROJECT_STATUS.md`. Below is the original Phase 2 proposal, kept for reference; the founder reordered it so that no-audio creation comes first and Listen is experimental.
 
 **Goal:** a person turns a song (including one they only stream) into a FLOW artwork for their phone, desktop, social or wall, without an account or payment.
 **Skills:** `algorithmic-art`, `design-taste-frontend`, `vercel-react-best-practices`, `webapp-testing`, `web-design-guidelines`.
@@ -29,7 +32,7 @@ Each phase starts only after owner approval. Each ends with a demo, real screens
 **Exit:** a report with measured render and export times, export dimensions, real-device Listen results and screenshots.
 **Out of scope:** the landing rewrite, payments, accounts, analytics, print fulfilment, MATTER/ECHO in the studio, animated editions.
 
-## Phase 3: Landing repositioning and validation
+## Phase 2B (was Phase 3): landing refinement and validation, after the studio review
 
 **Skills:** `design-taste-frontend`, `no-ai-design-slop`, `audit-ai-design-slop`, `build-threejs-scroll-worlds`, `gsap-scrolltrigger`, `audit-reference-originality`.
 

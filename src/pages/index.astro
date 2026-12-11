@@ -15,8 +15,8 @@ import geist from '@fontsource-variable/geist/files/geist-latin-wght-normal.woff
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Imprint: the shape of a voice you love</title>
-  <meta name="description" content="Imprint turns a recording you love into an original artwork of thousands of hair-fine lines, drawn on your device. Prototype." />
+  <title>Imprint: art that feels like you</title>
+  <meta name="description" content="Imprint makes original artwork from a mood you choose or music you love, drawn on your device for your phone, desktop, social posts or wall. Prototype." />
   <meta name="robots" content="noindex" />
   <meta name="theme-color" content="#11161C" />
   <link rel="preload" as="font" type="font/woff2" href={serif} crossorigin />
@@ -27,13 +27,13 @@ import geist from '@fontsource-variable/geist/files/geist-latin-wght-normal.woff
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
-  <p class="proto" role="note">Phase 1.5 prototype · <a href="/creative-lab/">Creative lab</a></p>
+  <p class="proto" role="note">Prototype · <a href="/creative-lab/">Creative lab</a></p>
   <header class="nav">
     <a class="mark" href="#top" aria-label="Imprint, top of page">Imprint</a>
     <nav aria-label="Page">
       <a href="#listen">How it works</a>
       <a href="#print">The print</a>
-      <a class="btn btn-line small" href="/creative-lab/#own">Create your imprint</a>
+      <a class="btn btn-line small" href="/studio/">Create</a>
     </nav>
   </header>
 
@@ -51,22 +51,22 @@ import geist from '@fontsource-variable/geist/files/geist-latin-wght-normal.woff
         <div class="h-light"></div>
       </div>
       <div class="h-copy">
-        <h1>The shape of a voice <em>you love</em></h1>
-        <p class="lede">Imprint turns a recording into an original artwork: a voice note, a lullaby, a heartbeat, drawn in ten thousand hair-fine lines. It is made on your device and sized for your wall.</p>
+        <h1>Art that feels <em>like you</em></h1>
+        <p class="lede">Start from a mood, or let a song you love shape it. Imprint draws an original piece in thousands of hair-fine lines, on your device, sized for your phone, your desktop or your wall.</p>
         <div class="actions">
-          <a class="btn btn-paper" href="/creative-lab/#own">Create your imprint</a>
-          <a class="btn btn-ghost" href="#listen">Watch a voice become art</a>
+          <a class="btn btn-paper" href="/studio/">Create your artwork</a>
+          <a class="btn btn-ghost" href="#listen">See sound become art</a>
         </div>
       </div>
-      <p class="h-label" aria-hidden="true"><span>Voice note, 0:18</span>Flow · Nocturne · seed 12</p>
-      <figure class="sr-only"><figcaption>Behind the headline: an artwork drawn from an 18-second voice note, a luminous current of silver and gold strands sweeping across a night-blue ground.</figcaption></figure>
+      <p class="h-label" aria-hidden="true"><span>From sound · synthetic voice demo, 0:18</span>Flow · Nocturne · seed 12</p>
+      <figure class="sr-only"><figcaption>Behind the headline: an artwork drawn from an 18-second synthetic voice demonstration, a luminous current of silver and gold strands sweeping across a night-blue ground.</figcaption></figure>
     </section>
 
     <section class="intro" aria-labelledby="intro-h">
-      <h2 id="intro-h">Nothing here is a stock image. Every line on this page was drawn from a recording.</h2>
+      <h2 id="intro-h">Choose a mood and it is yours in seconds. Bring a song and its sound becomes the shape.</h2>
     </section>
 
-    <Signature id="listen" />
+    <Signature id="listen" cta="/studio/" />
 
     <section class="print" id="print" aria-labelledby="print-h">
       <div class="print-wall">
@@ -84,36 +84,17 @@ import geist from '@fontsource-variable/geist/files/geist-latin-wght-normal.woff
         <p>Each piece is ten thousand strands of translucent ink laid over one another, so it holds up at arm’s length and at a fingertip. The lullaby behind this text is 28 seconds long; its quiet ending is the open paper on the right.</p>
         <dl class="spec">
           <div><dt>Size</dt><dd>Up to 16 × 20 in at 300 ppi (4800 × 6000 px)</dd></div>
-          <div><dt>Edition</dt><dd>One recording, one composition. The settings reproduce it exactly.</dd></div>
-          <div><dt>Plate</dt><dd>Recording length, date and the artwork’s code, printed small</dd></div>
-          <div><dt>Status</dt><dd>Free preview now. Prints and paid downloads are not available yet.</dd></div>
+          <div><dt>Edition</dt><dd>One set of choices, one composition. The saved settings reproduce it.</dd></div>
+          <div><dt>Plate</dt><dd>Your title, date and inscription, where the shape came from, and the artwork’s code</dd></div>
+          <div><dt>Status</dt><dd>Free to make and download now. Printed posters are not available yet.</dd></div>
         </dl>
       </div>
     </section>
 
-    <section class="hands" aria-labelledby="hands-h">
-      <h2 id="hands-h">Three ways to draw a sound</h2>
-      <div class="hands-grid">
-        <figure class="hand h1">
-          <img src="/art2/flow-lullaby-ember.webp" width="800" height="1000" loading="lazy" decoding="async" alt="Flow: amber and cream strands rising diagonally across a near-black ground" />
-          <figcaption><strong>Flow</strong> Silk-fine lines, the lead style. Loud passages pour; pauses stay open.</figcaption>
-        </figure>
-        <figure class="hand h2">
-          <img src="/art2/matter-lullaby-nocturne.webp" width="800" height="1000" loading="lazy" decoding="async" alt="Matter: a polished silver ribbon looping over itself on a dark studio floor" />
-          <figcaption><strong>Matter</strong> The recording cast as one object. Attacks crease it; bright sound frills its edge.</figcaption>
-        </figure>
-        <figure class="hand h3">
-          <img src="/art/echo-piano-indigo.webp" width="800" height="1000" loading="lazy" decoding="async" alt="Echo: indigo dots arranged in concentric arcs on pale paper" />
-          <figcaption><strong>Echo</strong> A score of dots in rings, for those who want to read the rhythm.</figcaption>
-        </figure>
-      </div>
-    </section>
-
     <section class="close" aria-labelledby="close-h">
-      <h2 id="close-h">Your recording never leaves <em>your device</em></h2>
-      <p>Imprint measures the sound in your browser, keeps about 1,700 numbers and forgets the audio. The artwork cannot be played back, and it doesn’t pretend to be.</p>
-      <a class="btn btn-ink" href="/creative-lab/#own">Create your imprint</a>
-      <p class="fine">The full studio is not built yet. This link opens the working preview in the creative lab.</p>
+      <h2 id="close-h">Your music never leaves your device</h2>
+      <p>When you bring a song, Imprint measures it in your browser, keeps about 1,700 numbers and forgets the audio. The artwork cannot be played back, and it doesn’t pretend to be. Pieces made from a mood say so on the artwork.</p>
+      <a class="btn btn-ink" href="/studio/">Open the Studio</a>
     </section>
   </main>
   <footer class="foot"><span class="mark">Imprint</span><span>Every memory has a shape.</span></footer>
