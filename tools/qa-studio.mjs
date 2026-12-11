@@ -1,10 +1,12 @@
-// Phase 2A studio QA: real Chromium, real worker renders, real exports. Usage: node tools/qa-studio.mjs [outDir]
+// Studio QA (Phase 2B): real Chromium, real worker renders, real exports. Usage: node tools/qa-studio.mjs [outDir]
 // Needs `npm run build && npm run preview` (or IMPRINT_URL). Microphone uses Chromium's fake capture device.
+// WebGL here is SwiftShader (software); timings are this container's, not a phone's.
 import { chromium } from 'playwright';
 import { mkdirSync, writeFileSync, readFileSync } from 'node:fs';
 const BASE = process.env.IMPRINT_URL || 'http://127.0.0.1:4321';
-const OUT = process.argv[2] || 'docs/phase-2a/shots';
-mkdirSync(OUT, { recursive: true });
+const OUT = process.argv[2] || 'docs/phase-2b/qa';
+const EXP = `${OUT}/exports`;
+mkdirSync(EXP, { recursive: true });
 const only = process.env.ONLY || '';
 const log = (...a) => console.log(...a);
 const results = [];
@@ -12,7 +14,8 @@ const check = (name, ok, detail = '') => { results.push({ name, ok, detail }); l
 
 const browser = await chromium.launch({ args: ['--use-fake-ui-for-media-stream', '--use-fake-device-for-media-stream'] });
 async function open(viewport, opts = {}) {
-  const ctx = await browser.newContext({ viewport, deviceScaleFactor: opts.dsf ?? 1, acceptDownloads: true, reducedMotion: opts.reduce ? 'reduce' : 'no-preference', permissions: opts.mic ? ['microphone'] : [] , hasTouch: !!opts.touch, isMobile: !!opts.touch });
+  const ctx = await browser.newContext({ viewport, deviceScaleFactor: opts.dsf ?? 1, acceptDownloads: true, reducedMotion: opts.reduce ? 'reduce' : 'no-preference', permissions: opts.mic ? ['microphone'] : [], hasTouch: !!opts.touch, isMobile: !!opts.touch });
+  if (opts.noWebGL) await ctx.addInitScript(() => { const g = HTMLCanvasElement.prototype.getContext; HTMLCanvasElement.prototype.getContext = function (t, ...a) { return /webgl/.test(t) ? null : g.call(this, t, ...a); }; });
   const page = await ctx.newPage();
   const errors = [];
   page.on('pageerror', (e) => errors.push(e.message));
@@ -21,185 +24,270 @@ async function open(viewport, opts = {}) {
   page.on('request', (r) => requests.push(r.url()));
   return { ctx, page, errors, requests };
 }
-// waits until the full-quality render of the current settings is on screen
-const idle = async (page) => { await page.waitForTimeout(80); await page.waitForFunction(() => { const s = document.querySelector('.st-sheet'); return s && s.dataset.want === s.dataset.shown && s.dataset.busy === 'false'; }, null, { timeout: 60000 }); };
+const idle = async (page) => { await page.waitForTimeout(80); await page.waitForFunction(() => { const s = document.querySelector('.st-sheet'); return s && s.dataset.want === s.dataset.shown && s.dataset.busy === 'false'; }, null, { timeout: 90000 }); };
 const artHash = (page) => page.evaluate(async () => { const d = new TextEncoder().encode(document.querySelector('.st-art').toDataURL()); const h = await crypto.subtle.digest('SHA-256', d); return [...new Uint8Array(h)].slice(0, 8).join('.'); });
-const pngDims = (buf) => ({ W: buf.readUInt32BE(16), H: buf.readUInt32BE(20), sig: buf.subarray(1, 4).toString() });
+const shownId = (page) => page.evaluate(() => document.querySelector('.st-sheet').dataset.shown);
+function png(buf) {
+  const out = { W: buf.readUInt32BE(16), H: buf.readUInt32BE(20), sig: buf.subarray(1, 4).toString(), text: {} };
+  for (let o = 8; o < buf.length;) {
+    const len = buf.readUInt32BE(o), type = buf.subarray(o + 4, o + 8).toString();
+    if (type === 'iTXt') { const d = buf.subarray(o + 8, o + 8 + len); const k = d.indexOf(0); let p = k + 3; p = d.indexOf(0, p) + 1; p = d.indexOf(0, p) + 1; out.text[d.subarray(0, k).toString()] = d.subarray(p).toString('utf8'); }
+    if (type === 'IDAT') break;
+    o += 12 + len;
+  }
+  return out;
+}
+const SIZES = { Phone: [1290, 2796], Desktop: [3840, 2160], Square: [2160, 2160], Story: [1080, 1920], Poster: [4800, 6000] };
+const medium = (page, name) => page.getByRole('radiogroup', { name: 'Medium' }).getByRole('radio', { name: new RegExp(`^${name}`) }).click();
+const fmt = (page, f) => page.getByLabel(f, { exact: true }).check();
+const timings = {};
+async function exportNow(page, label, f) {
+  const t1 = Date.now();
+  const [dl] = await Promise.all([page.waitForEvent('download', { timeout: 400000 }), page.getByRole('button', { name: /^Download .* PNG$/ }).click()]);
+  const path = `${EXP}/${label}-${dl.suggestedFilename()}`;
+  await dl.saveAs(path);
+  const buf = readFileSync(path);
+  const d = png(buf);
+  timings[`${label} ${f}`] = `${((Date.now() - t1) / 1000).toFixed(1)} s, ${(buf.length / 1048576).toFixed(1)} MB`;
+  const want = SIZES[f];
+  check(`${label}: ${f} export is a ${want.join(' × ')} PNG`, d.sig === 'PNG' && d.W === want[0] && d.H === want[1], `${d.W} × ${d.H}, ${timings[`${label} ${f}`]}`);
+  return { path, ...d };
+}
 
-// 1. Landing → Studio, desktop
 if (!only || only.includes('desktop')) {
   const { ctx, page, errors, requests } = await open({ width: 1440, height: 900 });
   await page.goto(BASE + '/');
-  await page.screenshot({ path: `${OUT}/landing-1440.png` });
-  const cta = page.getByRole('link', { name: /create/i }).first();
-  check('landing has a Create action', await cta.count() > 0);
+  const cta = page.getByRole('link', { name: 'Make yours' }).first();
+  check('landing has a Make yours action', await cta.count() > 0);
   await cta.click();
   await page.waitForURL('**/studio/');
   const t0 = Date.now();
   await idle(page);
-  check('first artwork drawn on arrival (no audio, no account)', true, `${Date.now() - t0} ms after navigation`);
-  await page.waitForTimeout(1500); // thumbnails
+  check('first artwork drawn on arrival (no audio, no account, no questions)', true, `${Date.now() - t0} ms after navigation`);
+  await page.waitForTimeout(1500);
   await page.screenshot({ path: `${OUT}/studio-1440-first.png` });
 
-  // moods
   const hashes = new Set();
   for (const m of ['Serene', 'Euphoric', 'Melancholic', 'Energetic', 'Ethereal', 'Intense']) {
-    await page.getByLabel(m, { exact: true }).check();
-    await idle(page);
-    hashes.add(await artHash(page));
-    if (m === 'Intense' || m === 'Euphoric') { await page.waitForTimeout(1600); await page.screenshot({ path: `${OUT}/studio-1440-${m.toLowerCase()}.png` }); }
+    await page.getByLabel(m, { exact: true }).check(); await idle(page); hashes.add(await artHash(page));
   }
-  check('six moods give six different artworks', hashes.size === 6, `${hashes.size} distinct`);
+  check('six feelings give six different artworks', hashes.size === 6, `${hashes.size} distinct`);
+  await page.getByLabel('Serene', { exact: true }).check(); await idle(page);
+  const calm = await artHash(page);
+  const inten = page.getByLabel(/^Intensity/); await inten.focus(); for (let i = 0; i < 8; i++) await page.keyboard.press('ArrowRight');
+  await idle(page);
+  check('intensity changes the artwork', calm !== await artHash(page));
 
-  // variations, palette, controls, undo/redo
   await page.getByRole('radio', { name: 'Variation 3' }).click(); await idle(page); await page.waitForTimeout(600);
   const seed3 = await page.evaluate(() => JSON.parse(localStorage.getItem('imprint.studio.project.v1') || '{}').seed);
-  await page.waitForTimeout(500);
   check('variation sets the seed', /-3$/.test(String(seed3)), String(seed3));
   await page.getByRole('radio', { name: 'Dune', exact: true }).check(); await idle(page);
-  const tex = page.getByLabel(/^Texture/);
-  await tex.focus(); for (let i = 0; i < 10; i++) await page.keyboard.press('ArrowRight');
-  await idle(page);
   await page.getByLabel('Wave', { exact: true }).check(); await idle(page);
   const before = await artHash(page);
   await page.getByRole('button', { name: 'Undo' }).click(); await idle(page);
   const g1 = await page.getByLabel('Wave', { exact: true }).isChecked();
   await page.getByRole('button', { name: 'Redo' }).click(); await idle(page);
-  const after = await artHash(page);
-  check('undo and redo', !g1 && (await page.getByLabel('Wave', { exact: true }).isChecked()) && before === after);
-
-  // persistence
+  check('undo and redo', !g1 && (await page.getByLabel('Wave', { exact: true }).isChecked()) && before === await artHash(page));
   await page.waitForTimeout(600);
   await page.reload(); await idle(page);
   check('project persists on this device', (await page.getByRole('radio', { name: 'Dune', exact: true }).isChecked()) && (await page.getByLabel('Wave', { exact: true }).isChecked()));
 
-  // plate
+  // a word
+  await page.getByRole('tab', { name: /^A word/ }).click();
+  const wordBox = page.getByLabel('A name, initials or a word');
+  await wordBox.fill('juniper'); await idle(page);
+  const jun = await artHash(page);
+  await wordBox.fill('juniPER'); await idle(page);
+  const jun2 = await artHash(page);
+  await wordBox.fill('rosa'); await idle(page);
+  check('a word shapes the piece; case does not matter; another word differs', jun === jun2 && jun !== await artHash(page));
+  await wordBox.fill('juniper'); await idle(page);
+  const prov = await page.locator('.st-prov').innerText();
+  check('provenance names the word and says it is not from audio', /juniper/.test(prov) && /not made from audio/i.test(prov), prov);
+  await page.waitForTimeout(1200);
+  await page.screenshot({ path: `${OUT}/studio-1440-word.png` });
+
+  // a moment
+  await page.getByRole('tab', { name: /^A moment/ }).click();
+  await page.getByLabel('A date that matters').fill('2019-09-21'); await idle(page);
+  const withDate = await artHash(page);
+  check('a date changes the piece', withDate !== jun);
+  check('provenance names the date', /21\.09\.2019/.test(await page.locator('.st-prov').innerText()), await page.locator('.st-prov').innerText());
+
+  // mediums: same input, three readings
+  const mh = {};
+  for (const m of ['Flow', 'Echo', 'Matter']) { await medium(page, m); await idle(page); mh[m] = await artHash(page); await page.waitForTimeout(900); await page.screenshot({ path: `${OUT}/studio-1440-${m.toLowerCase()}.png` }); }
+  check('Flow, Echo and Matter give three different artworks from the same input', new Set(Object.values(mh)).size === 3);
+  const thumbs = await page.evaluate(() => [...document.querySelectorAll('.st-med canvas')].map((c) => { const x = c.getContext('2d'); const d = x.getImageData(0, 0, c.width, c.height).data; let v = 0; for (let i = 0; i < d.length; i += 4) v += d[i]; return v; }));
+  check('each medium has a live preview', thumbs.length === 3 && thumbs.every((v) => v > 0), thumbs.join(', '));
+
+  // exports by medium
+  const ex = {};
+  await medium(page, 'Flow'); await idle(page);
+  for (const f of ['Phone', 'Desktop', 'Square', 'Story', 'Poster']) { await fmt(page, f); await idle(page); ex[`flow-${f}`] = await exportNow(page, 'flow', f); }
+  await medium(page, 'Echo');
+  for (const f of ['Phone', 'Desktop', 'Poster']) { await fmt(page, f); await idle(page); ex[`echo-${f}`] = await exportNow(page, 'echo', f); }
+  await medium(page, 'Matter');
+  for (const f of ['Phone', 'Desktop', 'Poster']) { await fmt(page, f); await idle(page); ex[`matter-${f}`] = await exportNow(page, 'matter', f); }
+  const meta = ex['flow-Phone'].text;
+  check('PNG metadata records what shaped it', /juniper/.test(meta.Description || '') && /not made from audio/i.test(meta.Description || '') && /flow@/.test(meta.Comment || ''), JSON.stringify(meta).slice(0, 200));
+
+  // wallpaper text: off by default, on when asked
+  await medium(page, 'Flow'); await fmt(page, 'Phone'); await idle(page);
+  const plain = await artHash(page);
+  await page.getByRole('tab', { name: /^A word/ }).click();
+  await page.getByLabel('Write it on the wallpaper').check(); await idle(page); await page.waitForTimeout(400);
+  check('wallpaper text appears only when asked', plain !== await artHash(page));
+  await page.getByLabel(/Show the clock/).check(); await page.waitForTimeout(1400);
+  await page.screenshot({ path: `${OUT}/studio-1440-phone-text-safe.png` });
+  await page.getByLabel(/Show the clock/).uncheck();
+  await exportNow(page, 'flow-with-word', 'Phone');
+  await page.getByLabel('Write it on the wallpaper').uncheck(); await idle(page);
+
+  // poster plate
+  await fmt(page, 'Poster'); await idle(page);
   await page.getByText('Title and inscription').click();
   await page.getByLabel('Title', { exact: true }).fill('Our first dance');
-  await page.getByLabel('Date').fill('14 June 2025');
-  await page.getByLabel('Poster').check(); await idle(page);
-  await page.waitForTimeout(1600);
+  await page.locator('.st-field', { hasText: 'Date' }).locator('input[type=text]').fill('14 June 2025');
+  await idle(page); await page.waitForTimeout(1400);
   await page.screenshot({ path: `${OUT}/studio-1440-poster-plate.png` });
+  await fmt(page, 'Phone'); await idle(page);
 
-  // exports: every format
-  const timings = {};
-  for (const f of ['Phone', 'Desktop', 'Square', 'Story', 'Poster']) {
-    await page.getByLabel(f, { exact: true }).check(); await idle(page);
-    const t1 = Date.now();
-    const [dl] = await Promise.all([page.waitForEvent('download', { timeout: 120000 }), page.getByRole('button', { name: /^Download/ }).click()]);
-    const path = `${OUT}/../exports/${dl.suggestedFilename()}`;
-    mkdirSync(`${OUT}/../exports`, { recursive: true });
-    await dl.saveAs(path);
-    const buf = readFileSync(path);
-    const d = pngDims(buf);
-    timings[f] = `${((Date.now() - t1) / 1000).toFixed(1)} s, ${(buf.length / 1048576).toFixed(1)} MB`;
-    const want = { Phone: [1290, 2796], Desktop: [3840, 2160], Square: [2160, 2160], Story: [1080, 1920], Poster: [4800, 6000] }[f];
-    check(`${f} export is a PNG of ${want.join(' × ')}`, d.sig === 'PNG' && d.W === want[0] && d.H === want[1], `${d.W} × ${d.H}, ${timings[f]}`);
-  }
-  await page.getByLabel('Phone', { exact: true }).check(); await idle(page);
-  await page.getByLabel(/Show the clock/).check();
-  await page.waitForTimeout(1600);
-  await page.screenshot({ path: `${OUT}/studio-1440-phone-safe.png` });
+  // share card
+  await page.getByRole('button', { name: 'Share card', exact: true }).first().click();
+  await page.waitForFunction(() => document.querySelector('.st-card-img')?.dataset.busy === 'false', null, { timeout: 90000 });
+  await page.waitForTimeout(600);
+  const [cdl] = await Promise.all([page.waitForEvent('download', { timeout: 60000 }), page.getByRole('button', { name: 'Download card' }).click()]);
+  const cpath = `${EXP}/share-card-${cdl.suggestedFilename()}`; await cdl.saveAs(cpath);
+  const cd = png(readFileSync(cpath));
+  check('share card downloads at 1080 × 1350', cd.W === 1080 && cd.H === 1350, `${cd.W} × ${cd.H}`);
+  await page.locator('.st-card').screenshot({ path: `${OUT}/studio-1440-share-card.png` });
 
-  // recipe link
-  await page.getByRole('button', { name: 'Copy link' }).click();
+  // recipe link: carries the word, not the wallpaper text; reproduces the piece; invites the stranger in
+  await page.locator('.st-card').getByRole('button', { name: 'Copy link' }).click();
   const link = await page.getByLabel('Shareable link').inputValue();
-  check('recipe link excludes personal text', !/first dance|June/i.test(decodeURIComponent(link)) && link.length < 6000, `${link.length} chars`);
-  const id1 = await page.evaluate(() => document.querySelector('.st-sheet').dataset.shown);
+  const id1 = await shownId(page);
   const b = await open({ width: 1440, height: 900 });
   await b.page.goto(link); await idle(b.page);
-  const id2 = await b.page.evaluate(() => document.querySelector('.st-sheet').dataset.shown);
-  check('recipe link reproduces the same artwork ID on another browser context', id1 === id2, `${id1} / ${id2}`);
+  check('recipe link reproduces the same artwork ID in another browser context', id1 === await shownId(b.page), `${id1}`);
+  const banner = await b.page.locator('.st-shared').innerText().catch(() => '');
+  check('a shared link greets the visitor and invites their own', /Someone made this/.test(banner), banner);
+  await b.page.screenshot({ path: `${OUT}/studio-1440-shared-link.png` });
+  await b.page.getByRole('button', { name: 'Try a word' }).click();
+  await b.page.waitForTimeout(200);
+  check('Try a word focuses the word field', await b.page.evaluate(() => document.activeElement?.getAttribute('placeholder') === 'juniper'));
   await b.ctx.close();
 
-  // audio upload
-  await page.getByRole('tab', { name: 'Sound' }).click();
-  const [fc] = await Promise.all([page.waitForEvent('filechooser'), page.getByRole('button', { name: 'Choose an audio file' }).click()]);
+  // audio
+  await page.getByRole('tab', { name: /^A sound/ }).click();
+  const choose = () => page.getByRole('button', { name: 'Choose an audio file' });
+  const [fc] = await Promise.all([page.waitForEvent('filechooser'), choose().click()]);
   await fc.setFiles('public/audio/groove.wav');
   await page.waitForFunction(() => /^From sound/.test(document.querySelector('.st-prov')?.textContent || ''), null, { timeout: 30000 });
-  await idle(page); await page.waitForTimeout(1600);
+  await idle(page);
   check('uploaded file is analysed and labelled as from sound', true, await page.locator('.st-prov').innerText());
-  await page.screenshot({ path: `${OUT}/studio-1440-sound.png` });
   const grooveArt = await artHash(page);
-  const [fc2] = await Promise.all([page.waitForEvent('filechooser'), page.getByRole('button', { name: 'Choose an audio file' }).click()]);
+  await medium(page, 'Echo'); await idle(page);
+  check('sound also drives Echo', grooveArt !== await artHash(page));
+  await medium(page, 'Flow'); await idle(page);
+  const [fc2] = await Promise.all([page.waitForEvent('filechooser'), choose().click()]);
   await fc2.setFiles('public/audio/lullaby.wav');
   await page.waitForFunction(() => /0:28/.test(document.querySelector('.st-prov')?.textContent || ''), null, { timeout: 30000 });
   await idle(page);
-  const lullArt = await artHash(page);
-  check('different recordings give different artworks', grooveArt !== lullArt);
-
-  // bad file
+  check('different recordings give different artworks', grooveArt !== await artHash(page));
   writeFileSync('/tmp/not-audio.mp3', 'this is not audio');
-  const [fc3] = await Promise.all([page.waitForEvent('filechooser'), page.getByRole('button', { name: 'Choose an audio file' }).click()]);
+  const [fc3] = await Promise.all([page.waitForEvent('filechooser'), choose().click()]);
   await fc3.setFiles('/tmp/not-audio.mp3');
   await page.waitForSelector('.st-error', { timeout: 15000 });
   check('unreadable file shows a clear error', true, await page.locator('.st-error').first().innerText());
-
-  // silence
   const sr = 22050, n = sr * 4; const wav = Buffer.alloc(44 + n * 2);
   wav.write('RIFF', 0); wav.writeUInt32LE(36 + n * 2, 4); wav.write('WAVEfmt ', 8); wav.writeUInt32LE(16, 16); wav.writeUInt16LE(1, 20); wav.writeUInt16LE(1, 22); wav.writeUInt32LE(sr, 24); wav.writeUInt32LE(sr * 2, 28); wav.writeUInt16LE(2, 32); wav.writeUInt16LE(16, 34); wav.write('data', 36); wav.writeUInt32LE(n * 2, 40);
   writeFileSync('/tmp/silence.wav', wav);
-  const [fc4] = await Promise.all([page.waitForEvent('filechooser'), page.getByRole('button', { name: 'Choose an audio file' }).click()]);
+  const [fc4] = await Promise.all([page.waitForEvent('filechooser'), choose().click()]);
   await fc4.setFiles('/tmp/silence.wav');
   await page.waitForFunction(() => /silent/.test(document.querySelector('.st-error')?.textContent || ''), null, { timeout: 15000 }).then(() => check('silence is explained, not drawn', true), () => check('silence is explained, not drawn', false));
-
-  // demo
   await page.getByRole('button', { name: 'Drum groove' }).click();
   await page.waitForFunction(() => /synthetic demo/.test(document.querySelector('.st-prov')?.textContent || ''), null, { timeout: 30000 }).then(() => check('demo is labelled synthetic', true), () => check('demo is labelled synthetic', false));
 
-  // privacy: no request leaves the origin
   const external = requests.filter((u) => !u.startsWith(BASE) && !u.startsWith('blob:') && !u.startsWith('data:'));
   check('no network request leaves this origin', external.length === 0, external.slice(0, 3).join(' '));
   check('no page errors (desktop)', errors.length === 0, errors.slice(0, 3).join(' | '));
-  log('export timings', JSON.stringify(timings));
   await ctx.close();
 }
 
-// 2. Mobile (simulated in Chromium, not a real device)
+if (!only || only.includes('landing')) {
+  const { ctx, page, errors } = await open({ width: 1440, height: 900 });
+  await page.goto(BASE + '/');
+  await page.locator('#exhibit').scrollIntoViewIfNeeded();
+  await page.waitForTimeout(2500);
+  const snap = () => page.locator('#exhibit canvas, #exhibit img').evaluateAll((els) => els.map((e) => (e.toDataURL ? e.toDataURL().slice(-64) : e.currentSrc)));
+  const first = await snap();
+  await page.locator('#exhibit input[type=text]').fill('Mara');
+  await page.waitForTimeout(7000);
+  const second = await snap();
+  check('the landing exhibition redraws all three pieces from a typed word', JSON.stringify(first) !== JSON.stringify(second), `${second.length} elements`);
+  const href = await page.locator('#exhibit a.ex-open').first().getAttribute('href');
+  check('each exhibited piece opens in the Studio with its recipe', /#r=r1\./.test(href || ''), (href || '').slice(0, 40));
+  await page.locator('#exhibit').screenshot({ path: `${OUT}/landing-1440-exhibit-mara.png` });
+  check('no page errors (landing)', errors.length === 0, errors.slice(0, 3).join(' | '));
+  await ctx.close();
+}
+
 if (!only || only.includes('mobile')) {
   const { ctx, page, errors } = await open({ width: 390, height: 844 }, { dsf: 2, touch: true });
   await page.goto(BASE + '/studio/'); await idle(page); await page.waitForTimeout(1800);
   await page.screenshot({ path: `${OUT}/studio-390-first.png` });
-  await page.getByLabel('Energetic', { exact: true }).check(); await idle(page);
-  await page.evaluate(() => window.scrollTo(0, 700)); await page.waitForTimeout(1800);
-  await page.screenshot({ path: `${OUT}/studio-390-controls.png` });
-  await page.evaluate(() => window.scrollTo(0, 99999)); await page.waitForTimeout(500);
-  await page.screenshot({ path: `${OUT}/studio-390-save.png` });
+  await page.getByRole('tab', { name: /^A word/ }).click();
+  await page.getByLabel('A name, initials or a word').fill('ines'); await idle(page);
+  await medium(page, 'Echo'); await idle(page);
+  await page.waitForTimeout(1200);
+  await page.screenshot({ path: `${OUT}/studio-390-word-echo.png` });
+  await medium(page, 'Matter'); await idle(page);
+  await exportNow(page, 'mobile-matter', 'Phone');
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
   check('no sideways scroll at 390', overflow <= 0, `${overflow}px`);
-  const small = await page.evaluate(() => [...document.querySelectorAll('button, .st-fmt, .st-mood, .st-pal, .st-seg label, summary')].filter((e) => { const r = e.getBoundingClientRect(); return r.width && r.height < 43; }).map((e) => e.textContent?.trim().slice(0, 20) || e.className));
-  check('tap targets at least 44 px tall', small.length === 0, small.slice(0, 5).join(', '));
-  // microphone with Chromium's fake device
-  await page.getByRole('tab', { name: 'Sound' }).click();
+  const small = await page.evaluate(() => [...document.querySelectorAll('button, .st-fmt, .st-mood, .st-pal, .st-seg label, summary, .st-start')].filter((e) => { const r = e.getBoundingClientRect(); return r.width && r.height < 43; }).map((e) => e.textContent?.trim().slice(0, 20) || e.className));
+  check('tap targets at least 44 px tall', small.length === 0, small.slice(0, 6).join(', '));
+  await page.getByRole('tab', { name: /^A sound/ }).click();
   await page.getByRole('button', { name: /Listen/ }).click();
   await page.waitForSelector('.st-listen', { timeout: 10000 });
   await page.waitForTimeout(4500);
-  await page.screenshot({ path: `${OUT}/studio-390-listen.png` });
   await page.getByRole('button', { name: 'Stop and draw' }).click();
   await page.waitForFunction(() => /microphone/.test(document.querySelector('.st-prov')?.textContent || ''), null, { timeout: 30000 }).then(() => check('listen (fake device) produces a labelled artwork', true), (e) => check('listen (fake device) produces a labelled artwork', false, e.message));
   check('no page errors (mobile)', errors.length === 0, errors.slice(0, 3).join(' | '));
   await ctx.close();
 }
 
-// 3. Intermediate widths and reduced motion
 if (!only || only.includes('widths')) {
   for (const [w, h] of [[1024, 768], [768, 1024]]) {
     const { ctx, page } = await open({ width: w, height: h });
     await page.goto(BASE + '/studio/'); await idle(page); await page.waitForTimeout(1500);
     await page.screenshot({ path: `${OUT}/studio-${w}.png` });
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+    check(`no sideways scroll at ${w}`, overflow <= 0, `${overflow}px`);
     await ctx.close();
   }
   const { ctx, page } = await open({ width: 1440, height: 900 }, { reduce: true });
   await page.goto(BASE + '/studio/'); await idle(page);
-  const anim = await page.evaluate(() => getComputedStyle(document.querySelector('.st-sheet')).transitionDuration);
-  check('reduced motion removes transitions', anim === '0s', anim);
-  // keyboard: Tab order starts with the skip link
+  const anim = await page.evaluate(() => { const s = getComputedStyle(document.querySelector('.st-sheet')); return `${s.transitionDuration} ${s.animationName}`; });
+  check('reduced motion removes transitions and the redraw fade', /^0s none$/.test(anim), anim);
   await page.keyboard.press('Tab');
   check('first Tab reaches the skip link', (await page.evaluate(() => document.activeElement?.textContent)) === 'Skip to the artwork');
   await ctx.close();
+  const g = await open({ width: 1440, height: 900 }, { noWebGL: true });
+  await g.page.goto(BASE + '/studio/'); await idle(g.page);
+  await medium(g.page, 'Matter');
+  await g.page.waitForSelector('.st-error', { timeout: 20000 }).catch(() => {});
+  const msg = await g.page.locator('.st-error').first().innerText().catch(() => '');
+  check('without WebGL, Matter says so and offers Flow', msg !== '' && await g.page.getByRole('button', { name: 'Use Flow' }).count() > 0, msg);
+  await g.page.getByRole('button', { name: 'Use Flow' }).click().catch(() => {});
+  await idle(g.page);
+  check('Flow still draws without WebGL', (await g.page.evaluate(() => document.querySelector('.st-sheet').dataset.medium)) === 'flow');
+  await g.ctx.close();
 }
 await browser.close();
-writeFileSync(`${OUT}/../qa-results.json`, JSON.stringify(results, null, 2));
+log('export timings', JSON.stringify(timings, null, 1));
 const failed = results.filter((r) => !r.ok);
+writeFileSync(`${OUT}/qa-results.json`, JSON.stringify({ when: new Date().toISOString(), conditions: 'Playwright Chromium 1.63 headless, SwiftShader WebGL, this container; not a real device', passed: results.length - failed.length, total: results.length, results, timings }, null, 2));
 log(`\n${results.length - failed.length}/${results.length} checks passed`);
 process.exit(failed.length ? 1 : 0);

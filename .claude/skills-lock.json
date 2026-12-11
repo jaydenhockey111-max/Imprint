@@ -305,6 +305,16 @@
       "commit": "18e8440f8e9e",
       "path": "skills/react-best-practices",
       "license": "MIT"
+    },
+    {
+      "name": "impeccable",
+      "tier": "required",
+      "repo": "https://github.com/pbakaus/impeccable",
+      "commit": "bc91dceb9443",
+      "path": ".claude/skills/impeccable",
+      "license": "Apache-2.0",
+      "vendoredOn": "2026-12-11",
+      "note": "Skill v4.13.8. Its scripts/impeccable launcher downloads a platform binary from GitHub releases; it has not been run here. Use the reference docs directly (the skill's documented fallback)."
     }
   ]
 }

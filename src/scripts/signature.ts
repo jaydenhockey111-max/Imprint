@@ -73,6 +73,9 @@ function runLive(root: HTMLElement, d: Data, rec: string, N: number, mobile: boo
   const peakAt = (t: number) => pk[Math.min(pk.length - 1, Math.max(0, Math.floor(t * pk.length)))];
 
   const renderer = new THREE.WebGLRenderer({ canvas: glCanvas, alpha: true, antialias: true, powerPreference: 'high-performance' });
+  // A GPU that rejects a shader would leave an empty stage: show the stills instead.
+  let toStatic = () => {};
+  renderer.debug.onShaderError = () => { queueMicrotask(() => toStatic()); };
   const pr = Math.min(mobile ? 1.5 : 2, window.devicePixelRatio || 1);
   renderer.setPixelRatio(pr);
   const scene = new THREE.Scene();
@@ -201,8 +204,10 @@ function runLive(root: HTMLElement, d: Data, rec: string, N: number, mobile: boo
   });
   const io = new IntersectionObserver((e) => { visible = e[0].isIntersecting; if (visible) render(current); });
   io.observe(root);
+  let gone = false;
+  toStatic = () => { if (gone) return; gone = true; st.kill(); io.disconnect(); root.classList.remove('sg-live'); root.classList.add('sg-static'); drawStills(root, d, rec); };
   render(0);
-  glCanvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); st.kill(); io.disconnect(); root.classList.remove('sg-live'); root.classList.add('sg-static'); drawStills(root, d, rec); });
+  glCanvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); toStatic(); });
   return () => { st.kill(); io.disconnect(); geo.dispose(); pMat.dispose(); artMat.dispose(); artTex.dispose(); tmTex.dispose(); renderer.dispose(); };
 }
 

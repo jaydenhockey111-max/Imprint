@@ -173,3 +173,20 @@ No new dependencies are planned. Details are in `docs/phase-1.75-repositioning.m
 | `src/components/Studio.tsx`, `src/pages/studio.astro`, `src/styles/studio.css` | The Studio island (`client:only="react"`). |
 
 Storage: one `localStorage` key, `imprint.studio.project.v1`, holding the project (choices, plate text and, for sound pieces, the ~1,700 derived numbers). Never audio.
+
+## Phase 2B additions (2026-12-11, implemented)
+
+**No new runtime dependencies.** three.js (already a dependency) is now also lazy-loaded by the Studio for the Matter medium. One vendored skill was added: Impeccable (Apache-2.0, `.claude/skills-lock.json`); its binary launcher was not run.
+
+| Module | Role |
+|---|---|
+| `src/engine/studio/moods.ts` | `composeFeatures(mood, seed, personal?)`. With no personal input it returns exactly the Phase 2A vector, so existing pieces keep their IDs (unit test). Fixed rules: date digits (day, month, year) become the envelope's swells; each letter of a word (a–z) is one note, low to high, laid along the piece in order; intensity scales loudness and the number of accents. |
+| `src/engine/studio/project.ts` | `medium` (`flow`, `echo`, `matter`), `personal` (intensity, date, words) and `words` (optional wallpaper inscription) on the project. `toConfig` maps the same controls onto each medium; `roomForWords` moves the composition clear of an inscription. Recipe links keep the medium and the personal inputs (they shape the piece) but never the inscription text. |
+| `src/engine/studio/score.ts` | The visible "score": what each input became, as values plus a one-sentence rule. |
+| `src/engine/png.ts` | iTXt chunks: exports record Title, Description (provenance), Comment (ID, algorithm, size) and Software. |
+| `src/render/echo-sheet.ts` | Echo drawn in bands with Canvas 2D (`OffscreenCanvas` in the Worker), so posters export without a full-size canvas. |
+| `src/studio/matter-view.ts` | Matter in the Studio: WebGL on the main thread (three.js loaded on demand), rendered in 1024-px tiles with `camera.setViewOffset` and streamed in 512-row bands. Each band sets its own scene because previews share the renderer. Falls back with a clear message when WebGL is unavailable. |
+| `src/studio/plate.ts` | Wallpaper inscriptions (placement per format, clear of clocks and docks), poster plate, social mark, the 1080×1350 share card. |
+| `src/scripts/exhibit.ts` | Landing exhibition: one input drawn by all three mediums, live, on the visitor's device. |
+| `src/pages/dev/studio-render.astro`, `tools/render-2b.mjs` | Renders the landing's example images (`public/art3/`) through the same code path as the Studio. |
+| `tools/qa-studio.mjs`, `tools/vitals.mjs` | Browser QA of the full journey; lab LCP/CLS/long-task measurement. |

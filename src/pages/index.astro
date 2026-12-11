@@ -211,7 +211,7 @@ import geist from '@fontsource-variable/geist/files/geist-latin-wght-normal.woff
     .h-light { position: absolute; inset: 0; mix-blend-mode: soft-light; background: radial-gradient(circle at var(--lx, 70%) var(--ly, 45%), rgb(255 232 196 / .75), rgb(255 232 196 / 0) 32%), radial-gradient(circle at var(--lx, 70%) var(--ly, 45%), rgb(0 0 0 / 0) 40%, rgb(0 0 0 / .45) 95%); }
     .hero::after { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(90deg, rgb(17 22 28 / .82) 0%, rgb(17 22 28 / .45) 34%, rgb(17 22 28 / 0) 58%), linear-gradient(0deg, rgb(17 22 28 / .7), rgb(17 22 28 / 0) 40%); }
     .h-copy { padding: 0 clamp(1.5rem, 4vw, 3.5rem) clamp(3rem, 9vh, 6rem); max-width: 64rem; }
-    .h-copy h1 { font: 400 clamp(3.6rem, 9.2vw, 10.5rem)/.88 var(--display); letter-spacing: -.025em; margin: 0 0 2rem; max-width: 11ch; text-wrap: balance; }
+    .h-copy h1 { font: 400 clamp(3.6rem, min(9.2vw, 15vh), 10.5rem)/.88 var(--display); letter-spacing: -.025em; margin: 0 0 1.6rem; max-width: 11ch; text-wrap: balance; }
     .h-copy h1 em { color: var(--gold); }
     .lede { font-size: clamp(1.08rem, 1.3vw, 1.25rem); line-height: 1.55; max-width: 34rem; color: #DDD7CB; margin: 0 0 2rem; }
     .actions { display: flex; gap: .8rem; flex-wrap: wrap; }
@@ -220,11 +220,12 @@ import geist from '@fontsource-variable/geist/files/geist-latin-wght-normal.woff
 
 
     h2 { text-wrap: balance; }
+    :root { --h2: clamp(2.6rem, 4.6vw, 4.8rem); }
     .sec-h { font: 400 clamp(2.6rem, 5.4vw, 5.4rem)/.95 var(--display); letter-spacing: -.02em; margin: 0 0 1.4rem; }
 
     /* Exhibition: one word, three mediums, drawn live */
     .exhibit { display: grid; grid-template-columns: minmax(18rem, 26rem) minmax(0, 1fr); gap: clamp(2rem, 4vw, 4.5rem); align-items: center; padding: clamp(5rem, 13vh, 9rem) clamp(1.5rem, 4vw, 3.5rem); }
-    .ex-copy h2 { font: 400 clamp(2.6rem, 4.6vw, 4.8rem)/.95 var(--display); letter-spacing: -.02em; margin: 0 0 1.3rem; }
+    .ex-copy h2 { font: 400 var(--h2)/.95 var(--display); letter-spacing: -.02em; margin: 0 0 1.3rem; }
     .ex-copy > p { color: #DDD7CB; font-size: 1.05rem; line-height: 1.6; margin: 0 0 1.8rem; max-width: 26rem; }
     .ex-copy em { font-family: var(--display); font-size: 1.15em; color: var(--gold); }
     .ex-field input { width: 100%; background: transparent; border: 0; border-bottom: 1px solid rgb(242 237 227 / .4); color: var(--paper); font: 400 clamp(2.6rem, 4vw, 3.6rem)/1.1 var(--display); padding: .2rem 0 .4rem; border-radius: 0; }
@@ -254,7 +255,7 @@ import geist from '@fontsource-variable/geist/files/geist-latin-wght-normal.woff
 
     /* Where it lives: on paper */
     .lives { background: var(--paper); color: var(--ink); padding: clamp(5rem, 13vh, 9rem) clamp(1.5rem, 5vw, 5rem); }
-    .lives h2 { font: 400 clamp(2.6rem, 5vw, 5.2rem)/.95 var(--display); letter-spacing: -.02em; margin: 0 0 1.2rem; max-width: 14ch; }
+    .lives h2 { font: 400 var(--h2)/.95 var(--display); letter-spacing: -.02em; margin: 0 0 1.2rem; max-width: 14ch; }
     .lives-lede { color: var(--ink-2); font-size: 1.08rem; line-height: 1.6; max-width: 34rem; margin: 0 0 clamp(3rem, 7vh, 5rem); }
     .lives-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: clamp(1.5rem, 3vw, 3rem) clamp(1rem, 2vw, 2rem); align-items: end; }
     .lv { margin: 0; }
@@ -273,13 +274,13 @@ import geist from '@fontsource-variable/geist/files/geist-latin-wght-normal.woff
     .ph-time { position: absolute; left: 0; right: 0; top: 11%; text-align: center; font: 300 clamp(2.6rem, 4.4vw, 3.6rem)/1 var(--text); color: rgb(255 248 236 / .92); letter-spacing: -.02em; }
     .ph-date { position: absolute; left: 0; right: 0; top: 8%; text-align: center; font: 500 .72rem/1 var(--text); color: rgb(255 248 236 / .85); }
     .framed { background: #FBF8F2; padding: clamp(1rem, 2.4vw, 2.2rem); box-shadow: 0 0 0 1px rgb(40 30 20 / .08), 0 40px 70px -36px rgb(40 30 20 / .55); }
-    .loupe { position: absolute; right: -1.5rem; bottom: 4.5rem; width: clamp(7.5rem, 12vw, 11rem) !important; border-radius: 50%; box-shadow: 0 0 0 6px var(--paper), 0 24px 40px -20px rgb(40 30 20 / .6); }
+    .loupe { position: absolute; right: 1rem; bottom: 4.5rem; width: clamp(7.5rem, 12vw, 11rem) !important; border-radius: 50%; box-shadow: 0 0 0 6px var(--paper), 0 24px 40px -20px rgb(40 30 20 / .6); }
     .post { background: #fff; padding: .8rem .8rem 2.6rem; box-shadow: 0 0 0 1px rgb(40 30 20 / .1), 0 30px 50px -36px rgb(40 30 20 / .5); position: relative; }
     .post::after { content: ''; position: absolute; left: .8rem; bottom: 1rem; width: 4.2rem; height: .55rem; border-radius: 4px; background: rgb(23 23 26 / .14); box-shadow: 5rem 0 0 rgb(23 23 26 / .08); }
 
     /* Begin with: an editorial list, not cards */
     .begin { background: var(--paper); color: var(--ink); padding: 0 clamp(1.5rem, 5vw, 5rem) clamp(5rem, 12vh, 8rem); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: 1rem clamp(2rem, 6vw, 6rem); border-top: 1px solid rgb(23 23 26 / .1); padding-top: clamp(4rem, 10vh, 7rem); }
-    .begin h2 { font: 400 clamp(2.4rem, 4.4vw, 4.4rem)/.95 var(--display); letter-spacing: -.02em; margin: 0; max-width: 11ch; }
+    .begin h2 { font: 400 var(--h2)/.95 var(--display); letter-spacing: -.02em; margin: 0; max-width: 11ch; }
     .begin-list { margin: 0; }
     .begin-list div { display: grid; grid-template-columns: 11rem 1fr; gap: 1.5rem; padding: 1.1rem 0; border-bottom: 1px solid rgb(23 23 26 / .14); }
     .begin-list div:first-child { border-top: 1px solid rgb(23 23 26 / .14); }
@@ -288,7 +289,7 @@ import geist from '@fontsource-variable/geist/files/geist-latin-wght-normal.woff
     .begin-note { grid-column: 2; color: var(--ink-2); font-size: .95rem; margin: 1.2rem 0 0; max-width: 38rem; }
 
     .close { background: var(--paper); color: var(--ink); display: flex; justify-content: space-between; align-items: end; gap: 2rem; padding: clamp(3rem, 8vh, 5rem) clamp(1.5rem, 5vw, 5rem) clamp(4rem, 10vh, 7rem); border-top: 1px solid rgb(23 23 26 / .1); }
-    .close h2 { font: 400 clamp(2.2rem, 3.6vw, 3.6rem)/1 var(--display); letter-spacing: -.02em; margin: 0 0 1rem; }
+    .close h2 { font: 400 var(--h2)/.95 var(--display); letter-spacing: -.02em; margin: 0 0 1rem; }
     .close p { color: var(--ink-2); font-size: 1.02rem; max-width: 40rem; margin: 0; line-height: 1.6; }
     .foot { background: var(--paper); color: var(--ink-2); display: flex; justify-content: space-between; padding: 1.6rem clamp(1.5rem, 5vw, 5rem) 2.4rem; border-top: 1px solid rgb(23 23 26 / .1); font-size: .9rem; }
     .foot .mark { color: var(--ink); font-size: 1.4rem; }
@@ -311,7 +312,7 @@ import geist from '@fontsource-variable/geist/files/geist-latin-wght-normal.woff
       .lv-phone { grid-column: 1; width: 100%; }
       .lv-post { grid-column: 2; align-self: center; }
       .lv-print { grid-column: 1 / -1; margin-right: 2rem; }
-      .loupe { right: -1.6rem; bottom: 5.5rem; }
+      .loupe { right: .8rem; bottom: 5.5rem; }
       .begin { grid-template-columns: 1fr; }
       .begin-list div { grid-template-columns: 1fr; gap: .4rem; }
       .begin-note { grid-column: 1; }

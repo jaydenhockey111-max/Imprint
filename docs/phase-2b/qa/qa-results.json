@@ -1,0 +1,288 @@
+{
+  "when": "2026-12-11T20:04:23.912Z",
+  "conditions": "Playwright Chromium 1.63 headless, SwiftShader WebGL, this container; not a real device",
+  "passed": 53,
+  "total": 53,
+  "results": [
+    {
+      "name": "landing has a Make yours action",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "first artwork drawn on arrival (no audio, no account, no questions)",
+      "ok": true,
+      "detail": "868 ms after navigation"
+    },
+    {
+      "name": "six feelings give six different artworks",
+      "ok": true,
+      "detail": "6 distinct"
+    },
+    {
+      "name": "intensity changes the artwork",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "variation sets the seed",
+      "ok": true,
+      "detail": "1407-3"
+    },
+    {
+      "name": "undo and redo",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "project persists on this device",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "a word shapes the piece; case does not matter; another word differs",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "provenance names the word and says it is not from audio",
+      "ok": true,
+      "detail": "Composed · Serene · the word “juniper” · not made from audio"
+    },
+    {
+      "name": "a date changes the piece",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "provenance names the date",
+      "ok": true,
+      "detail": "Composed · Serene · the date 21.09.2019 · the word “juniper” · not made from audio"
+    },
+    {
+      "name": "Flow, Echo and Matter give three different artworks from the same input",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "each medium has a live preview",
+      "ok": true,
+      "detail": "1396200, 1395266, 1417306"
+    },
+    {
+      "name": "flow: Phone export is a 1290 × 2796 PNG",
+      "ok": true,
+      "detail": "1290 × 2796, 1.3 s, 1.9 MB"
+    },
+    {
+      "name": "flow: Desktop export is a 3840 × 2160 PNG",
+      "ok": true,
+      "detail": "3840 × 2160, 2.5 s, 6.5 MB"
+    },
+    {
+      "name": "flow: Square export is a 2160 × 2160 PNG",
+      "ok": true,
+      "detail": "2160 × 2160, 1.7 s, 3.4 MB"
+    },
+    {
+      "name": "flow: Story export is a 1080 × 1920 PNG",
+      "ok": true,
+      "detail": "1080 × 1920, 1.1 s, 1.2 MB"
+    },
+    {
+      "name": "flow: Poster export is a 4800 × 6000 PNG",
+      "ok": true,
+      "detail": "4800 × 6000, 7.0 s, 18.1 MB"
+    },
+    {
+      "name": "echo: Phone export is a 1290 × 2796 PNG",
+      "ok": true,
+      "detail": "1290 × 2796, 0.1 s, 0.2 MB"
+    },
+    {
+      "name": "echo: Desktop export is a 3840 × 2160 PNG",
+      "ok": true,
+      "detail": "3840 × 2160, 0.2 s, 0.5 MB"
+    },
+    {
+      "name": "echo: Poster export is a 4800 × 6000 PNG",
+      "ok": true,
+      "detail": "4800 × 6000, 0.6 s, 1.2 MB"
+    },
+    {
+      "name": "matter: Phone export is a 1290 × 2796 PNG",
+      "ok": true,
+      "detail": "1290 × 2796, 2.0 s, 1.8 MB"
+    },
+    {
+      "name": "matter: Desktop export is a 3840 × 2160 PNG",
+      "ok": true,
+      "detail": "3840 × 2160, 2.7 s, 3.1 MB"
+    },
+    {
+      "name": "matter: Poster export is a 4800 × 6000 PNG",
+      "ok": true,
+      "detail": "4800 × 6000, 6.1 s, 10.2 MB"
+    },
+    {
+      "name": "PNG metadata records what shaped it",
+      "ok": true,
+      "detail": "{\"Title\":\"Serene\",\"Description\":\"Composed · Serene · the date 21.09.2019 · the word “juniper” · not made from audio\",\"Comment\":\"Imprint f7ab9cf53978 · flow@2 · 1290 × 2796. The same settings reproduce"
+    },
+    {
+      "name": "wallpaper text appears only when asked",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "flow-with-word: Phone export is a 1290 × 2796 PNG",
+      "ok": true,
+      "detail": "1290 × 2796, 1.2 s, 1.9 MB"
+    },
+    {
+      "name": "share card downloads at 1080 × 1350",
+      "ok": true,
+      "detail": "1080 × 1350"
+    },
+    {
+      "name": "recipe link reproduces the same artwork ID in another browser context",
+      "ok": true,
+      "detail": "f7ab9cf53978"
+    },
+    {
+      "name": "a shared link greets the visitor and invites their own",
+      "ok": true,
+      "detail": "Someone made this from the word “juniper”. Type your own word to see yours. Try a word"
+    },
+    {
+      "name": "Try a word focuses the word field",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "uploaded file is analysed and labelled as from sound",
+      "ok": true,
+      "detail": "From sound · your file · 0:16"
+    },
+    {
+      "name": "sound also drives Echo",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "different recordings give different artworks",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "unreadable file shows a clear error",
+      "ok": true,
+      "detail": "Your browser could not read this file as audio. MP3, M4A (AAC), WAV and OGG usually work."
+    },
+    {
+      "name": "silence is explained, not drawn",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "demo is labelled synthetic",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "no network request leaves this origin",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "no page errors (desktop)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "the landing exhibition redraws all three pieces from a typed word",
+      "ok": true,
+      "detail": "7 elements"
+    },
+    {
+      "name": "each exhibited piece opens in the Studio with its recipe",
+      "ok": true,
+      "detail": "/studio/#r=r1.XVBBbsMwDPsLz9rQbAs2-A97hB"
+    },
+    {
+      "name": "no page errors (landing)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "mobile-matter: Phone export is a 1290 × 2796 PNG",
+      "ok": true,
+      "detail": "1290 × 2796, 2.0 s, 1.7 MB"
+    },
+    {
+      "name": "no sideways scroll at 390",
+      "ok": true,
+      "detail": "0px"
+    },
+    {
+      "name": "tap targets at least 44 px tall",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "listen (fake device) produces a labelled artwork",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "no page errors (mobile)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "no sideways scroll at 1024",
+      "ok": true,
+      "detail": "0px"
+    },
+    {
+      "name": "no sideways scroll at 768",
+      "ok": true,
+      "detail": "0px"
+    },
+    {
+      "name": "reduced motion removes transitions and the redraw fade",
+      "ok": true,
+      "detail": "0s none"
+    },
+    {
+      "name": "first Tab reaches the skip link",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "without WebGL, Matter says so and offers Flow",
+      "ok": true,
+      "detail": "This browser cannot draw 3D (WebGL is off or unavailable), so Matter is not available here. Use Flow"
+    },
+    {
+      "name": "Flow still draws without WebGL",
+      "ok": true,
+      "detail": ""
+    }
+  ],
+  "timings": {
+    "flow Phone": "1.3 s, 1.9 MB",
+    "flow Desktop": "2.5 s, 6.5 MB",
+    "flow Square": "1.7 s, 3.4 MB",
+    "flow Story": "1.1 s, 1.2 MB",
+    "flow Poster": "7.0 s, 18.1 MB",
+    "echo Phone": "0.1 s, 0.2 MB",
+    "echo Desktop": "0.2 s, 0.5 MB",
+    "echo Poster": "0.6 s, 1.2 MB",
+    "matter Phone": "2.0 s, 1.8 MB",
+    "matter Desktop": "2.7 s, 3.1 MB",
+    "matter Poster": "6.1 s, 10.2 MB",
+    "flow-with-word Phone": "1.2 s, 1.9 MB",
+    "mobile-matter Phone": "2.0 s, 1.7 MB"
+  }
+}

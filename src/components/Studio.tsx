@@ -190,7 +190,7 @@ export default function Studio() {
       shown.current = { v, full: r.full };
       paint(r.m);
       if (r.full) { setBusy(false); setMs(r.m.ms); setError(''); setShownId(artworkId(cfg)); if (changedMedium) setFresh((n) => n + 1); }
-    }).catch((e) => { setError((e as Error).message); setBusy(false); });
+    }).catch((e) => { if (v !== ver.current) return; setError((e as Error).message); setBusy(false); });
     // Matter is cheap to draw once three.js is loaded; Flow and Echo get a fast half-size draft first.
     if (fam !== 'matter') job(Math.max(16, Math.round(px.W / 2)), Math.max(16, Math.round(px.H / 2)), 0.45, false);
     const t = setTimeout(() => job(px.W, px.H, 1, true), fam === 'matter' ? 60 : 240);
@@ -236,6 +236,9 @@ export default function Studio() {
       const tb = fitFormat(fmt, 96, 116);
       const W = Math.round(tb.W * dpr), H = Math.round(tb.H * dpr);
       for (const md of MEDIUMS) {
+        if (!alive) return;
+        // Matter's first draw sets up WebGL on the main thread: wait until the page is idle.
+        if (md.id === 'matter' && 'requestIdleCallback' in window) await new Promise((res) => requestIdleCallback(res, { timeout: 3000 }));
         if (!alive) return;
         try { const m = await renderPx(thumbsW.current!, toConfig({ ...p, medium: md.id }), W, H, 0.5); if (alive) putPx(medRefs.current[md.id], m); }
         catch { const c = medRefs.current[md.id]; if (c) c.dataset.unavailable = 'true'; }

@@ -2,7 +2,7 @@
  {
   "file": "ex-juniper-flow.webp",
   "id": "1e28d78382a4",
-  "label": "Composed · Serene · the word “juniper” · not made from audio",
+  "label": "Composed \u00b7 Serene \u00b7 the word \u201cjuniper\u201d \u00b7 not made from audio",
   "project": {
    "mode": "compose",
    "personal": {
@@ -26,7 +26,7 @@
  {
   "file": "ex-juniper-echo.webp",
   "id": "cab4b3335457",
-  "label": "Composed · Serene · the word “juniper” · not made from audio",
+  "label": "Composed \u00b7 Serene \u00b7 the word \u201cjuniper\u201d \u00b7 not made from audio",
   "project": {
    "mode": "compose",
    "personal": {
@@ -50,7 +50,7 @@
  {
   "file": "ex-juniper-matter.webp",
   "id": "5fa184a6072f",
-  "label": "Composed · Serene · the word “juniper” · not made from audio",
+  "label": "Composed \u00b7 Serene \u00b7 the word \u201cjuniper\u201d \u00b7 not made from audio",
   "project": {
    "mode": "compose",
    "personal": {
@@ -74,7 +74,7 @@
  {
   "file": "live-phone.webp",
   "id": "3698fc481019",
-  "label": "Composed · Euphoric · the word “ines” · not made from audio",
+  "label": "Composed \u00b7 Euphoric \u00b7 the word \u201cines\u201d \u00b7 not made from audio",
   "project": {
    "mode": "compose",
    "personal": {
@@ -97,7 +97,7 @@
  {
   "file": "live-desktop.webp",
   "id": "f8370c92f6b0",
-  "label": "Composed · Serene · the date 21.09.2019 · not made from audio",
+  "label": "Composed \u00b7 Serene \u00b7 the date 21.09.2019 \u00b7 not made from audio",
   "project": {
    "mode": "compose",
    "mood": "serene",
@@ -120,7 +120,7 @@
  {
   "file": "live-post.webp",
   "id": "874fbc6e0209",
-  "label": "Composed · Energetic · the word “rosa” · not made from audio",
+  "label": "Composed \u00b7 Energetic \u00b7 the word \u201crosa\u201d \u00b7 not made from audio",
   "project": {
    "mode": "compose",
    "personal": {
@@ -135,26 +135,6 @@
    "movement": 0.6,
    "sheen": 0.8,
    "weight": 1.1,
-   "branding": false
-  }
- },
- {
-  "file": "live-story.webp",
-  "id": "a093f02cd0ca",
-  "label": "Composed · Energetic · the word “rosa” · not made from audio",
-  "project": {
-   "mode": "compose",
-   "personal": {
-    "words": "rosa"
-   },
-   "mood": "energetic",
-   "palette": "indigo",
-   "medium": "flow",
-   "format": "story",
-   "seed": "8020-4",
-   "texture": 0.7,
-   "movement": 0.6,
-   "gesture": "wave",
    "branding": false
   }
  }

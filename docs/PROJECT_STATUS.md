@@ -1,6 +1,6 @@
 # Imprint: project status
 
-**Updated 2026-12-11 · Branch `claude/amazing-hopper-c7jzx6` (from `a052445`) · Phase 2A complete, awaiting founder approval. Phase 2B has not started.**
+**Updated 2026-12-11 · Branch `claude/vibrant-wright-vvktsi` (from Phase 2A `5132de6`) · Phase 2B complete, awaiting founder approval. Monetization, acquisition and later phases have not started.**
 
 ## Positioning (founder-approved, Phase 1.75 revisions)
 
@@ -9,43 +9,40 @@
 | # | Founder decision |
 |---|---|
 | D1 | Approved with broader positioning (above). |
-| D2 | FLOW is the only production studio engine. MATTER and ECHO stay in the creative lab. |
+| D2 | FLOW is the only production studio engine. MATTER and ECHO stay in the creative lab. **Phase 2B (per its brief) restored ECHO and MATTER to the Studio beside FLOW (default); pending founder approval.** |
 | D3 | Tasteful, removable Imprint mark on social exports (square, story). |
 | D4 | Only original or properly licensed demo audio; synthetic demonstrations clearly labelled. No unauthorized music. |
 | D5 | Listen (microphone) is an experimental secondary feature, not the primary journey. |
 | D6 | Minimal privacy-friendly analytics planned for later; nothing implemented. |
-| D7 | Phase 2 scope approved, revised into 2A (studio) and 2B (landing). |
+| D7 | Phase 2 scope approved, revised into 2A (studio) and 2B (meaning, originality, creative experience). |
 
 ## What works now
 
 | Area | State | Where |
 |---|---|---|
-| Studio | `/studio/`: canvas-first, desktop and mobile layouts, undo/redo/reset, local persistence | `src/components/Studio.tsx` |
-| No-audio creation | Six moods (serene, euphoric, melancholic, energetic, ethereal, intense), each its own composition and starting controls | `src/engine/studio/moods.ts` |
-| Variations | Six seeded variations, "Six more", "Surprise me" | Studio |
-| Controls | 8 palettes; Texture, Movement, Gesture; finer controls (curvature, space, sheen, ink, seed); title, date, inscription plate | Studio |
-| Sound | Local file upload (up to 10 min analysed, 120 MB), section picker with playback, four synthetic demos (labelled), Listen (experimental, 30 s) | `src/studio/audio.ts` |
-| Formats | Phone 1290×2796, Desktop 3840×2160, Square 2160×2160, Story 1080×1920, Poster 4800×6000 at 300 ppi; recomposed per format; safe-zone overlays | `src/engine/studio/formats.ts` |
-| Export | Streaming PNG in a Worker, plate and mark composited; Web Share where the browser supports files | `src/engine/png.ts`, `export.ts` |
-| Sharing | Recipe link in the URL fragment: settings and quantized derived features, never audio or personal text | `src/engine/studio/project.ts` |
-| Landing | Headline, copy and Create actions point to the Studio; three-styles section removed | `src/pages/index.astro` |
-| Creative lab | Unchanged: FLOW, MATTER, ECHO explorers | `/creative-lab/` |
+| Studio | `/studio/`: the room takes the palette's colours; *Begin with* / the piece / *Make it yours*; undo/redo/reset, local persistence; phone layout with the piece pinned | `src/components/Studio.tsx`, `src/styles/studio.css` |
+| Starting points | A feeling (six moods + intensity), a sound (file, synthetic demos, experimental Listen), a moment (a date), a word (name, initials or word). All optional, fixed visible rules, one deterministic pipeline | `src/engine/studio/moods.ts`, `score.ts` |
+| Mediums | Flow (default), Echo, Matter: the same input drawn three ways, live thumbnails | `src/engine/studio/project.ts`, `src/render/echo-sheet.ts`, `src/studio/matter-view.ts` |
+| Formats and export | Phone, Desktop, Square, Story, Poster (sizes unchanged); streaming PNG for all three mediums; PNG metadata records provenance | `src/engine/png.ts`, `src/workers/studio.worker.ts` |
+| Wallpaper text | None by default; optional short line placed clear of clocks and docks; poster plate; social mark optional | `src/studio/plate.ts` |
+| Sharing | Share card (1080×1350, the other two mediums included); recipe link reproduces the piece and invites the visitor to try their own word | Studio |
+| Landing | Hero; "One word, three artworks" live exhibition; faster signature transformation; "Sized for where you'll see it" with real outputs; "Start with whatever you have" | `src/pages/index.astro`, `src/scripts/exhibit.ts` |
+| Creative lab | Unchanged | `/creative-lab/` |
 
 ## Verified (Chromium 1.63 in this container, 2026-12-11)
 
-`node tools/qa-studio.mjs` against `astro build` + `astro preview`: **26/26 checks passed**; `npx vitest run`: **32/32 tests passed**. Details and timings: `docs/phase-2a-report.md`, `docs/phase-2a/qa-results.json`, screenshots in `docs/phase-2a/shots/`.
+`npx vitest run`: **43/43**. `node tools/qa-studio.mjs`: **53/53**, including 13 real exports across the three mediums, checked for size and metadata, and inspected visually (this found and fixed a Matter tile-seam bug). Lab vitals: landing LCP 148 ms, CLS 0. Studio has about 1.3 s of main-thread blocking from Matter's first draw on *software* WebGL. Details: `docs/phase-2b-report.md`; screenshots and results in `docs/phase-2b/` (before/after, QA shots, downscaled exports).
 
 ## Not verified / known limits
 
-- **No real-device testing.** Mobile results are Chromium emulation at 390×844. Listen was tested only with Chromium's fake capture device; this container has no microphone.
-- **Chromium only.** Safari and Firefox were not run. `:has()`, `CompressionStream('deflate-raw')`, `AudioWorklet` and file sharing need checks there (see the report).
-- **Demo audio is synthetic.** No licensed music yet (D4).
-- **Rendering differs slightly across browsers.** Same config, same composition; pixels are not guaranteed identical.
-- Performance was measured on this container's CPU only. LCP/INP/CLS were not measured in this phase.
+- **No real devices; Chromium only.** Matter's WebGL cost and memory on phones are unknown. Safari needs 16.4+ for Echo in the Worker and for recipe links.
+- **References:** the Driftwave video is blocked by the network proxy, and the founder's screenshots are not in the repository. The visual originality comparison is still outstanding.
+- **Taste gate fails** on structural rules that conflict with the owner-specified scroll scene, provenance captions and the editorial layout. Real findings were fixed; triage is in the report.
+- Synthetic demo audio only (D4). Pixels can differ slightly across browsers and GPUs (Matter most).
 
 ## Next (each needs founder approval)
 
-1. **Phase 2B:** landing refinement after the studio review (repositioning doc §7 patterns, "Where it lives", "Bring any song").
+1. **Founder review of Phase 2B**: decisions listed at the end of `docs/phase-2b-report.md` (mediums, personal input in links, metadata).
 2. Real-device pass: iPhone and Android for Listen, export memory at poster size, layout.
 3. Licensed demo music (D4). Analytics plan (D6), privacy-friendly, not built.
 4. Later: monetization pilot, launch QA (see `docs/roadmap.md`).

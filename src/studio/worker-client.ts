@@ -43,11 +43,12 @@ export class StudioWorker {
 /** Runs at most one job at a time; while busy, only the newest request waits. Superseded requests resolve to null. */
 export class Latest<T> {
   private busy = false;
-  private next: { fn: () => Promise<T>; resolve: (v: T | null) => void } | null = null;
+  private next: { fn: () => Promise<T>; resolve: (v: T | null) => void; reject: (e: unknown) => void } | null = null;
+  /** Resolves null when a newer request replaced this one before it started; rejects if the job itself fails. */
   request(fn: () => Promise<T>): Promise<T | null> {
-    return new Promise((resolve) => {
+    return new Promise((resolve, reject) => {
       if (this.next) this.next.resolve(null);
-      this.next = { fn, resolve };
+      this.next = { fn, resolve, reject };
       this.pump();
     });
   }
@@ -55,7 +56,7 @@ export class Latest<T> {
     if (this.busy || !this.next) return;
     const job = this.next; this.next = null;
     this.busy = true;
-    try { job.resolve(await job.fn()); } catch (e) { job.resolve(null); console.warn(e); }
+    try { job.resolve(await job.fn()); } catch (e) { job.reject(e); }
     this.busy = false;
     this.pump();
   }

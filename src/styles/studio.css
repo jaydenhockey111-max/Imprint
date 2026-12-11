@@ -10,7 +10,7 @@
 html, body { margin: 0; background: #121519; color: #EDE6D8; font: 400 .95rem/1.5 var(--text); -webkit-font-smoothing: antialiased; }
 button, input { font: inherit; color: inherit; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-.st-skip { position: absolute; left: 1rem; top: -4rem; z-index: 50; background: #EDE6D8; color: #121519; padding: .6rem 1rem; }
+.st-skip { position: absolute; left: 1rem; top: -4rem; z-index: 50; background: #121519; color: #F4EFE6; padding: .6rem 1rem; outline: 2px solid #F4EFE6; outline-offset: -4px; }
 .st-skip:focus { top: 1rem; }
 .st-noscript { padding: 2rem; }
 
@@ -30,7 +30,7 @@ button, input { font: inherit; color: inherit; }
 
 /* Head */
 .st-head { grid-area: head; display: flex; align-items: center; justify-content: space-between; padding: .85rem var(--pad) .25rem; }
-.st-mark { font: 400 1.55rem/1 var(--display); text-decoration: none; color: var(--ink); letter-spacing: -.01em; }
+.st-mark { display: inline-flex; align-items: center; min-height: 44px; font: 400 1.55rem/1 var(--display); text-decoration: none; color: var(--ink); letter-spacing: -.01em; }
 .st-tools { display: flex; gap: .1rem; }
 .st-tools button { background: none; border: 0; color: var(--soft); min-height: 44px; padding: 0 .7rem; cursor: pointer; transition: color .2s; }
 .st-tools button:hover:not(:disabled) { color: var(--ink); }
@@ -224,6 +224,7 @@ button, input { font: inherit; color: inherit; }
 }
 
 /* Phones: the artwork stays pinned at the top while everything else scrolls under it */
+@media (pointer: coarse) { .st-link { min-height: 44px; } }
 @media (max-width: 760px) {
   .studio { display: flex; flex-direction: column; height: auto; min-height: 100svh; }
   .st-head { padding-top: .6rem; }

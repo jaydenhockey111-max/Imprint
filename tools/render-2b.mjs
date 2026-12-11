@@ -14,7 +14,6 @@ export const JOBS = [
   { name: 'live-phone', W: 645, H: 1398, project: word('ines', { mood: 'euphoric', palette: 'ember', medium: 'flow', format: 'phone', seed: '2207-3', texture: .6, movement: .5, gesture: 'arc', bend: 1.25, air: .4, sheen: .9, weight: 1.05 }) },
   { name: 'live-desktop', W: 1600, H: 900, project: { mode: 'compose', mood: 'serene', personal: { date: '2019-09-21' }, palette: 'celadon', medium: 'flow', format: 'desktop', seed: '5150-2', texture: .3, movement: .2, gesture: 'sweep', bend: .55, air: .85, sheen: .5, weight: .9 } },
   { name: 'live-post', W: 1080, H: 1080, project: word('rosa', { mood: 'energetic', palette: 'indigo', medium: 'echo', format: 'square', seed: '8020-4', texture: .7, movement: .6, sheen: .8, weight: 1.1, branding: false }) },
-  { name: 'live-story', W: 540, H: 960, project: word('rosa', { mood: 'energetic', palette: 'indigo', medium: 'flow', format: 'story', seed: '8020-4', texture: .7, movement: .6, gesture: 'wave', branding: false }) },
 ];
 const b = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
 const page = await b.newPage();

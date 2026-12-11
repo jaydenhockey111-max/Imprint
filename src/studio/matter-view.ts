@@ -17,10 +17,14 @@ export class MatterUnavailable extends Error {}
 
 function renderer(): Promise<MatterRenderer> {
   if (!ready) {
-    ready = import('../render/matter-three.ts').then(({ MatterRenderer }) => {
+    // Set-up is split across tasks (module, environment map, shader compile) so it never blocks the page in one piece.
+    ready = import('../render/matter-three.ts').then(async ({ MatterRenderer }) => {
       const probe = document.createElement('canvas');
       if (!probe.getContext('webgl2') && !probe.getContext('webgl')) throw new MatterUnavailable('This browser cannot draw 3D (WebGL is off or unavailable), so Matter is not available here.');
-      return new MatterRenderer({ pixelRatio: 1, transparent: true });
+      await yieldToPage();
+      const r = new MatterRenderer({ pixelRatio: 1, transparent: true });
+      await yieldToPage();
+      return r;
     });
     ready.catch(() => { ready = null; });
   }
@@ -29,6 +33,18 @@ function renderer(): Promise<MatterRenderer> {
 
 /** Preload three.js and the renderer, e.g. when the medium picker comes into view. */
 export function warmMatter() { renderer().catch(() => {}); }
+
+const yieldToPage = () => new Promise<void>((res) => setTimeout(res, 0));
+let compiled = false;
+/** Compile the scene's shaders off the critical path the first time (parallel where the browser supports it). */
+async function compileOnce(r: MatterRenderer, cfg: ImprintConfig, quality: 'full' | 'preview') {
+  if (compiled) return;
+  setScene(r, cfg, quality);
+  r.frame(1);
+  try { await r.renderer.compileAsync(r.scene, r.camera); } catch { /* compiled on first render instead */ }
+  compiled = true;
+  await yieldToPage();
+}
 
 function setScene(r: MatterRenderer, cfg: ImprintConfig, quality: 'full' | 'preview') {
   const key = JSON.stringify([cfg.seed, cfg.palette, cfg.params, cfg.features.envelope.slice(0, 8), cfg.features.onsets.length, cfg.features.pitch, quality]);
@@ -50,8 +66,11 @@ function backdrop(ctx: CanvasRenderingContext2D, cfg: ImprintConfig, W: number, 
 }
 
 /** Render rows [y0, y0 + rows) of the sheet into ctx (sized W × rows), tiling the GPU work. */
-function band(r: MatterRenderer, ctx: CanvasRenderingContext2D, cfg: ImprintConfig, W: number, H: number, y0: number, rows: number, tile: number) {
+// The renderer is shared by previews, thumbnails and exports, and an export yields between bands, so each band
+// sets its own scene. band() is synchronous, so nothing can swap the scene while it draws.
+function band(r: MatterRenderer, ctx: CanvasRenderingContext2D, cfg: ImprintConfig, quality: 'full' | 'preview', W: number, H: number, y0: number, rows: number, tile: number) {
   if (r.contextLost) throw new MatterUnavailable('The 3D renderer was interrupted by the browser. Try again, or choose Flow or Echo.');
+  setScene(r, cfg, quality);
   backdrop(ctx, cfg, W, H, y0, rows);
   const [a, b, c, d] = regionOf(cfg);
   const rx = a * W, ry = b * H, rw = (c - a) * W, rh = (d - b) * H;
@@ -70,11 +89,11 @@ function band(r: MatterRenderer, ctx: CanvasRenderingContext2D, cfg: ImprintConf
 /** A preview or thumbnail as RGBA pixels, like the Worker returns for Flow and Echo. */
 export async function renderMatter(cfg: ImprintConfig, W: number, H: number, quality: 'full' | 'preview' = 'preview'): Promise<Uint8ClampedArray> {
   const r = await renderer();
-  setScene(r, cfg, quality);
+  await compileOnce(r, cfg, quality);
   const c = document.createElement('canvas');
   c.width = W; c.height = H;
   const ctx = c.getContext('2d', { willReadFrequently: true })!;
-  band(r, ctx, cfg, W, H, 0, H, 1024);
+  band(r, ctx, cfg, quality, W, H, 0, H, 1024);
   const px = ctx.getImageData(0, 0, W, H).data;
   c.width = c.height = 0;
   return px;
@@ -86,7 +105,7 @@ export async function exportMatter(
   opts: { overlays?: Overlay[]; ppi?: number; text?: Record<string, string>; onProgress?: (p: number) => void; signal?: { aborted: boolean } } = {},
 ): Promise<Blob> {
   const r = await renderer();
-  setScene(r, cfg, 'full');
+  await compileOnce(r, cfg, 'full');
   const rows = 512, tile = 1024;
   const png = new PngStream(W, H, { ppi: opts.ppi, text: opts.text });
   const c = document.createElement('canvas');
@@ -97,7 +116,7 @@ export async function exportMatter(
       if (opts.signal?.aborted) throw new Error('Export cancelled.');
       const n = Math.min(rows, H - y0);
       ctx.clearRect(0, 0, W, rows);
-      band(r, ctx, cfg, W, H, y0, n, tile);
+      band(r, ctx, cfg, 'full', W, H, y0, n, tile);
       const px = ctx.getImageData(0, 0, W, n).data;
       if (opts.overlays?.length) compositeOverlays(px, W, y0, y0 + n, opts.overlays);
       await png.addRows(px, n);
