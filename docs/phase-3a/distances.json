@@ -1,0 +1,41 @@
+{
+  "flow": {
+    "medianMs": 266,
+    "seed": 0.14028,
+    "within": 0.3213,
+    "between": 0.3407,
+    "maxPalette": 0,
+    "byKind": {
+      "text": 0.3344,
+      "image": 0.2936,
+      "data": 0.30017,
+      "file": 0.37177
+    }
+  },
+  "echo": {
+    "medianMs": 4.7,
+    "seed": 0.11364,
+    "within": 0.29567,
+    "between": 0.37492,
+    "maxPalette": 0,
+    "byKind": {
+      "text": 0.37455,
+      "image": 0.22958,
+      "data": 0.33252,
+      "file": 0.27349
+    }
+  },
+  "matter": {
+    "medianMs": 49.5,
+    "seed": 0.1673,
+    "within": 0.35895,
+    "between": 0.36796,
+    "maxPalette": 0,
+    "byKind": {
+      "text": 0.33692,
+      "image": 0.38693,
+      "data": 0.35895,
+      "file": 0.3065
+    }
+  }
+}

@@ -30,8 +30,11 @@ export const PALETTES: Palette[] = [
     material: { color: '#D3D6D9', roughness: 0.26, metalness: 1, clearcoat: 0, sheen: 0, pool: '#5E6368' } },
 ];
 
-export function getPalette(id: string): Palette {
-  return PALETTES.find((p) => p.id === id) ?? PALETTES[0];
+export function getPalette(id: string, custom?: unknown): Palette {
+  const base = PALETTES.find((p) => p.id === id) ?? PALETTES[0];
+  if (typeof custom !== 'string' || !/^#[a-f0-9]{6}(,#[a-f0-9]{6}){3}$/i.test(custom)) return base;
+  const [a,b,c,accent] = custom.split(',');
+  return {...base, inks:[a,b,c], accent, material:{...base.material, color:b, pool:a}};
 }
 
 export function hexToRgb(hex: string): [number, number, number] {

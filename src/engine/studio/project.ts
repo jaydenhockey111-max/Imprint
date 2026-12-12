@@ -1,7 +1,7 @@
 // A Studio project: the person's choices. `toConfig` turns it into the canonical ImprintConfig.
 // Pure TypeScript (no DOM) so it runs in Node tests and in the browser.
 
-import type { ImprintConfig, PersonalKind, Source } from '../config.ts';
+import type { ImprintConfig, InputSource, PersonalKind, Source } from '../config.ts';
 import type { AudioFeatures } from '../features/analyze.ts';
 import type { FlowGesture, FlowStyle } from '../families/flow2.ts';
 import { COMPOSE_VERSION, composeFeatures, dateDigits, getMood, MOODS, wordNotes, type Personal } from './moods.ts';
@@ -36,7 +36,15 @@ export interface AudioInput {
 
 export interface Project {
   v: number;
-  mode: 'compose' | 'audio';
+  mode: 'compose' | 'audio' | 'input';
+  inputs?: {
+    features: AudioFeatures;
+    source: InputSource;
+    layout: 'orbit' | 'score';
+    form: 'ring' | 'stone' | 'vessel' | 'ribbon';
+    inks?: string;
+    direction: number;
+  };
   mood: string;
   seed: string;
   palette: string;
@@ -133,7 +141,7 @@ export function sanitizeProject(x: any): Project {
       place: oneOf(x.words?.place, ['low', 'high', 'corner'] as const, 'low'),
     },
   };
-  if (p.mode === 'compose' && isFeatures(x.sealed?.features) && !personalKinds(p).length) {
+  if (x.mode !== 'input' && p.mode === 'compose' && isFeatures(x.sealed?.features) && !personalKinds(p).length) {
     const inputs = (['date', 'word'] as const).filter((k) => Array.isArray(x.sealed.inputs) && x.sealed.inputs.includes(k));
     if (inputs.length) p.sealed = { features: quantizeFeatures(x.sealed.features), inputs };
   }
@@ -146,6 +154,32 @@ export function sanitizeProject(x: any): Project {
       demo: typeof x.audio.demo === 'string' ? x.audio.demo.slice(0, 24) : undefined,
     };
   } else p.mode = 'compose';
+  if (x.mode === 'input') {
+    const i = x.inputs, s = i?.source, f = i?.features;
+    const unit = (n: number) => Number.isFinite(n) && n >= 0 && n <= 1;
+    const row = (r: number[]) => Array.isArray(r) && r.length === 16 && r.every(unit);
+    if (!isFeatures(f) || !f.envelope.every(unit) || !f.spectro.every(row) || !row(f.bands)
+      || f.onsets.length > 96 || !f.onsets.every(unit) || f.v !== 1
+      || ![f.loudness,f.dynamics,f.centroid,f.flatness,f.flux,f.pitch,f.silence,f.tempoConfidence].every(unit)
+      || ![f.tempo,f.duration,f.onsetRate].every(n => Number.isFinite(n) && n >= 0 && n <= 36000)
+      || s?.kind !== 'input' || s.map !== 'map@1' || !Array.isArray(s.parts)
+      || s.parts.length < 1 || s.parts.length > 4 || (s.parts.length > 1 ? s.mix !== 'mix@1' : s.mix !== undefined)) return d;
+    const source: InputSource = {kind:'input', map:'map@1', parts:[]};
+    if (s.parts.length > 1) source.mix = 'mix@1';
+    for (const part of s.parts) {
+      if (!['text','image','file','data','audio'].includes(part?.type) || part.adapter !== part.type+'@1') return d;
+      if (source.mix && !['line','texture','colour','structure'].includes(part.role)) return d;
+      source.parts.push({type:part.type,adapter:part.adapter,...(source.mix ? {role:part.role} : {})});
+    }
+    // Rebuild from a whitelist. Private labels and extension keys never enter the derived project.
+    const {v,duration,loudness,dynamics,envelope,bands,spectro,centroid,flatness,flux,onsetRate,onsets,tempo,tempoConfidence,silence,pitch} = f;
+    const features = quantizeFeatures({v,duration,loudness,dynamics,envelope,bands,spectro,centroid,flatness,flux,onsetRate,onsets,tempo,tempoConfidence,silence,pitch});
+    p.mode = 'input';
+    p.personal = {}; p.plate = d.plate; p.words = d.words; delete p.sealed;
+    p.inputs = {features,source,direction:clamp(i.direction,-6.29,6.29,0),layout:oneOf(i.layout,['orbit','score'] as const,'orbit'),
+      form:oneOf(i.form,['ring','stone','vessel','ribbon'] as const,'ribbon')};
+    if (typeof i.inks === 'string' && /^#[a-f0-9]{6}(,#[a-f0-9]{6}){3}$/i.test(i.inks)) p.inputs.inks = i.inks;
+  }
   return p;
 }
 
@@ -190,6 +224,7 @@ function composed(mood: string, seed: string, personal?: Personal) {
 }
 
 export function projectSource(p: Project): Source {
+  if (p.mode === 'input' && p.inputs) return p.inputs.source;
   if (p.mode === 'audio' && p.audio) {
     const s: Source = { kind: p.audio.kind, durationSec: Math.round(p.audio.durationSec * 10) / 10 };
     if (p.audio.segment) s.segment = [Math.round(p.audio.segment[0] * 10) / 10, Math.round(p.audio.segment[1] * 10) / 10];
@@ -224,7 +259,11 @@ export function toConfig(p: Project, seedOverride?: string): ImprintConfig {
   const seed = seedOverride ?? p.seed;
   const fmt = getFormat(p.format);
   const region = p.plate.show && fmt.plateRegion && fmt.id === 'poster' ? fmt.plateRegion : roomForWords(fmt.id, fmt.region, p.words);
-  const features = p.mode === 'audio' && p.audio ? p.audio.features
+  const input = p.mode === 'input' ? p.inputs : undefined;
+  // Leave room around the bounding sphere and score ticks on lab sheets.
+  const inset = (n:number) => region.map((v,i)=>v + n*(region[(i+2)%4]-v)).join(',');
+  const colour: ImprintConfig["params"] = input?.inks ? {inks:input.inks, paletteVersion:'inks@1'} : {};
+  const features = input ? input.features : p.mode === 'audio' && p.audio ? p.audio.features
     : p.sealed && !personalKindsOf(p.personal).length ? p.sealed.features
     : composed(p.mood, seed, p.personal);
   const medium = p.medium ?? 'flow';
@@ -233,8 +272,9 @@ export function toConfig(p: Project, seedOverride?: string): ImprintConfig {
     return {
       algorithmVersion: 'echo@1', seed, features, palette: p.palette,
       params: {
-        density: r3(0.7 + 0.6 * p.texture), echoes: r3(0.2 + 1.6 * p.movement), dot: r3(0.6 + 0.5 * p.weight),
-        margin: 0.06, trace: p.sheen > 0.66, region: region.join(','),
+        ...colour, ...(input ? {layout:input.layout} : {}),
+        density: r3(0.7 + 0.6 * p.texture), echoes: r3(0.2 + 1.6 * p.movement), dot: r3((input?.layout === 'score' ? 0.85 : 0.6) + 0.5 * p.weight),
+        margin: 0.06, trace: p.sheen > 0.66, region: input?.layout === 'score' ? inset(.07) : region.join(','),
       },
       source: projectSource(p), format: fmt.id,
     };
@@ -242,7 +282,7 @@ export function toConfig(p: Project, seedOverride?: string): ImprintConfig {
   if (medium === 'matter') {
     return {
       algorithmVersion: 'matter@2', seed, features, palette: p.palette,
-      params: { form: 'ribbon', sculpt: r3(0.4 + 1.2 * p.movement), detail: r3(0.6 + 0.8 * p.texture), twist: r3(0.4 + 0.6 * p.bend), region: region.join(',') },
+      params: { ...colour, form: input?.form ?? 'ribbon', sculpt: r3(0.4 + 1.2 * p.movement), detail: r3(0.6 + 0.8 * p.texture), twist: r3(0.4 + 0.6 * p.bend), region: input ? inset(.11) : region.join(',') },
       source: projectSource(p), format: fmt.id,
     };
   }
@@ -252,7 +292,7 @@ export function toConfig(p: Project, seedOverride?: string): ImprintConfig {
     features,
     palette: p.palette,
     params: {
-      style: p.style,
+      ...colour, ...(input ? {direction:input.direction} : {}), style: p.style,
       density: Math.round((0.55 + 1.0 * p.texture) * 1000) / 1000,
       length: Math.round((1.9 - 1.3 * p.texture) * 1000) / 1000,
       flow: Math.round((0.2 + 1.9 * p.movement) * 1000) / 1000,
@@ -271,6 +311,11 @@ export function toConfig(p: Project, seedOverride?: string): ImprintConfig {
 
 /** Human label for where the shape came from. Always shown with the artwork. */
 export function provenanceLabel(p: Project, demoTitle?: string, opts: { private?: boolean } = {}): string {
+  if (p.mode === 'input' && p.inputs) {
+    const parts = p.inputs.source.parts;
+    const labels = parts.map(part => part.type === 'file' ? 'Digital fingerprint · made from the file’s bytes · no meaning read' : part.type);
+    return (parts.length > 1 ? 'Combined · ' : 'From ') + labels.join(' + ') + (labels.includes('text') ? ' · statistics only, no meaning inferred' : '');
+  }
   const mmss = (s: number) => `${Math.floor(s / 60)}:${String(Math.round(s % 60)).padStart(2, '0')}`;
   if (p.mode === 'audio' && p.audio) {
     const a = p.audio;
@@ -330,6 +375,7 @@ function unpackFeatures(f: any) {
  * `includePersonal` writes the word and date themselves, so the visitor can see and edit them.
  */
 export async function encodeRecipe(p: Project, opts: { includePersonal?: boolean } = {}): Promise<string> {
+  if (p.mode === 'input' || p.inputs) throw new Error('Universal artwork is image-only. Recipe sharing is unavailable.');
   const { plate, words, sealed, ...rest } = p;
   const r: any = { ...rest, plate: { show: false, title: '', date: '', inscription: '' }, words: { ...(words ?? NO_INSCRIPTION), text: '' } };
   if (p.mode === 'audio' && p.audio) r.audio = { ...p.audio, features: packFeatures(p.audio.features) };
@@ -348,6 +394,7 @@ export async function decodeRecipe(s: string): Promise<Project> {
   if (!s.startsWith('r1.')) throw new Error('Unknown recipe version.');
   const bytes = await pipe(unb64url(s.slice(3)), new DecompressionStream('deflate-raw'));
   const r = JSON.parse(new TextDecoder().decode(bytes));
+  if (r.mode === 'input' || r.inputs) throw new Error('Universal recipes are unavailable.');
   if (r.audio?.features) unpackFeatures(r.audio.features);
   if (r.sealed?.features) unpackFeatures(r.sealed.features);
   return sanitizeProject(r);

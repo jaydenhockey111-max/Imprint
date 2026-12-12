@@ -23,13 +23,13 @@
   - Directory symlinks are followed for repository and user skill roots (`follow_directory_symlinks: layout != System`). File symlinks may be skipped.
   - `SKILL.md` frontmatter `name` must be at most 64 characters and `description` at most 1,024.
   - Codex's Claude-migration tool copies Claude skills *into* `.agents/skills`, which confirms that `.claude/skills` isn't read natively.
-- **Not verified:** the official documentation site (developers.openai.com) is blocked by this container's network policy, and Codex was not run here. A Codex session should confirm that all 41 skills are listed (see §6).
+- **Phase 2C cloud limitation.** The container could not access the official documentation site or run Codex. A local Codex preflight on 2026-12-12 confirmed all 40 project skills in the active catalog. The earlier count of 41 disagreed with the Git tree, lock file and table below. There are 39 forward links and Caveman in reverse. No reinstall was needed.
 
 **Layout adopted:**
 - `.claude/skills/<name>/`: the vendored copies (unchanged), read by Claude Code.
-- `.agents/skills/<name>`: a **directory symlink** to `../../.claude/skills/<name>` for each of the 40 vendored skills, read by Codex.
+- `.agents/skills/<name>`: a **directory symlink** to `../../.claude/skills/<name>` for each of the 39 vendored skills, read by Codex.
 - **Caveman is the reverse:** the `skills` CLI placed its canonical copy in `.agents/skills/caveman/`, with `.claude/skills/caveman` as the symlink. Its upstream Apache-2.0 `LICENSE` was added beside it (the CLI had not copied it).
-- **Pins:** `.claude/skills-lock.json` lists all 41 skills (source, commit, licence). The root `skills-lock.json` is the `skills` CLI's own lock file (Caveman only).
+- **Pins:** `.claude/skills-lock.json` lists all 40 skills (source, commit, licence). The root `skills-lock.json` is the `skills` CLI's own lock file (Caveman only).
 - **Checked:** every skill has a `name` that matches its folder and a description within Codex's limits (Taste's is the longest, at about 906 characters).
 - **Windows note:** git symlinks need `core.symlinks=true` (Developer Mode). Without it, the symlinks check out as small text files and Codex won't see the skills. Fix: enable symlinks, or copy the folders.
 
@@ -106,7 +106,11 @@ The project's own runtime dependencies are recorded in `docs/architecture.md`. N
 ## 6. Handoff checklist for a Codex session
 
 1. Read `AGENTS.md`, then `CLAUDE.md`, `docs/PROJECT_STATUS.md` and the newest phase document.
-2. Confirm that skills are discovered (expect 41, including `design-taste-frontend`, `algorithmic-art` and `caveman`). If none appear, check that the symlinks checked out (`ls -l .agents/skills | head`).
+2. Confirm that skills are discovered (expect 40, including `design-taste-frontend`, `algorithmic-art` and `caveman`). If none appear, check that the symlinks checked out (`ls -l .agents/skills | head`).
 3. `npm ci && npx vitest run` (48 tests at the end of Phase 2B and its follow-up).
 4. For browser QA: `npm run build && npm run preview -- --host 127.0.0.1 --port 4321`, then `node tools/qa-studio.mjs <outdir>`.
-5. Work only within a phase the founder has approved. Phase 3A is designed but **not approved** as of this handoff.
+5. Work only within a phase the founder has approved. Phase 3A was authorized on 2026-12-12. Stop at founder review.
+
+## 7. Local Phase 3A verification
+
+Playwright 1.63 initially resolved unavailable executable paths. System Chrome via the optional `CHROME_CHANNEL=chrome` and a locally available WebKit launcher both worked. Matching cached browsers subsequently became available. The [measured checks](phase-3a/browser.json) used normal Playwright launches for Chromium, Firefox and WebKit. No browser path is baked into the app. Browser executables are environment resources and do not travel with Git. See the [Phase 3A report](phase-3a-report.md) for commands.

@@ -1,0 +1,199 @@
+{
+  "conditions": "Headless Playwright. Desktop viewports, no throttling. Worker wall time includes startup, decode and map. Fixtures prepared before timing. One run per large input. No physical phone.",
+  "memory": "Chromium renderer RSS sampled with ps at ~20 ms intervals during each timed analysis. Peak and increase over pre-analysis in MiB include the page, exclude separate browser/GPU processes and may miss short-lived allocations.",
+  "browsers": {
+    "chromium": {
+      "parity": {
+        "text": {
+          "threeRuns": true,
+          "id": "eb1d780497ab",
+          "nodeId": "eb1d780497ab",
+          "sameConfig": true
+        },
+        "data": {
+          "threeRuns": true,
+          "id": "b6b9c9965573",
+          "nodeId": "b6b9c9965573",
+          "sameConfig": true
+        },
+        "file": {
+          "threeRuns": true,
+          "id": "204b3a87c773",
+          "nodeId": "204b3a87c773",
+          "sameConfig": true
+        },
+        "image": {
+          "threeRuns": true,
+          "id": "fafa799b54dd",
+          "nodeId": "fafa799b54dd",
+          "sameConfig": true
+        },
+        "audio": {
+          "threeRuns": true,
+          "id": "a6cc7aeacfaf",
+          "nodeId": "a6cc7aeacfaf",
+          "sameConfig": true
+        }
+      },
+      "errors": [],
+      "requests": [],
+      "version": "153.0.8010.12",
+      "failures": {
+        "empty": "empty",
+        "csv": "corrupt",
+        "svg": "unsupported",
+        "jpeg": "corrupt",
+        "audio": "corrupt",
+        "cancel": "cancelled",
+        "afterCancel": "text"
+      },
+      "pass": true
+    },
+    "firefox": {
+      "parity": {
+        "text": {
+          "threeRuns": true,
+          "id": "eb1d780497ab",
+          "nodeId": "eb1d780497ab",
+          "sameConfig": true
+        },
+        "data": {
+          "threeRuns": true,
+          "id": "b6b9c9965573",
+          "nodeId": "b6b9c9965573",
+          "sameConfig": true
+        },
+        "file": {
+          "threeRuns": true,
+          "id": "204b3a87c773",
+          "nodeId": "204b3a87c773",
+          "sameConfig": true
+        },
+        "image": {
+          "threeRuns": true,
+          "id": "fafa799b54dd",
+          "nodeId": "fafa799b54dd",
+          "sameConfig": true
+        },
+        "audio": {
+          "threeRuns": true,
+          "id": "a6cc7aeacfaf",
+          "nodeId": "a6cc7aeacfaf",
+          "sameConfig": true
+        }
+      },
+      "errors": [],
+      "requests": [],
+      "version": "155.0",
+      "failures": {
+        "empty": "empty",
+        "csv": "corrupt",
+        "svg": "unsupported",
+        "jpeg": "corrupt",
+        "audio": "corrupt",
+        "cancel": "cancelled",
+        "afterCancel": "text"
+      },
+      "pass": true
+    },
+    "webkit": {
+      "parity": {
+        "text": {
+          "threeRuns": true,
+          "id": "eb1d780497ab",
+          "nodeId": "eb1d780497ab",
+          "sameConfig": true
+        },
+        "data": {
+          "threeRuns": true,
+          "id": "b6b9c9965573",
+          "nodeId": "b6b9c9965573",
+          "sameConfig": true
+        },
+        "file": {
+          "threeRuns": true,
+          "id": "204b3a87c773",
+          "nodeId": "204b3a87c773",
+          "sameConfig": true
+        },
+        "image": {
+          "threeRuns": true,
+          "id": "fafa799b54dd",
+          "nodeId": "fafa799b54dd",
+          "sameConfig": true
+        },
+        "audio": {
+          "threeRuns": true,
+          "id": "a6cc7aeacfaf",
+          "nodeId": "a6cc7aeacfaf",
+          "sameConfig": true
+        }
+      },
+      "errors": [],
+      "requests": [],
+      "version": "26.6",
+      "failures": {
+        "empty": "empty",
+        "csv": "corrupt",
+        "svg": "unsupported",
+        "jpeg": "corrupt",
+        "audio": "corrupt",
+        "cancel": "cancelled",
+        "afterCancel": "text"
+      },
+      "pass": true
+    }
+  },
+  "benchmarks": {
+    "words1000": {
+      "ms": 11.7,
+      "warnings": [],
+      "peakMiB": 175,
+      "increaseMiB": 3
+    },
+    "text1M": {
+      "ms": 222.7,
+      "warnings": [],
+      "peakMiB": 183,
+      "increaseMiB": 6
+    },
+    "jpeg12MP": {
+      "ms": 95.2,
+      "warnings": [],
+      "peakMiB": 224,
+      "increaseMiB": 65
+    },
+    "csv50k": {
+      "ms": 64.2,
+      "warnings": [],
+      "peakMiB": 186,
+      "increaseMiB": 10
+    },
+    "wav": {
+      "ms": 106.1,
+      "warnings": [],
+      "peakMiB": 194,
+      "increaseMiB": 7
+    },
+    "file100MiB": {
+      "ms": 1210,
+      "warnings": [],
+      "peakMiB": 254,
+      "increaseMiB": 60
+    },
+    "file1GiB": {
+      "ms": 3153.7,
+      "warnings": [
+        "Sampled 256 MiB across this file. Changes outside the samples may be missed."
+      ],
+      "peakMiB": 272,
+      "increaseMiB": 75
+    },
+    "mix4": {
+      "ms": 0.065,
+      "averageOf": 100,
+      "peakMiB": 139,
+      "increaseMiB": 0
+    }
+  }
+}

@@ -1,0 +1,148 @@
+---
+import '@fontsource-variable/geist';
+import '@fontsource-variable/newsreader';
+import { corpus } from '../../data/universal-corpus.ts';
+import { PALETTES } from '../../engine/palettes.ts';
+const categories = ['text', 'image', 'data', 'file', 'audio', 'mood'];
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Universal input lab · Imprint</title>
+  <meta name="robots" content="noindex" />
+  <meta name="description" content="Compare the same source across Flow, Echo and Matter. A local Imprint review tool." />
+</head>
+<body>
+  <a href="#work" class="skip">Skip to artwork</a>
+  <header><a href="/creative-lab/">Imprint / Creative lab</a><span>Phase 3A · Internal review</span></header>
+  <main>
+    <h1>Universal input lab</h1>
+    <form id="controls" autocomplete="off">
+      <fieldset id="settings" disabled>
+        <div class="line">
+          <label>Input
+            <select id="mode">
+              <option value="sample">Example</option>
+              <option value="text">Paste text</option>
+              <option value="data">Paste numbers or CSV</option>
+              <option value="auto">Open a local file</option>
+              <option value="file">Digital fingerprint</option>
+            </select>
+          </label>
+          <label id="examples">Source
+            <select id="sample">
+              {categories.map(kind => <optgroup label={kind === 'file' ? 'Digital fingerprints' : kind === 'mood' ? 'Composed controls' : kind[0].toUpperCase() + kind.slice(1)}>
+                {corpus.filter(x => x.kind === kind).map(x => <option value={x.id}>{x.title}</option>)}
+              </optgroup>)}
+            </select>
+          </label>
+          <label id="paste" hidden>Text or data<textarea id="content" spellcheck="false" autocorrect="off" rows="3"></textarea></label>
+          <label id="upload" hidden>Local file<input type="file" id="file" /></label>
+          <button type="submit" class="primary">Transform</button>
+          <button type="submit" id="add">Add to Fusion</button>
+        </div>
+        <div class="line" id="parts"></div>
+        <div class="line" id="adjust">
+          <label>Palette<select id="palette">
+            <option value="">From source</option>
+            {PALETTES.map(p => <option value={p.id}>{p.name}</option>)}
+          </select></label>
+          <label>Seed<select id="seed">
+            <option value="">Original</option>
+            {['212', '819', '3256', '6042'].map(s => <option>{s}</option>)}
+          </select></label>
+          <button type="button" id="pin">Pin for comparison</button>
+          <button type="button" id="clear">Clear lab</button>
+        </div>
+      </fieldset>
+      <div id="activity"><span role="status" id="status">Preparing examples…</span><button type="button" id="cancel" hidden>Cancel</button></div>
+    </form>
+    <noscript>Enable JavaScript to analyse inputs locally, or <a href="/creative-lab/#p15">view earlier artwork sheets</a>.</noscript>
+    <section id="work" aria-label="Artworks" tabindex="-1" aria-busy="true"></section>
+    <section id="comparison" aria-label="Pinned comparison"></section>
+    <details id="source"><summary>Inspect example</summary><div></div></details>
+    <div class="notes">
+      <p>Transform replaces the current artwork. Add up to four inputs with Fusion. Each role controls part of the result. Composed moods are separate controls.</p>
+      <p>Processing stays in this tab. Only statistics shape the art. Digital fingerprints measure bytes, with no meaning read. The artwork can reveal patterns in the source.</p>
+      <p>Downloads are 1600 × 2000 PNG images. The same settings reproduce the composition. Pixels can differ across devices.</p>
+    </div>
+  </main>
+  <footer>Earth photograph by NASA, Apollo 17 crew. Piano synthesized by Imprint.</footer>
+  <script>
+    import '../../lab/review.ts';
+    if (!new URL(location.href).searchParams.has('qa')) import('../../lab/controls.ts');
+  </script>
+</body>
+</html>
+<style is:global>
+  * { box-sizing: border-box }
+  [hidden], :empty:is(#parts, section:not([aria-busy=true])) { display: none !important }
+  #work[aria-busy=true] { min-height: 100vh }
+  html { background: #f8f6f1; color: #242721; font: 1rem/1.45 'Geist Variable', sans-serif; font-variant-numeric: tabular-nums }
+  body { max-width: 1536px; margin: auto; padding: 0 clamp(1rem, 4vw, 4.5rem) }
+  ::selection { background: #c5d9d3 }
+  a { color: inherit; text-underline-offset: .25rem }
+  a:hover, summary:hover { color: #216750 }
+  .skip { position: absolute; top: -6rem; padding: 1rem; background: white }
+  .skip:focus { top: 0 }
+  :focus-visible { outline: 3px solid #146049; outline-offset: 3px }
+  header, footer, figcaption, #activity { display: flex; align-items: center; justify-content: space-between; gap: .6rem }
+  header, footer { font-size: .875rem; padding: 1.25rem 0; border-bottom: 1px solid #c8c8bd }
+  header span { text-align: right }
+  h1, h2 { font-family: 'Newsreader Variable', Georgia, serif; font-weight: 440; letter-spacing: -.035em; line-height: 1.05; text-wrap: balance }
+  h1 { font-size: clamp(2.35rem, 5vw, 4.5rem); margin: .55em 0 .35em }
+  h2 { font-size: clamp(1.7rem, 2.6vw, 2.65rem); margin: 0 0 .45em; overflow-wrap: anywhere }
+  header a, strong { font-weight: 570 }
+  main { padding-bottom: 2.25rem }
+  fieldset { border: 0; padding: 0; margin: 0; min-width: 0 }
+  .line, #parts > div { display: flex; align-items: end; gap: .8rem; flex-wrap: wrap }
+  #parts > div { flex: 1 1 18rem }
+  .line + .line { margin-top: .75rem }
+  #parts:not(:empty) { padding: 1rem 0; border-block: 1px solid #c8c8bd }
+  label { display: grid; gap: .25rem; font-size: .875rem; font-weight: 530; flex: 1; min-width: 0 }
+  #examples, #upload, #paste { flex: 2 }
+  #adjust label { display: flex; align-items: center; gap: .75rem; flex: 0 1 auto }
+  button, select, input, textarea { color: inherit; background: transparent; padding: .55rem .85rem; font: 450 1rem/1.3 'Geist Variable', sans-serif; border: 1px solid #9b9f95; min-height: 44px; border-radius: 4px; max-width: 100%; min-width: 0 }
+  button, select, summary { cursor: pointer }
+  button:hover:enabled, select:hover:enabled { background: #e5e9e0 }
+  button:disabled { color: #6b6b61; border-color: #bbbcb4; cursor: default }
+  .primary { background: #194d3f; border-color: #194d3f; color: white; padding-inline: 2rem }
+  .primary:disabled { color: white; background: #5a665f }
+  .primary:hover:enabled { background: #10372d }
+  #activity { min-height: 3.35rem; color: #41544b; font-size: .9rem }
+  .art, .notes, .reading { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: clamp(1.25rem, 2vw, 2rem) }
+  figure { margin: 0 }
+  figure > div, canvas, figure > p { display: block; width: 100%; aspect-ratio: 4/5; background: #efeee8 }
+  figure:has(> div) { padding-bottom: 5rem }
+  figure > p { padding: 1rem; margin: 0 }
+  figcaption { margin: .9rem 0 1.3rem }
+  small { display: block; font-weight: 420; color: #606258; font-size: .8rem }
+  section { padding: 1.6rem 0; border-top: 1px solid #bcbfb4 }
+  .reading { border-top: 1px solid #d4d5cb; padding: .9rem 0; font-size: .925rem; overflow-wrap: anywhere }
+  .reading > :last-child { grid-column: span 2 }
+  p { margin: 0; color: #53564e; max-width: 70ch }
+  .notes { font-size: .925rem }
+  details { border-block: 1px solid #bcbfb4; margin-bottom: 1.5rem }
+  summary { padding-block: 1rem }
+  img, audio { max-width: 100%; max-height: 20rem }
+  pre { white-space: pre-wrap; overflow-wrap: anywhere; max-height: 24rem; overflow: auto; max-width: 70ch }
+  footer { border-top: 1px solid #c8c8bd }
+  @media (max-width: 960px) {
+    .line { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)) }
+    #parts { display: flex }
+    #adjust label { display: grid; gap: .25rem }
+    figcaption { flex-wrap: wrap }
+  }
+  @media (max-width: 700px) {
+    .art, .notes, .reading { grid-template-columns: minmax(0,1fr) }
+    .reading { gap: .4rem }
+    .reading > :last-child { grid-column: auto }
+    .line:first-child > label { grid-column: 1/-1 }
+    button { padding-inline: .5rem !important; font-size: .9rem }
+    .line { gap: .55rem }
+    .art { gap: .75rem }
+    .art figure { max-width: 30rem; margin: 0 auto; width: 100% }
+    label { overflow-wrap: anywhere }
+  }
+</style>

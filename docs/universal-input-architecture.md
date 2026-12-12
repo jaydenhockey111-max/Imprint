@@ -1,6 +1,6 @@
 # Universal input architecture
 
-**Status: approved by the founder (Phase 2C, 2026-12-11), including role-based Fusion (`mix@1`) and structural differentiation testing. Not implemented.** It is built in Phase 3A as engine and creative-lab work only, when the founder authorizes that phase. Performance figures marked *target* are budgets, not measurements.
+**Status: approved by the founder (Phase 2C, 2026-12-11), including role-based Fusion (`mix@1`) and structural differentiation testing.** The [Phase 3A implementation report](phase-3a-report.md) records the lab implementation, differences from this design and measured results. Performance figures marked *target* are budgets, not measurements.
 
 ## 1. Goal and principles
 
@@ -8,7 +8,7 @@ Any input a person brings (text, an image, audio, numbers, a PDF's text, or any 
 
 1. **Statistics, not meaning.** Adapters measure structure: rhythm, distribution, repetition, contrast, trend, entropy. They do not infer topic, emotion or identity. The product never claims they do.
 2. **Different inputs must look different.** This is measured (§10), not assumed.
-3. **The config is the artwork.** The canonical config stores the *derived, quantized features*, never the input. An artwork therefore reproduces forever, even after an adapter changes, and the input can't be read back out of a link.
+3. **The config is the artwork.** The canonical config stores the *derived, quantized features*, never the input. An artwork therefore reproduces forever, even after an adapter changes, and no raw input is added to the config. Derived features can reveal source information (§6.1).
 4. **Local and contained.** Everything runs in a Worker in the browser. Uploaded bytes are data: never executed, never rendered as live HTML or SVG.
 5. **Reuse first.** The three families keep consuming today's feature shape, so `flow@2`, `echo@1` and `matter@2` render new inputs without a rewrite.
 

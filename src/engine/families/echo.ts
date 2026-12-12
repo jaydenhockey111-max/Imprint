@@ -34,7 +34,7 @@ export const ECHO_DEFAULTS = { layout: 'orbit' as EchoLayout, density: 1, echoes
 export function generateEcho(cfg: ImprintConfig, aspect: number): EchoScene {
   const f = cfg.features;
   const p = cfg.params;
-  const pal = getPalette(cfg.palette);
+  const pal = getPalette(cfg.palette, cfg.params.inks);
   const rng = createRng(rngSeed(cfg, 'echo'));
   const layout = str<EchoLayout>(p, 'layout', aspect > 1.15 ? 'score' : 'orbit');
   const density = num(p, 'density', 1);

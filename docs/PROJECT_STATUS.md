@@ -1,6 +1,10 @@
 # Imprint: project status
 
-**Updated 2026-12-11 · Branch `claude/vibrant-wright-vvktsi` · Phase 2C (Imprint 2.0 strategy and Claude/Codex handoff) approved by the founder with 17 final decisions. Phase 3A (universal transformation engine) awaits founder authorization and will run in a separate Codex session. Phase 2B is provisionally approved, pending independent QA and founder visual review; P1–P3 done. No commercial work has started.**
+**2026-12-12 · Phase 3A implemented for founder review on `astra/phase-3a-universal-engine` from `7ebe13a`.** Phase 2C and its 17 decisions stand. Phase 2B remains provisionally approved. No commercial work or deployment.
+
+## Phase 3A review gate
+
+The [report](phase-3a-report.md) links the 47-example lab corpus, three sheets, blind exercise, Fusion removals, exports and browser measurements. Try `/creative-lab/universal/` on the local preview. All 77 tests pass. The neutral structural medians exceed seed variation for all three mediums. Some low-information inputs converge, especially in Echo and Matter. Renderer RSS exceeded the 200 MiB goal on large inputs. Real phones, blind matching and founder artistic approval remain open. Phase 3B has not started.
 
 ## Phase 2C: Imprint 2.0 strategy and handoff (approved 2026-12-11)
 
@@ -15,9 +19,8 @@
 | `AGENTS.md` | Codex entry point |
 | `docs/roadmap.md` | Revision 3: phases 3A–6 with acceptance criteria (Revision 2 archived in `docs/history/`) |
 
-- **Codex compatibility (done):** `.agents/skills/<name>` directory symlinks to the 40 vendored skills in `.claude/skills/` (Codex reads `.agents/skills`, not `.claude/skills`). Caveman's upstream Apache-2.0 LICENSE was added and the skill was pinned in `.claude/skills-lock.json`. All 41 skills meet Codex's frontmatter limits. The official Codex docs site was unreachable from this container, and Codex itself was not run here.
+- **Codex compatibility (done):** `.agents/skills/<name>` directory symlinks to the 39 vendored skills in `.claude/skills/` (Codex reads `.agents/skills`, not `.claude/skills`). Caveman's upstream Apache-2.0 LICENSE was added and the skill was pinned in `.claude/skills-lock.json`. All 40 skills meet Codex's frontmatter limits. The official Codex docs site was unreachable from this container, and Codex itself was not run here.
 - **No product code changed in 2C.** `npx vitest run`: 48/48 (includes the five P2 privacy tests).
-- **Phase 3A brief received during 2C:** it asks for the "approved" 2.0 strategy, which is exactly what 2C produces and the founder hasn't approved yet. Implementation is therefore paused at this gate. Its Step 1 (agent compatibility) was done as part of 2C. The 3A design and acceptance criteria are ready.
 - **Final decisions (17):** approved as recommended: S1–S6, S8, S9, R1, R3, R4. Revised by the founder: **S7** (no commitment to prints first; test demand across premium digital, Fusion gift, animated, creator and print offers), **R2** (no manipulation, scarcity or meaningless streaks; genuine recurring experiences and optional user-controlled reminders allowed), **R5** (no fixed revenue sequence before validation; transparent purchase-interest experiments), **R6** (core creation free; premium convenience, bundles, enhanced exports, rights and optional server services are legitimate; verified entitlements, never client-side "security"), **R7** (no custom analytics platform; observed sessions first; each event approved; never inputs, file names, sensitive features or personal configs). New **P4**: image-only sharing by default; explicit recipe sharing with disclosed leakage; coarsen or omit sensitive features; never "encryption" or "anonymization"; the artwork may reveal aspects of its source; private metadata stripped; originals kept only with consent. Full table: `docs/imprint-2.0-strategy.md` §10.
 - **Added Phase 3A criteria:** quality, fidelity, structural differentiation and performance judged independently; no metric optimised at beauty's expense; blind matching where interpretable, reproducibility and provenance for arbitrary files; existing engines and skills first.
 - **Business principle:** acquisition by curiosity, activation by an immediate beautiful surprise, retention by experimentation, archives, reinterpretation and Fusion, virality by reveals, challenges and privacy-safe sharing, revenue by products people demonstrably buy. All commercial assumptions are hypotheses.
@@ -74,7 +77,7 @@
 
 ## Next (each needs founder approval)
 
-0. **Founder authorization of Phase 3A** (separate Codex session; start from `AGENTS.md`, `docs/universal-input-architecture.md`, `docs/roadmap.md`).
+0. **Founder review of the Phase 3A sheets and blind matching.** Decide whether to refine the experimental cases. Any subsequent phase needs separate authorization.
 1. **Independent QA (Codex) and founder visual review of Phase 2B.**
 2. Real-device pass: iPhone and Android for Listen, export memory at poster size, layout.
 3. Licensed demo music (D4). Analytics plan (D6), privacy-friendly, not built.

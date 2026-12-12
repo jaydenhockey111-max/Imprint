@@ -82,11 +82,12 @@ function audioLookups(f: AudioFeatures) {
 export type FlowGesture = 'auto' | 'sweep' | 'wave' | 'arc';
 const GESTURE_SHAPE: Record<FlowGesture, number> = { auto: -1, sweep: 0, wave: 1, arc: 2 };
 
-function buildSpine(rng: Rng, w: number, h: number, margin: number, N: number, region: [number, number, number, number] = [0, 0, 1, 1], gesture: FlowGesture = 'auto', bend = 1) {
+function buildSpine(rng: Rng, w: number, h: number, margin: number, N: number, region: [number, number, number, number] = [0, 0, 1, 1], gesture: FlowGesture = 'auto', bend = 1, direction = NaN) {
   // 5 control points along a seeded direction, wandering to either side of it: a sweep, an S or an arc
   const ctrl: [number, number][] = [];
   const k = 5;
-  const theta = rng.range(0, Math.PI);
+  const randomAngle = rng.range(0, Math.PI);
+  const theta = Number.isFinite(direction) ? direction : randomAngle;
   const dx = Math.cos(theta), dy = Math.sin(theta);
   // The seeded draws always happen, so a gesture override never shifts the rest of the stream.
   const seededShape = rng.int(0, 2); // 0 sweep, 1 S-curve, 2 arc
@@ -218,7 +219,7 @@ function inkRamp(pal: Palette) {
 export function generateFlow2(cfg: ImprintConfig, aspect: number, opts: { budget?: number } = {}): FlowScene2 {
   const f = cfg.features;
   const p = cfg.params;
-  const pal = getPalette(cfg.palette);
+  const pal = getPalette(cfg.palette, cfg.params.inks);
   const rng = createRng(rngSeed(cfg, 'flow2'));
   const noise = createNoise(rng.fork('noise'));
   const style = str<FlowStyle>(p, 'style', FLOW2_DEFAULTS.style);
@@ -238,7 +239,7 @@ export function generateFlow2(cfg: ImprintConfig, aspect: number, opts: { budget
   const rg = str(p, 'region', '0,0,1,1').split(',').map(Number);
   const region = (rg.length === 4 && rg.every(Number.isFinite) ? rg : [0, 0, 1, 1]) as [number, number, number, number];
   const gesture = str<FlowGesture>(p, 'gesture', 'auto');
-  const spine = buildSpine(rng.fork('spine'), w, h, margin, NS, region, GESTURE_SHAPE[gesture] === undefined ? 'auto' : gesture, num(p, 'bend', 1));
+  const spine = buildSpine(rng.fork('spine'), w, h, margin, NS, region, GESTURE_SHAPE[gesture] === undefined ? 'auto' : gesture, num(p, 'bend', 1), num(p, 'direction', NaN));
   const minWH = Math.min(w, h);
   const wBase = minWH * (0.07 + 0.09 * f.dynamics + 0.05 * f.loudness) * (0.75 + 0.5 * air) * 0.72;
   const half = new Float32Array(NS);

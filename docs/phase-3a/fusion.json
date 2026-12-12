@@ -1,0 +1,110 @@
+[
+  {
+    "m": "flow",
+    "role": "line",
+    "difference": 0.02269,
+    "seedDifference": 0.03888,
+    "owned": 0.22755,
+    "seedOwned": 0,
+    "pass": true
+  },
+  {
+    "m": "flow",
+    "role": "texture",
+    "difference": 0.02436,
+    "seedDifference": 0.03888,
+    "owned": 0.2702,
+    "seedOwned": 0,
+    "pass": true
+  },
+  {
+    "m": "flow",
+    "role": "colour",
+    "difference": 0.70908,
+    "seedDifference": 0.03888,
+    "owned": 1,
+    "seedOwned": 0,
+    "pass": true
+  },
+  {
+    "m": "flow",
+    "role": "structure",
+    "difference": 0.08846,
+    "seedDifference": 0.03888,
+    "owned": 0.75,
+    "seedOwned": 0,
+    "pass": true
+  },
+  {
+    "m": "echo",
+    "role": "line",
+    "difference": 0.05955,
+    "seedDifference": 0.08729,
+    "owned": 0.22755,
+    "seedOwned": 0,
+    "pass": true
+  },
+  {
+    "m": "echo",
+    "role": "texture",
+    "difference": 0.04456,
+    "seedDifference": 0.08729,
+    "owned": 0.2702,
+    "seedOwned": 0,
+    "pass": true
+  },
+  {
+    "m": "echo",
+    "role": "colour",
+    "difference": 0.68177,
+    "seedDifference": 0.08729,
+    "owned": 1,
+    "seedOwned": 0,
+    "pass": true
+  },
+  {
+    "m": "echo",
+    "role": "structure",
+    "difference": 0.09408,
+    "seedDifference": 0.08729,
+    "owned": 0.75,
+    "seedOwned": 0,
+    "pass": true
+  },
+  {
+    "m": "matter",
+    "role": "line",
+    "difference": 0.03024,
+    "seedDifference": 0.02507,
+    "owned": 0.22755,
+    "seedOwned": 0,
+    "pass": true
+  },
+  {
+    "m": "matter",
+    "role": "texture",
+    "difference": 0.02063,
+    "seedDifference": 0.02507,
+    "owned": 0.2702,
+    "seedOwned": 0,
+    "pass": true
+  },
+  {
+    "m": "matter",
+    "role": "colour",
+    "difference": 0.67326,
+    "seedDifference": 0.02507,
+    "owned": 1,
+    "seedOwned": 0,
+    "pass": true
+  },
+  {
+    "m": "matter",
+    "role": "structure",
+    "difference": 0.02864,
+    "seedDifference": 0.02507,
+    "owned": 0.75,
+    "seedOwned": 0,
+    "pass": true
+  }
+]

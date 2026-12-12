@@ -13,7 +13,16 @@ export type ParamValue = number | string | boolean;
  * It never holds audio, file names or other personal data.
  */
 export type PersonalKind = 'date' | 'word';
+export type InputKind = 'text' | 'image' | 'audio' | 'data' | 'file';
+export type Role = 'line' | 'texture' | 'colour' | 'structure';
+export interface InputSource {
+  kind: 'input';
+  map: 'map@1';
+  mix?: 'mix@1';
+  parts: {type: InputKind; adapter: string; role?: Role}[];
+}
 export type Source =
+  | InputSource
   | { kind: 'composed'; mood: string; composeVersion: number; intensity?: number; /** Which personal inputs shaped it, never their values. */ inputs?: PersonalKind[] }
   | { kind: 'file' | 'mic' | 'demo'; durationSec: number; segment?: [number, number]; demo?: string };
 
@@ -30,7 +39,7 @@ export interface ImprintConfig {
 
 /** True only when the features were measured from real audio. */
 export function isAudioDerived(cfg: Pick<ImprintConfig, 'source'>): boolean {
-  return !!cfg.source && cfg.source.kind !== 'composed';
+  return cfg.source?.kind === 'input' ? cfg.source.parts.some(p => p.type === 'audio') : !!cfg.source && cfg.source.kind !== 'composed';
 }
 
 export function familyOf(cfg: ImprintConfig): Family {

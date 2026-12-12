@@ -47,13 +47,13 @@ async function compileOnce(r: MatterRenderer, cfg: ImprintConfig, quality: 'full
 }
 
 function setScene(r: MatterRenderer, cfg: ImprintConfig, quality: 'full' | 'preview') {
-  const key = JSON.stringify([cfg.seed, cfg.palette, cfg.params, cfg.features.envelope.slice(0, 8), cfg.features.onsets.length, cfg.features.pitch, quality]);
+  const key = JSON.stringify([cfg.seed, cfg.palette, cfg.params, cfg.features, quality]);
   if (key !== lastKey) { r.setScene(generateMatter(cfg, quality)); lastKey = key; }
 }
 
 /** Paint the studio sweep for rows [y0, y0 + rows) of a W × H sheet. Same gradient as the lab's backdrop. */
 function backdrop(ctx: CanvasRenderingContext2D, cfg: ImprintConfig, W: number, H: number, y0: number, rows: number) {
-  const pal = getPalette(cfg.palette);
+  const pal = getPalette(cfg.palette, cfg.params.inks);
   ctx.save();
   ctx.setTransform(W / 512, 0, 0, H / 512, 0, -y0);
   const g = ctx.createRadialGradient(256, 210, 10, 256, 260, 380);

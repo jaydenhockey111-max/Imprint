@@ -1,0 +1,38 @@
+{
+  "browser": "159.0.8154.58",
+  "results": [
+    {
+      "width": 1440,
+      "height": 900,
+      "mobile": false,
+      "initial": 0.0008552892111947017,
+      "lcp": 108,
+      "cls": 0.017514203224129804,
+      "longestInteraction": 48,
+      "longTask": 103,
+      "bytes": 1781519
+    },
+    {
+      "width": 820,
+      "height": 1180,
+      "mobile": false,
+      "initial": 0.006958623490061029,
+      "lcp": 196,
+      "cls": 0.006958623490061029,
+      "longestInteraction": 64,
+      "longTask": 119,
+      "bytes": 1781519
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "mobile": true,
+      "initial": 0,
+      "lcp": 80,
+      "cls": 0.028181973640248423,
+      "longestInteraction": 48,
+      "longTask": 116,
+      "bytes": 1781519
+    }
+  ]
+}

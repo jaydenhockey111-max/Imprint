@@ -1,6 +1,6 @@
 # Imprint implementation roadmap
 
-**Revision 3 (Phase 2C, 2026-12-11): approved by the founder, with revisions S7, R2, R5, R6, R7 and new decision P4 (see `docs/imprint-2.0-strategy.md` §10).** Phase 3A starts only when the founder authorizes it, in a separate Codex session. Imprint 2.0: *Everything leaves an imprint.* The music-first roadmap (Revision 2) is kept at `docs/history/roadmap-v2-music-first.md`, and the first one at `docs/history/roadmap-v1.md`. The reasoning is in `docs/imprint-2.0-strategy.md`.
+**Revision 3 (Phase 2C, 2026-12-11): approved by the founder, with revisions S7, R2, R5, R6, R7 and new decision P4 (see `docs/imprint-2.0-strategy.md` §10).** Phase 3A was authorized on 2026-12-12 and is [awaiting founder review](phase-3a-report.md). Imprint 2.0: *Everything leaves an imprint.* The music-first roadmap (Revision 2) is kept at `docs/history/roadmap-v2-music-first.md`, and the first one at `docs/history/roadmap-v1.md`. The reasoning is in `docs/imprint-2.0-strategy.md`.
 
 Each phase starts only after owner approval. Each ends with a demo, real screenshots and a short report: what works, measured results, failures and open risks. A phase that fails its gate stops, and the plan is revised before the next phase starts.
 
@@ -93,7 +93,7 @@ Browser matrix (Chromium; WebKit and Firefox where available, with gaps reported
 
 ## Owner decisions needed now
 
-None open for 2C: all 17 decisions (S1–S9, R1–R7, P4) are final; see `docs/imprint-2.0-strategy.md` §10. Next: founder authorization of Phase 3A.
+None open for 2C: all 17 decisions (S1–S9, R1–R7, P4) are final; see `docs/imprint-2.0-strategy.md` §10. The next gate is founder review of Phase 3A.
 
 ## Top risks
 
