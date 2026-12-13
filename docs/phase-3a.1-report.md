@@ -209,7 +209,7 @@ A unit test requires at least 7 for each kind over 48 inputs.
 
 ## 5 · Housekeeping
 
-- **TypeScript:** `npm run typecheck` runs `astro sync && tsc --noEmit`. Without `astro sync`, a clean checkout fails with 31 errors because Astro's generated `.astro/types.d.ts` is missing. Verified on a fresh clone (see Tests).
+- **TypeScript:** `npm run typecheck` runs `astro sync && tsc --noEmit`. Without `astro sync`, a clean checkout fails with 32 errors because Astro's generated `.astro/types.d.ts` is missing. Verified on a fresh clone (see Tests).
 - **Large images:** the two 2.3–2.9 MB Phase 3A export PNGs were re-encoded as 1600 × 2000 JPEG at quality 90 (330 and 280 KB). The PNGs remain in history, which was not rewritten. The differentiation tool no longer writes full-size PNGs when `OUT` is set.
 - **Dependencies:** none added.
 - **Assets added:** 536 KB of photos, 150 KB of compressed fixtures, 152 KB of audio test tones, and 4.8 MB of review sheets and blind materials.
