@@ -7,6 +7,7 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
+    "build:beta": "node tools/build-beta.mjs",
     "preview": "astro preview",
     "test": "vitest run",
     "typecheck": "astro sync && tsc --noEmit",

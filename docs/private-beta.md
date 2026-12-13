@@ -22,4 +22,4 @@ Branch `claude/private-beta`, from `a09b6e9` (Phase 3A.1). Status: ready for fou
 npm ci && npm run build && npx astro preview --port 4399
 node tools/qa-beta.mjs docs/private-beta/qa   # 34 checks
 ```
-Output is static (`dist/`). For a private preview, upload `dist/` to any static host (Netlify/Vercel/Cloudflare Pages) behind its access control. No server code or env vars. Consider deleting `dist/studio`, `dist/creative-lab`, `dist/directions`, `dist/dev`, `dist/legacy` before sharing.
+Deploy with `npm run build:beta` (`tools/build-beta.mjs`): a normal build, then it removes the legacy, Studio, creative-lab, directions, dev and transformation routes plus assets only they use. Source and `npm run build` are unchanged, so the internal pages still work in development and the full build. Upload `dist/` to any static host behind its access control. No server code or env vars.
