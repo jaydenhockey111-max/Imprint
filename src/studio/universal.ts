@@ -2,7 +2,8 @@
 import { detect, MAX_DATA_BYTES, type Mode } from '../engine/inputs/detect.ts';
 import { InputError } from '../engine/inputs/errors.ts';
 import type { mapInput } from '../engine/inputs/mapping.ts';
-import { ANALYSIS_RATE, AudioInputError, decodeArrayBuffer, MAX_BYTES } from './audio.ts';
+import { ANALYSIS_RATE, AudioInputError, decodeBlob, MAX_BYTES } from './audio.ts';
+import { constrainedDevice } from './device.ts';
 import type { InputJob } from './universal.worker.ts';
 import InputWorker from './universal.worker.ts?worker&inline';
 
@@ -25,14 +26,12 @@ async function prepare(mode: Mode, value: string | Blob, active: () => boolean):
   const header = new Uint8Array(await value.slice(0, 32).arrayBuffer());
   const info = detect(header, mode, value.type, value instanceof File ? value.name : '');
   const warnings = info.warnings;
-  if (info.kind !== 'audio') return { kind, mode: info.kind, value, warnings };
+  if (info.kind !== 'audio') return { kind, mode: info.kind, value, warnings, constrained: constrainedDevice() };
   // Web Audio is window-only. Native decode cannot be stopped once started.
   // Never launch another stage for a cancelled job or create a playback URL.
   if (value.size > MAX_BYTES) throw new InputError('too-large', 'Use an audio file up to 120 MB.');
   if (!active()) throw cancelled();
-  const bytes = await value.arrayBuffer();
-  if (!active()) throw cancelled();
-  const decoded = await decodeArrayBuffer(bytes);
+  const decoded = await decodeBlob(value);
   if (decoded.fullDuration > decoded.duration) warnings.push('Only the first ten minutes were analysed.');
   return { kind, mode: 'audio', samples: decoded.mono, rate: ANALYSIS_RATE, warnings };
 }
@@ -87,7 +86,12 @@ export function analyzeInput(
       })
       .catch((error) => {
         if (error instanceof AudioInputError)
-          stop(new InputError(error.code === 'empty' ? 'empty' : 'corrupt', error.message));
+          stop(
+            new InputError(
+              error.code === 'empty' || error.code === 'too-large' || error.code === 'unsupported' ? error.code : 'corrupt',
+              error.message
+            )
+          );
         else stop(error instanceof InputError ? error : failed());
       });
   });

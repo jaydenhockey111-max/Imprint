@@ -1,0 +1,59 @@
+{
+  "flow": {
+    "medianMs": 254.7,
+    "seed": 0.13443,
+    "within": 0.30621,
+    "between": 0.32651,
+    "maxPalette": 0,
+    "byKind": {
+      "text": 0.3344,
+      "image": 0.2547,
+      "data": 0.30017,
+      "file": 0.33365
+    },
+    "byGroup": {
+      "photo": 0.23561,
+      "compressed": 0.26393,
+      "photoSeed": 0.15086,
+      "compressedSeed": 0.11768
+    }
+  },
+  "echo": {
+    "medianMs": 5.3,
+    "seed": 0.11919,
+    "within": 0.25855,
+    "between": 0.29896,
+    "maxPalette": 0,
+    "byKind": {
+      "text": 0.37428,
+      "image": 0.21459,
+      "data": 0.3345,
+      "file": 0.37229
+    },
+    "byGroup": {
+      "photo": 0.19537,
+      "compressed": 0.17173,
+      "photoSeed": 0.102,
+      "compressedSeed": 0.15239
+    }
+  },
+  "matter": {
+    "medianMs": 188.5,
+    "seed": 0.11008,
+    "within": 0.35177,
+    "between": 0.37068,
+    "maxPalette": 0,
+    "byKind": {
+      "text": 0.33399,
+      "image": 0.36401,
+      "data": 0.35718,
+      "file": 0.31076
+    },
+    "byGroup": {
+      "photo": 0.31067,
+      "compressed": 0.18495,
+      "photoSeed": 0.14999,
+      "compressedSeed": 0.04756
+    }
+  }
+}

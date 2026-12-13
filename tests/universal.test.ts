@@ -31,7 +31,7 @@ async function fixtures() {
     mapInput('audio', { drive: toConfig(newProject()).features, warnings: [] }),
   ]);
 }
-describe('map@1', () => {
+describe('map@2', () => {
   it('keeps base commit IDs (mood, word, date, file with fixed drive)', () => {
     const p = newProject(),
       features = toConfig(p).features;
@@ -59,7 +59,9 @@ describe('map@1', () => {
     const p = projectFor([s]),
       i = p.inputs!;
     const bad = (extra: object) => sanitizeProject({ ...p, inputs: { ...i, ...extra } });
-    expect(bad({ source: { ...i.source, map: 'map@2' } }).inputs).toBeUndefined();
+    expect(bad({ source: { ...i.source, map: 'map@3' } }).inputs).toBeUndefined();
+    // Phase 3A projects stay valid and keep their recorded version.
+    expect(bad({ source: { ...i.source, map: 'map@1' } }).inputs?.source.map).toBe('map@1');
     expect(bad({ features: { ...i.features, bands: [NaN] } }).inputs).toBeUndefined();
     expect(bad({ features: { ...i.features, spectro: Array(96).fill(null) } }).inputs).toBeUndefined();
     expect(bad({ inks: 'url(unsafe)' }).inputs?.inks).toBeUndefined();
@@ -164,5 +166,28 @@ describe('mix@1', () => {
       expect(serialized).not.toContain(secret);
     expect(provenanceLabel(p)).toContain('no meaning read');
     await expect(encodeRecipe(p, { includePersonal: true })).rejects.toThrow(/image-only/);
+  });
+});
+
+describe('map@2 palettes', () => {
+  it('reach nearly every palette for each non-image kind, deterministically', async () => {
+    const seen: Record<string, Set<string>> = { text: new Set(), data: new Set(), file: new Set() };
+    for (let i = 0; i < 48; i++) {
+      const words = Array.from({ length: i + 2 }, (_, k) => 'w'.repeat(1 + ((k * (i + 1)) % 9))).join(i % 3 ? ' ' : '. ');
+      const t = await mapInput('text', text(words));
+      const d = await mapInput('data', data(Array.from({ length: 30 }, (_, k) => k + ',' + ((k * (i + 3)) % 17)).join('\n')));
+      const f = await mapInput('file', await fingerprint(new Blob([new Uint8Array(512).map((_, k) => (k * (i + 1)) & 255)])));
+      seen.text.add(t.structure.palette);
+      seen.data.add(d.structure.palette);
+      seen.file.add(f.structure.palette);
+      expect((await mapInput('text', text(words))).structure.palette).toBe(t.structure.palette);
+    }
+    // map@1 allowed at most 5 (text), 4 (data) and 3 (file) palettes. Fixed inputs, so this is deterministic.
+    for (const kind of Object.keys(seen)) expect(seen[kind].size, kind).toBeGreaterThanOrEqual(7);
+  });
+  it('keeps measured inks and a lightness-chosen ground for images', async () => {
+    const s = await mapInput('image', swatch);
+    expect(['bone', 'nocturne']).toContain(s.structure.palette);
+    expect(s.structure.inks).toMatch(/^#[0-9a-f]{6}(,#[0-9a-f]{6}){3}$/i);
   });
 });

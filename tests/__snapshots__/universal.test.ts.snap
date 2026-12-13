@@ -1,31 +1,31 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
-exports[`map@1 > pins each adapter ID and preserves validated derived-only projects 1`] = `
+exports[`map@2 > pins each adapter ID and preserves validated derived-only projects 1`] = `
 [
-  "d64d4953f178",
-  "cf0fab479761",
-  "6bac186461ed",
-  "416a7ac35550",
-  "4bba066b1dcd",
+  "c1cfd7176822",
+  "5f15c4c3d2da",
+  "f5ffee821bd7",
+  "3e205edd80c5",
+  "727e3f1dcdde",
 ]
 `;
 
-exports[`map@1 > pins each adapter ID and preserves validated derived-only projects 2`] = `
+exports[`map@2 > pins each adapter ID and preserves validated derived-only projects 2`] = `
 [
-  "d64d4953f178",
-  "cf0fab479761",
-  "6bac186461ed",
-  "416a7ac35550",
-  "4bba066b1dcd",
+  "c1cfd7176822",
+  "5f15c4c3d2da",
+  "f5ffee821bd7",
+  "3e205edd80c5",
+  "727e3f1dcdde",
 ]
 `;
 
-exports[`map@1 > pins each adapter ID and preserves validated derived-only projects 3`] = `
+exports[`map@2 > pins each adapter ID and preserves validated derived-only projects 3`] = `
 [
-  "d64d4953f178",
-  "cf0fab479761",
-  "6bac186461ed",
-  "416a7ac35550",
-  "4bba066b1dcd",
+  "c1cfd7176822",
+  "5f15c4c3d2da",
+  "f5ffee821bd7",
+  "3e205edd80c5",
+  "727e3f1dcdde",
 ]
 `;

@@ -1,0 +1,180 @@
+{
+  "seed": "phase-3a.1 review",
+  "desirability": [
+    {
+      "number": 1,
+      "source": "camera.jpg",
+      "medium": "matter"
+    },
+    {
+      "number": 2,
+      "source": "archive.zip",
+      "medium": "flow"
+    },
+    {
+      "number": 3,
+      "source": "cooling.csv",
+      "medium": "matter"
+    },
+    {
+      "number": 4,
+      "source": "coffee.jpg",
+      "medium": "matter"
+    },
+    {
+      "number": 5,
+      "source": "shopping.txt",
+      "medium": "flow"
+    },
+    {
+      "number": 6,
+      "source": "messages.txt",
+      "medium": "echo"
+    },
+    {
+      "number": 7,
+      "source": "bands.bmp",
+      "medium": "matter"
+    },
+    {
+      "number": 8,
+      "source": "letter.txt",
+      "medium": "matter"
+    },
+    {
+      "number": 9,
+      "source": "bands.bmp",
+      "medium": "flow"
+    },
+    {
+      "number": 10,
+      "source": "letter.txt",
+      "medium": "flow"
+    },
+    {
+      "number": 11,
+      "source": "archive.zip",
+      "medium": "echo"
+    },
+    {
+      "number": 12,
+      "source": "bands.bmp",
+      "medium": "echo"
+    }
+  ],
+  "differentiation": [
+    {
+      "pair": "P1",
+      "same": false,
+      "sources": [
+        "coffee.jpg",
+        "rocket.jpg"
+      ],
+      "medium": "matter"
+    },
+    {
+      "pair": "P2",
+      "same": true,
+      "sources": [
+        "cooling.csv",
+        "cooling.csv"
+      ],
+      "medium": "matter"
+    },
+    {
+      "pair": "P3",
+      "same": true,
+      "sources": [
+        "archive.zip",
+        "archive.zip"
+      ],
+      "medium": "flow"
+    },
+    {
+      "pair": "P4",
+      "same": false,
+      "sources": [
+        "cooling.csv",
+        "steps.csv"
+      ],
+      "medium": "flow"
+    },
+    {
+      "pair": "P5",
+      "same": false,
+      "sources": [
+        "messages.txt",
+        "shopping.txt"
+      ],
+      "medium": "echo"
+    },
+    {
+      "pair": "P6",
+      "same": true,
+      "sources": [
+        "messages.txt",
+        "messages.txt"
+      ],
+      "medium": "flow"
+    },
+    {
+      "pair": "P7",
+      "same": true,
+      "sources": [
+        "pulse.mp3",
+        "pulse.mp3"
+      ],
+      "medium": "flow"
+    },
+    {
+      "pair": "P8",
+      "same": false,
+      "sources": [
+        "archive.zip",
+        "bands.bmp"
+      ],
+      "medium": "flow"
+    },
+    {
+      "pair": "P9",
+      "same": true,
+      "sources": [
+        "coffee.jpg",
+        "coffee.jpg"
+      ],
+      "medium": "flow"
+    }
+  ],
+  "recognition": [
+    {
+      "letter": "A",
+      "source": "bands.bmp",
+      "description": "An uncompressed bitmap of horizontal bands, read as bytes"
+    },
+    {
+      "letter": "B",
+      "source": "pulse.mp3",
+      "description": "A steady drum-like pulse, 20 seconds"
+    },
+    {
+      "letter": "C",
+      "source": "rocket.jpg",
+      "description": "Photo: a rocket launch against the sky"
+    },
+    {
+      "letter": "D",
+      "source": "cooling.csv",
+      "description": "A cooling curve with one reheat"
+    },
+    {
+      "letter": "E",
+      "source": "archive.zip",
+      "description": "A compressed ZIP archive"
+    },
+    {
+      "letter": "F",
+      "source": "camera.jpg",
+      "description": "Photo: a person with a camera on a tripod, black and white"
+    }
+  ]
+}

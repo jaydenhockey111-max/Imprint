@@ -1,11 +1,11 @@
-// map@1. Only the projected drive and controls survive the analysis worker.
+// map@2. Only the projected drive and controls survive the analysis worker.
 import type { InputKind } from '../config.ts';
 import type { AudioFeatures } from '../features/analyze.ts';
 import type { text } from './text.ts';
 import type { data } from './data.ts';
 import type { imageStats } from './image-stats.ts';
 import type { fingerprint } from './fingerprint.ts';
-import { mix } from '../palettes.ts';
+import { mix, PALETTES } from '../palettes.ts';
 import { quantizeFeatures, type Project } from '../studio/project.ts';
 
 type Descriptors = {
@@ -95,15 +95,7 @@ function fromText(d: Descriptors['text']) {
     style: repeated ? 'tress' : d.lexicalDiversity > 0.83 ? 'vapour' : 'silk',
     layout: regular ? 'score' : 'orbit',
     form: repeated ? 'ring' : regular ? 'vessel' : emphasis > 0.25 ? 'stone' : 'ribbon',
-    palette: regular
-      ? 'indigo'
-      : emphasis > 0.25
-        ? 'oxblood'
-        : repeated
-          ? 'dune'
-          : notes.length
-            ? 'celadon'
-            : 'bone',
+    palette: 'bone', // replaced by pick() in mapInput
     texture: unit(0.13 + d.length),
     air: 0.9 - 0.65 * d.length,
     movement: 0.16 + 0.64 * drive.dynamics,
@@ -199,7 +191,7 @@ function fromData(d: Descriptors['data']) {
     style: d.constant || periodic ? 'tress' : change > 0.65 ? 'vapour' : 'silk',
     layout: periodic || d.constant ? 'score' : 'orbit',
     form: periodic ? 'ring' : rising ? 'vessel' : falling || d.constant ? 'ribbon' : 'stone',
-    palette: periodic ? 'ember' : rising ? 'celadon' : falling ? 'oxblood' : 'mineral',
+    palette: 'bone', // replaced by pick() in mapInput
     texture: 0.14 + 0.76 * unit(change + 0.35 * d.correlation),
     movement: change,
     air: 0.94 - 0.65 * change,
@@ -241,7 +233,7 @@ function fromFile(d: Descriptors['file']) {
     style: regular ? 'tress' : entropy > 0.8 ? 'vapour' : 'silk',
     layout: regular ? 'score' : 'orbit',
     form: regular ? 'ring' : entropy > 0.8 ? 'stone' : 'vessel',
-    palette: regular ? 'nocturne' : entropy > 0.8 ? 'ember' : 'indigo',
+    palette: 'bone', // replaced by pick() in mapInput
     texture: 0.18 + 0.8 * entropy,
     movement: 0.15 + 0.8 * drive.flux,
     air: 0.85 - 0.63 * entropy,
@@ -270,7 +262,7 @@ function fromAudio({ drive }: Descriptors['audio']) {
     style: drive.flatness > 0.4 ? 'vapour' : 'silk',
     layout: pulse ? 'score' : 'orbit',
     form: pulse ? 'ring' : 'ribbon',
-    palette: drive.centroid > 0.5 ? 'celadon' : 'nocturne',
+    palette: 'bone', // replaced by pick() in mapInput
     texture: 0.25 + 0.65 * drive.flux,
     movement: 0.2 + 0.8 * drive.dynamics,
     air: 0.7 - 0.4 * drive.loudness,
@@ -308,5 +300,13 @@ export async function mapInput<K extends InputKind>(kind: K, descriptors: Descri
   );
   const hash = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(json));
   const seed = Array.from(new Uint8Array(hash, 0, 12), (x) => x.toString(16).padStart(2, '0')).join('');
+  // map@2: every kind except image draws its paper and inks from all eight palettes, using a
+  // byte of the statistics hash that the seed does not use. In map@1 the kind fixed a narrow set
+  // (files were always dark), so the palette announced the input type. The choice carries no
+  // meaning. Images keep their measured inks and a light or dark ground from measured lightness.
+  if (kind !== 'image') {
+    structure.palette = PALETTES[new Uint8Array(hash)[12] % PALETTES.length].id;
+    explain.push('Palette · ' + structure.palette + ' · chosen from the statistics, no meaning read');
+  }
   return { kind, seed, structure, drive: quantizeFeatures(drive), explain, warnings };
 }

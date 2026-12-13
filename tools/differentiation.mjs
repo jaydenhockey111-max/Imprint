@@ -7,7 +7,8 @@ import { generateMatter } from '../src/engine/families/matter.ts';
 import { toConfig } from '../src/engine/studio/project.ts';
 import assert from 'node:assert/strict';
 
-const out = 'docs/phase-3a/';
+// OUT selects the output folder (Phase 3A wrote docs/phase-3a/). Blind materials come from tools/blind.mjs.
+const out = process.env.OUT || 'docs/phase-3a/';
 mkdirSync(out, { recursive: true });
 const browser = await chromium.launch(process.env.CHROME_CHANNEL ? { channel: process.env.CHROME_CHANNEL } : {});
 const page = await browser.newPage();
@@ -161,9 +162,15 @@ try {
   const corpus = await page.evaluate(() => lab.corpus);
   const projects = {};
   for (const { id } of corpus) projects[id] = await page.evaluate((id) => lab.project([id]), id);
+  const palettes = {};
+  for (const { id, kind } of corpus) (palettes[kind] ??= {})[projects[id].palette] = ((palettes[kind] ??= {})[projects[id].palette] ?? 0) + 1;
+  save('palettes.json', palettes);
+  const rows = Math.ceil(corpus.length / 8);
+  // Phase 3A.1 groups: real photographs (image10+) and compressed formats (file10+).
+  const group = (id, kind) => (kind === 'image' && +id.slice(5) >= 10 ? 'photo' : kind === 'file' && +id.slice(4) >= 10 ? 'compressed' : kind);
   const report = {};
-  for (const m of media) {
-    await sheet();
+  for (const m of process.env.FUSION_ONLY ? [] : media) {
+    await sheet(rows);
     const times = [],
       seeds = [],
       palettes = [],
@@ -171,21 +178,27 @@ try {
       between = [],
       samples = [];
     const byKind = { text: [], image: [], data: [], file: [] };
+    const byGroup = { photo: [], compressed: [], photoSeed: [], compressedSeed: [] };
     for (const [i, { id, kind }] of corpus.entries()) {
       if (i % 10 === 0) console.log(m, id);
       const p = projects[id];
       times.push((await render(p, m, id, i)).ms);
       if (!byKind[kind]) continue;
       const x = await score(p, m);
+      const grp = group(id, kind);
       for (const y of samples) {
         const d = distance(x, y);
+        if (!Number.isFinite(d)) console.log('Non-finite distance', m, id, y.id, JSON.stringify(x.g).slice(0, 200));
         if (kind === y.kind) {
           within.push(d);
           byKind[kind].push(d);
         } else between.push(d);
+        if (grp === y.grp && byGroup[grp]) byGroup[grp].push(d);
       }
-      samples.push({ ...x, kind });
-      seeds.push(distance(x, await score({ ...p, seed: 'variation-' + i }, m)));
+      samples.push({ ...x, kind, grp, id });
+      const reseed = distance(x, await score({ ...p, seed: 'variation-' + i }, m));
+      seeds.push(reseed);
+      if (byGroup[grp]) byGroup[grp + 'Seed'].push(reseed);
       if (i % 10 === 0) palettes.push(distance(x, await score({ ...p, palette: 'ember' }, m)));
     }
     await writeSheet(m);
@@ -196,6 +209,7 @@ try {
       between: round(median(between)),
       maxPalette: round(Math.max(...palettes)),
       byKind: Object.fromEntries(Object.entries(byKind).map(([k, a]) => [k, round(median(a))])),
+      ...(byGroup.photo.length ? { byGroup: Object.fromEntries(Object.entries(byGroup).map(([k, a]) => [k, round(median(a))])) } : {}),
     };
     console.log(report[m]);
     save('distances.json', report);
@@ -242,6 +256,9 @@ try {
         owned: round(owned),
         seedOwned: ordinary,
         pass: owned > ordinary + 0.05 && removed.diff > 0.005,
+        // Phase 3A.1: the stricter criterion. Removing a source must change the frame more than
+        // an ordinary reseed does, with the same 25% margin the differentiation gate uses.
+        beyondSeed: removed.diff > 1.25 * seed.diff,
       });
     }
     const id = ['text0', 'data3', 'image0'][j];
@@ -264,18 +281,20 @@ try {
     assert.equal(png.readUInt32BE(20), 2000);
     for (const marker of ['jetty', 'apollo17.jpg', 'north,south', 'spectro', 'digest'])
       assert(!png.includes(marker));
-    writeFileSync(out + m + '-' + id + '.png', png);
+    if (!process.env.OUT) writeFileSync(out + m + '-' + id + '.png', png);
     exports.push({ id, m, ms: round(ms), bytes: png.length });
   }
-  save('fusion.json', fusion);
+  save(process.env.FUSION_FILE || 'fusion.json', fusion);
   save('exports.json', exports);
-  await writeSheet('fusion');
-  await sheet(3);
-  const blind = ['data2', 'text4', 'image3', 'data0', 'image4', 'text1'];
-  for (const [j, m] of media.entries())
-    for (const [i, id] of blind.entries()) await render(neutral(projects[id]), m, 'ABCDEF'[i], j * 8 + i);
-  await writeSheet('blind');
-  save('key.json', blind);
+  await writeSheet((process.env.FUSION_FILE || 'fusion.json').replace('.json', ''));
+  if (!process.env.OUT) {
+    await sheet(3);
+    const blind = ['data2', 'text4', 'image3', 'data0', 'image4', 'text1'];
+    for (const [j, m] of media.entries())
+      for (const [i, id] of blind.entries()) await render(neutral(projects[id]), m, 'ABCDEF'[i], j * 8 + i);
+    await writeSheet('blind');
+    save('key.json', blind);
+  }
   assert(
     fusion.every((f) => f.pass),
     'Fusion changes fell below property or pixel floor'

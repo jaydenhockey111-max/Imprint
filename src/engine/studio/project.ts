@@ -162,10 +162,11 @@ export function sanitizeProject(x: any): Project {
       || f.onsets.length > 96 || !f.onsets.every(unit) || f.v !== 1
       || ![f.loudness,f.dynamics,f.centroid,f.flatness,f.flux,f.pitch,f.silence,f.tempoConfidence].every(unit)
       || ![f.tempo,f.duration,f.onsetRate].every(n => Number.isFinite(n) && n >= 0 && n <= 36000)
-      || s?.kind !== 'input' || s.map !== 'map@1' || !Array.isArray(s.parts)
+      || s?.kind !== 'input' || (s.map !== 'map@1' && s.map !== 'map@2') || !Array.isArray(s.parts)
       || s.parts.length < 1 || s.parts.length > 4 || (s.parts.length > 1 ? s.mix !== 'mix@1' : s.mix !== undefined)) return d;
-    const source: InputSource = {kind:'input', map:'map@1', parts:[]};
-    if (s.parts.length > 1) source.mix = 'mix@1';
+    // Earlier versions stay valid: the project already holds every control they produced.
+    const source: InputSource = {kind:'input', map:s.map, parts:[]};
+    if (s.parts.length > 1) source.mix = s.mix;
     for (const part of s.parts) {
       if (!['text','image','file','data','audio'].includes(part?.type) || part.adapter !== part.type+'@1') return d;
       if (source.mix && !['line','texture','colour','structure'].includes(part.role)) return d;

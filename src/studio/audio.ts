@@ -1,6 +1,9 @@
 // Audio input for the Studio: decode, choose a section, play it back, listen through the microphone.
 // Everything stays on this device. Nothing is uploaded and nothing is written to storage.
 
+import { AudioLimitError, audioHeader, audioPlan } from '../engine/inputs/audio-header.ts';
+import { constrainedDevice } from './device.ts';
+
 export const ANALYSIS_RATE = 22050;
 export const MAX_SECONDS = 600; // longer files are analysed up to 10 minutes
 export const MAX_BYTES = 120 * 1024 * 1024;
@@ -16,6 +19,32 @@ export interface DecodedAudio {
 
 export class AudioInputError extends Error {
   constructor(readonly code: 'too-large' | 'decode' | 'empty' | 'permission' | 'no-mic' | 'unsupported', message: string) { super(message); }
+}
+
+// Read the declared length before decoding, then decode the whole file or only the prefix
+// that covers the analysis window. Native decoders allocate the full PCM of whatever they are
+// given, so a one-hour file must never reach decodeAudioData whole.
+export async function decodeBlob(file: Blob, constrained = constrainedDevice()): Promise<{ mono: Float32Array; duration: number; fullDuration: number }> {
+  if (file.size > MAX_BYTES) throw new AudioInputError('too-large', `This file is ${Math.round(file.size / 1048576)} MB. Files up to 120 MB can be read on this device.`);
+  const read = async (start: number, end: number) => new Uint8Array(await file.slice(start, end).arrayBuffer());
+  let plan;
+  try {
+    const header = await audioHeader(read, file.size);
+    plan = audioPlan(header, file.size, { window: MAX_SECONDS, rate: ANALYSIS_RATE, constrained });
+    let part: Blob = plan.bytes < file.size ? file.slice(0, plan.bytes) : file;
+    if (plan.wav) {
+      const head = await read(0, plan.wav.start);
+      const v = new DataView(head.buffer);
+      v.setUint32(4, plan.wav.start + plan.wav.bytes - 8, true);
+      v.setUint32(plan.wav.start - 4, plan.wav.bytes, true);
+      part = new Blob([head, file.slice(plan.wav.start, plan.wav.start + plan.wav.bytes)]);
+    }
+    const d = await decodeArrayBuffer(await part.arrayBuffer());
+    return part === file ? d : { ...d, fullDuration: Math.max(d.fullDuration, header.duration ?? 0) };
+  } catch (e) {
+    if (e instanceof AudioLimitError) throw new AudioInputError(e.code, e.message);
+    throw e;
+  }
 }
 
 export async function decodeArrayBuffer(buf: ArrayBuffer): Promise<{ mono: Float32Array; duration: number; fullDuration: number }> {
@@ -40,7 +69,7 @@ export async function decodeArrayBuffer(buf: ArrayBuffer): Promise<{ mono: Float
 
 export async function decodeFile(file: File): Promise<DecodedAudio> {
   if (file.size > MAX_BYTES) throw new AudioInputError('too-large', `This file is ${Math.round(file.size / 1048576)} MB. Files up to 120 MB can be read on this device.`);
-  const d = await decodeArrayBuffer(await file.arrayBuffer());
+  const d = await decodeBlob(file);
   return { ...d, peaks: peaksOf(d.mono, 480), playUrl: URL.createObjectURL(file) };
 }
 

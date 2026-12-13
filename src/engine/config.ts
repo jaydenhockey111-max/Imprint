@@ -17,7 +17,8 @@ export type InputKind = 'text' | 'image' | 'audio' | 'data' | 'file';
 export type Role = 'line' | 'texture' | 'colour' | 'structure';
 export interface InputSource {
   kind: 'input';
-  map: 'map@1';
+  /** map@1: Phase 3A. map@2: palettes chosen across all eight for every input kind (Phase 3A.1). */
+  map: 'map@1' | 'map@2';
   mix?: 'mix@1';
   parts: {type: InputKind; adapter: string; role?: Role}[];
 }

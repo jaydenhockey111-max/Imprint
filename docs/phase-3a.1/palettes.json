@@ -1,0 +1,42 @@
+{
+  "text": {
+    "ember": 2,
+    "mineral": 1,
+    "dune": 2,
+    "bone": 3,
+    "indigo": 2
+  },
+  "image": {
+    "nocturne": 6,
+    "bone": 12
+  },
+  "data": {
+    "celadon": 2,
+    "nocturne": 1,
+    "indigo": 2,
+    "oxblood": 2,
+    "bone": 2,
+    "dune": 1
+  },
+  "file": {
+    "mineral": 3,
+    "dune": 1,
+    "oxblood": 6,
+    "bone": 2,
+    "celadon": 1,
+    "ember": 3,
+    "indigo": 1,
+    "nocturne": 1
+  },
+  "audio": {
+    "ember": 1
+  },
+  "mood": {
+    "celadon": 1,
+    "ember": 1,
+    "indigo": 1,
+    "oxblood": 1,
+    "bone": 1,
+    "nocturne": 1
+  }
+}

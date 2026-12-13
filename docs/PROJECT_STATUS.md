@@ -1,5 +1,23 @@
 # Imprint: project status
 
+**2026-12-13 · Phase 3A.1 stabilization on `claude/phase-3a-stabilization` from `a67182f`, ready for founder review.** Phase 3A is provisionally approved as an engineering-complete, lab-only milestone. Product-promise acceptance is still withheld.
+
+## Phase 3A.1 review gate
+
+See the [report](phase-3a.1-report.md).
+
+- **Long audio:** in desktop Chromium, 60-minute audio rose 2.7–4.4 GiB under 3A. It now decodes a 10-minute prefix (about 0.5 GiB) with signals byte-identical to a full decode, or is refused with a clear message for long M4A.
+- **Large JPEGs:** a 48 MP JPEG fell from 250 to 59 MiB through scaled decoding.
+- **Device-class limits:** phone-class limits refuse PNGs over 24 MP and audio decodes estimated above 512 MiB.
+- **Not measured:** Firefox, WebKit and phones were not measured here.
+- **Blind review:** rebuilt from 11 held-out inputs with new seeds. Participant sheets and the facilitator key are in separate folders.
+- **Corpus:** grew to 63 entries with 8 CC0 or public-domain photographs and 8 compressed-format files. Photos clear the reseed margin in all media. Compressed files don't in Echo and converge in Matter.
+- **Fusion:** 3 of 12 roles beat a reseed. A role rebalance (mix@2) was tried and rejected. Fusion stays experimental, with Phase 3B proposals.
+- **Palettes (map@2):** no longer tied to input kind. Images keep their measured inks.
+- **Tooling:** `npm run typecheck` works on a clean checkout.
+- **Tests:** 96 of 96.
+- **Next phase:** Phase 3B has not started.
+
 **2026-12-12 · Phase 3A implemented for founder review on `astra/phase-3a-universal-engine` from `7ebe13a`.** Phase 2C and its 17 decisions stand. Phase 2B remains provisionally approved. No commercial work or deployment.
 
 ## Phase 3A review gate

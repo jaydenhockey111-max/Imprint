@@ -9,6 +9,7 @@
     "build": "astro build",
     "preview": "astro preview",
     "test": "vitest run",
+    "typecheck": "astro sync && tsc --noEmit",
     "audio": "node --experimental-strip-types tools/make-test-audio.ts",
     "sheets": "node tools/render-sheets.mjs",
     "shots": "node tools/shoot-pages.mjs",

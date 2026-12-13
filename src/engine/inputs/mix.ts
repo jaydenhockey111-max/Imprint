@@ -77,7 +77,7 @@ export function projectFor(signals: Signal[], roles = defaultRoles(signals)): Pr
   const style = texture.structure.style;
   const source: InputSource = {
     kind: 'input',
-    map: 'map@1',
+    map: 'map@2',
     ...(combined ? { mix: 'mix@1' } : {}),
     parts: signals.map((s, i) => ({
       type: s.kind,

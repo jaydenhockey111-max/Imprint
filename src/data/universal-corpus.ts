@@ -38,7 +38,17 @@ const drawings = [
   'One colour',
   'Static',
   'Transparent arc',
+  // Phase 3A.1: photographs (CC0 or public domain, see docs/architecture.md).
+  'Photo · Astronaut portrait',
+  'Photo · Cat indoors',
+  'Photo · Coins',
+  'Photo · Deep field',
+  'Photo · Retina',
+  'Photo · Brick wall',
+  'Photo · Grass',
+  'Photo · Gravel',
 ];
+const photos = ['astronaut', 'chelsea', 'coins', 'hubble', 'retina', 'brick', 'grass', 'gravel'];
 const tables = [
   'Rising series',
   'Falling series',
@@ -62,7 +72,17 @@ const binaries = [
   'One byte',
   'Sparse markers',
   'Rising entropy',
+  // Phase 3A.1: common compressed formats, which all have high byte entropy.
+  'ZIP archive',
+  'Gzip CSV',
+  'PDF',
+  'DOCX',
+  'PNG',
+  'JPEG',
+  'MP3',
+  'Brotli text',
 ];
+const packed = ['notes.zip', 'readings.csv.gz', 'notes.pdf', 'notes.docx', 'gradient.png', 'brick.jpg', 'tone.mp3', 'notes.txt.br'];
 const groups = {
   text: writings.map((x) => x[0]),
   image: drawings,
@@ -218,10 +238,18 @@ async function drawing(n: number) {
 export async function fixture({ kind, index }: Sample, signal?: AbortSignal): Promise<string | Blob> {
   if (kind === 'text') return writings[index][1];
   if (kind === 'data') return table(index);
-  if (kind === 'file') return binary(index);
-  if (kind === 'image' && index) return drawing(index);
+  if (kind === 'file' && index < 10) return binary(index);
+  if (kind === 'image' && index && index < 10) return drawing(index);
   if (kind === 'mood') throw new Error('Composed moods are controls only.');
-  const response = await fetch(kind === 'image' ? '/lab/apollo17.jpg' : '/audio/piano.wav', { signal });
+  const path =
+    kind === 'image'
+      ? index
+        ? '/lab/photos/' + photos[index - 10] + '.jpg'
+        : '/lab/apollo17.jpg'
+      : kind === 'file'
+        ? '/lab/files/' + packed[index - 10]
+        : '/audio/piano.wav';
+  const response = await fetch(path, { signal });
   if (!response.ok) throw new Error('Sample unavailable. Try another.');
   return response.blob();
 }

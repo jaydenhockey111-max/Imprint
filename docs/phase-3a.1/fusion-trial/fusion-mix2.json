@@ -1,0 +1,122 @@
+[
+  {
+    "m": "flow",
+    "role": "line",
+    "difference": 0.05925,
+    "seedDifference": 0.06357,
+    "owned": 0.22755,
+    "seedOwned": 0,
+    "pass": true,
+    "beyondSeed": false
+  },
+  {
+    "m": "flow",
+    "role": "texture",
+    "difference": 0.01811,
+    "seedDifference": 0.06357,
+    "owned": 0.26557,
+    "seedOwned": 0,
+    "pass": true,
+    "beyondSeed": false
+  },
+  {
+    "m": "flow",
+    "role": "colour",
+    "difference": 0.03821,
+    "seedDifference": 0.06357,
+    "owned": 1,
+    "seedOwned": 0,
+    "pass": true,
+    "beyondSeed": false
+  },
+  {
+    "m": "flow",
+    "role": "structure",
+    "difference": 0.00945,
+    "seedDifference": 0.06357,
+    "owned": 0.8,
+    "seedOwned": 0,
+    "pass": true,
+    "beyondSeed": false
+  },
+  {
+    "m": "echo",
+    "role": "line",
+    "difference": 0.05576,
+    "seedDifference": 0.07675,
+    "owned": 0.22755,
+    "seedOwned": 0,
+    "pass": true,
+    "beyondSeed": false
+  },
+  {
+    "m": "echo",
+    "role": "texture",
+    "difference": 0.0464,
+    "seedDifference": 0.07675,
+    "owned": 0.26557,
+    "seedOwned": 0,
+    "pass": true,
+    "beyondSeed": false
+  },
+  {
+    "m": "echo",
+    "role": "colour",
+    "difference": 0.05614,
+    "seedDifference": 0.07675,
+    "owned": 1,
+    "seedOwned": 0,
+    "pass": true,
+    "beyondSeed": false
+  },
+  {
+    "m": "echo",
+    "role": "structure",
+    "difference": 0.09806,
+    "seedDifference": 0.07675,
+    "owned": 0.8,
+    "seedOwned": 0,
+    "pass": true,
+    "beyondSeed": true
+  },
+  {
+    "m": "matter",
+    "role": "line",
+    "difference": 0.04496,
+    "seedDifference": 0.02942,
+    "owned": 0.22755,
+    "seedOwned": 0,
+    "pass": true,
+    "beyondSeed": true
+  },
+  {
+    "m": "matter",
+    "role": "texture",
+    "difference": 0.02728,
+    "seedDifference": 0.02942,
+    "owned": 0.26557,
+    "seedOwned": 0,
+    "pass": true,
+    "beyondSeed": false
+  },
+  {
+    "m": "matter",
+    "role": "colour",
+    "difference": 0.10613,
+    "seedDifference": 0.02942,
+    "owned": 1,
+    "seedOwned": 0,
+    "pass": true,
+    "beyondSeed": true
+  },
+  {
+    "m": "matter",
+    "role": "structure",
+    "difference": 0,
+    "seedDifference": 0.02942,
+    "owned": 0.8,
+    "seedOwned": 0,
+    "pass": false,
+    "beyondSeed": false
+  }
+]
