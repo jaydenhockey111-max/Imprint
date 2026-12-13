@@ -1,0 +1,176 @@
+{
+  "at": "2026-12-13T01:13:48.453Z",
+  "base": "http://127.0.0.1:4399",
+  "results": [
+    {
+      "name": "desktop: no horizontal overflow",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: visible mediums are Flow only",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop A poem: piece drawn (non-blank)",
+      "ok": true,
+      "detail": "846 sampled differing px, 3.3 s to controls"
+    },
+    {
+      "name": "desktop A photograph: piece drawn (non-blank)",
+      "ok": true,
+      "detail": "583 sampled differing px, 3.8 s to controls"
+    },
+    {
+      "name": "desktop A piece of music: piece drawn (non-blank)",
+      "ok": true,
+      "detail": "1257 sampled differing px, 3.8 s to controls"
+    },
+    {
+      "name": "desktop Some numbers: piece drawn (non-blank)",
+      "ok": true,
+      "detail": "473 sampled differing px, 3.3 s to controls"
+    },
+    {
+      "name": "customize: palette changes the artwork id",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "customize: arrangement changes the artwork id",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "export: square PNG is 2160 × 2160",
+      "ok": true,
+      "detail": "2160×2160, 3.1 MB, name imprint-square-2160x2160-a195ccfc7493.png"
+    },
+    {
+      "name": "export: metadata has no input words or file names",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "export: desktop PNG is 3840 × 2160",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "determinism: same input, same artwork id",
+      "ok": true,
+      "detail": "f7207337e777 / f7207337e777"
+    },
+    {
+      "name": "paste: writing makes a piece",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "paste: numbers are read as data, not writing",
+      "ok": true,
+      "detail": "What shaped this piece64 rows · 1 numeric columnsFirst numeric column → widthTrend -0.48 → sweep0% periodicity → orbit0 sampled outlier positions → accentsPalet"
+    },
+    {
+      "name": "file: unknown binary becomes a labelled fingerprint",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "file: corrupt image shows a plain message",
+      "ok": true,
+      "detail": "Unrecognized media header. Try it as a digital fingerprint."
+    },
+    {
+      "name": "file: empty file shows a plain message",
+      "ok": true,
+      "detail": "This file is empty."
+    },
+    {
+      "name": "privacy: no requests leave the origin",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "privacy: no tracking-like requests",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: no console or page errors",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "privacy: nothing stored in localStorage",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "mobile: no horizontal overflow (home)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "mobile: no horizontal overflow (result)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "mobile: the piece is in view when it appears",
+      "ok": true,
+      "detail": "sheet top 90 px"
+    },
+    {
+      "name": "mobile: no tiny touch targets",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "mobile: phone PNG is 1290 × 2796",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "mobile: no console or page errors",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "width 768: no horizontal overflow",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "width 1024: no horizontal overflow",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "reduced motion: piece appears without the animated sequence",
+      "ok": true,
+      "detail": "788 ms"
+    },
+    {
+      "name": "reduced motion: no errors",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "keyboard: Tab reaches the file chooser",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "keyboard: an example can be started and customised without a mouse",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "keyboard: arrangement chosen with Enter",
+      "ok": true,
+      "detail": ""
+    }
+  ]
+}

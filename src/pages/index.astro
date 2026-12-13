@@ -1,323 +1,86 @@
 ---
-// Imprint landing (Phase 2B). Night is the input; paper is where the art lives.
-// Hero → one word read by three mediums (live) → how a sound becomes a piece → where it lives → begin with → privacy.
+// Imprint private beta. FLOW is the only visible medium. The maker is one React island; the rest is static.
+// The earlier landing (three mediums, mood-first Studio) is kept at /legacy/home/ and /studio/, unlinked and noindex.
 import '@fontsource/instrument-serif';
 import '@fontsource/instrument-serif/400-italic.css';
 import '@fontsource-variable/geist';
-import Signature from '../components/Signature.astro';
+import '../styles/beta.css';
+import Beta from '../components/Beta.tsx';
 import serif from '@fontsource/instrument-serif/files/instrument-serif-latin-400-normal.woff2?url';
-import serifItalic from '@fontsource/instrument-serif/files/instrument-serif-latin-400-italic.woff2?url';
 import geist from '@fontsource-variable/geist/files/geist-latin-wght-normal.woff2?url';
+
+const pairs = [
+  { img: 'ferry', source: 'A short poem, “Last ferry”', how: 'The rhythm of its lines and sentences set the rhythm of the strands.' },
+  { img: 'earth', source: 'A photograph of Earth', how: 'Its blues and whites became the colours; where light gathers set the gesture.' },
+  { img: 'piano', source: 'A piano sketch', how: 'Loudness through time became the line; each strong note became an accent.' },
+  { img: 'tides', source: 'A table of tide readings', how: 'The rise and fall of the numbers became the swell of the strands.' },
+];
 ---
 <!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Imprint: art that feels like you</title>
-  <meta name="description" content="Make wallpapers and prints from a feeling, a song, a date or a word. Imprint draws them on your device, in seconds. Prototype." />
-  <meta name="robots" content="noindex" />
+  <title>Imprint: turn something that matters into art</title>
+  <meta name="description" content="Give Imprint a photo, a song, a letter or a spreadsheet and it turns the shape of it into a piece of art. Made on your device. Private beta." />
+  <meta name="robots" content="noindex, nofollow" />
   <meta name="theme-color" content="#11161C" />
+  <meta property="og:title" content="Imprint" />
+  <meta property="og:description" content="Everything leaves an imprint. Turn it into art." />
   <link rel="preload" as="font" type="font/woff2" href={serif} crossorigin />
-  <link rel="preload" as="font" type="font/woff2" href={serifItalic} crossorigin />
   <link rel="preload" as="font" type="font/woff2" href={geist} crossorigin />
-  <link rel="preload" as="image" href="/art2/hero-voice-nocturne-1440.webp" media="(min-width: 761px)" fetchpriority="high" />
-  <link rel="preload" as="image" href="/art2/hero-voice-nocturne-m.webp" media="(max-width: 760px)" fetchpriority="high" />
 </head>
 <body>
-  <a class="skip" href="#main">Skip to content</a>
-  <header class="nav">
-    <a class="mark" href="#top" aria-label="Imprint, top of page">Imprint</a>
+  <a class="skip" href="#make">Skip to the maker</a>
+  <header class="bt-top">
+    <a class="bt-mark" href="/" aria-label="Imprint, start again">Imprint</a>
     <nav aria-label="Page">
-      <a href="#exhibit">Try a word</a>
-      <a href="#lives">Where it lives</a>
-      <a class="btn btn-line small" href="/studio/">Open the Studio</a>
+      <a href="#examples">What it makes</a>
+      <a href="#private">Privacy</a>
     </nav>
   </header>
 
-  <main id="main">
-    <section class="hero" id="top">
-      <div class="h-art" aria-hidden="true">
-        <picture class="h-far">
-          <source media="(max-width: 760px)" srcset="/art2/hero-voice-nocturne-m.webp" />
-          <img src="/art2/hero-voice-nocturne-1440.webp" alt="" />
-        </picture>
-        <picture class="h-near">
-          <source media="(max-width: 760px)" srcset="/art2/hero-voice-nocturne-m.webp" />
-          <img src="/art2/hero-voice-nocturne-1440.webp" srcset="/art2/hero-voice-nocturne-1440.webp 1440w, /art2/hero-voice-nocturne-2400.webp 2400w" sizes="100vw" alt="" width="1440" height="810" fetchpriority="high" />
-        </picture>
-        <div class="h-light"></div>
-      </div>
-      <div class="h-copy">
-        <h1>Art that feels <em>like you</em></h1>
-        <p class="lede">Make wallpapers and prints from a feeling, a song, a date or a word. Imprint draws each piece in seconds, on your device, for your phone, your desktop or your wall.</p>
-        <div class="actions">
-          <a class="btn btn-paper" href="/studio/">Make yours</a>
-          <a class="btn btn-ghost" href="#exhibit">Try it with a word</a>
-        </div>
-      </div>
-      <p class="h-label" aria-hidden="true"><span>Flow, from an 18-second synthetic voice demo</span>Nocturne · seed 12</p>
-      <figure class="sr-only"><figcaption>Behind the headline: an artwork drawn from an 18-second synthetic voice demonstration, a luminous current of silver and gold strands sweeping across a night-blue ground.</figcaption></figure>
-    </section>
+  <main>
+    <Beta client:load />
 
-    <section class="exhibit" id="exhibit" aria-labelledby="ex-h">
-      <div class="ex-copy">
-        <h2 id="ex-h">One word, three artworks</h2>
-        <p>Type a name or a word. Its letters, in order, set where the line sits: <em>a</em> low, <em>z</em> high. Pick a feeling for colour and pace. Flow, Echo and Matter each read it their own way.</p>
-        <label class="ex-field"><span class="sr-only">A name or a word</span><input class="ex-word" type="text" value="juniper" maxlength="24" autocomplete="off" spellcheck="false" /></label>
-        <canvas class="ex-score" role="img" aria-label="The letters of juniper as a line"></canvas>
-        <div class="ex-moods" role="group" aria-label="Feeling">
-          <button type="button" class="ex-mood" data-mood="serene" aria-pressed="true">Serene</button>
-          <button type="button" class="ex-mood" data-mood="euphoric" aria-pressed="false">Euphoric</button>
-          <button type="button" class="ex-mood" data-mood="melancholic" aria-pressed="false">Melancholic</button>
-          <button type="button" class="ex-mood" data-mood="energetic" aria-pressed="false">Energetic</button>
-          <button type="button" class="ex-mood" data-mood="ethereal" aria-pressed="false">Ethereal</button>
-          <button type="button" class="ex-mood" data-mood="intense" aria-pressed="false">Intense</button>
-        </div>
-        <p class="ex-status" role="status">Drawn on this device.</p>
-      </div>
-      <div class="ex-wall">
-        <figure class="ex-piece" data-medium="flow">
-          <div class="ex-frame"><img src="/art3/ex-juniper-flow.webp" alt="" width="720" height="900" loading="lazy" decoding="async" /><canvas aria-hidden="true"></canvas></div>
-          <figcaption><strong>Flow</strong> Silk strands follow one gesture. <a class="ex-open" href="/studio/">Make this one</a></figcaption>
-        </figure>
-        <figure class="ex-piece" data-medium="echo">
-          <div class="ex-frame"><img src="/art3/ex-juniper-echo.webp" alt="" width="720" height="900" loading="lazy" decoding="async" /><canvas aria-hidden="true"></canvas></div>
-          <figcaption><strong>Echo</strong> A ring of dots you can read like a score. <a class="ex-open" href="/studio/">Make this one</a></figcaption>
-        </figure>
-        <figure class="ex-piece" data-medium="matter">
-          <div class="ex-frame"><img src="/art3/ex-juniper-matter.webp" alt="" width="720" height="900" loading="lazy" decoding="async" /><canvas aria-hidden="true"></canvas></div>
-          <figcaption><strong>Matter</strong> One ribbon, lit like a sculpture. <a class="ex-open" href="/studio/">Make this one</a></figcaption>
-        </figure>
+    <div class="bt-below">
+    <section class="bt-band" id="examples" aria-labelledby="h-ex">
+      <h2 id="h-ex">One input. One piece that couldn’t be anyone else’s.</h2>
+      <p>These were made by the beta itself, from the inputs named under each. Change the input and the piece changes with it.</p>
+      <div class="bt-pairs">
+        {pairs.map((x) => (
+          <figure class="bt-pair">
+            <img src={`/beta/${x.img}.webp`} alt={`Artwork made from ${x.source.toLowerCase()}`} width="800" height="1000" loading="lazy" decoding="async" />
+            <figcaption><strong>{x.source}</strong><span>{x.how}</span></figcaption>
+          </figure>
+        ))}
       </div>
     </section>
 
-    <Signature id="listen" recording="piano" seed="7" palette="nocturne" cta="/studio/" />
-
-    <section class="lives" id="lives" aria-labelledby="lives-h">
-      <h2 id="lives-h">Sized for where you’ll see it</h2>
-      <p class="lives-lede">Each format is composed again, not cropped, so the clock, the dock and app buttons land on calm ground. Text is optional and off by default.</p>
-      <div class="lives-grid">
-        <figure class="lv lv-desk">
-          <div class="desk"><div class="desk-screen"><img src="/art3/live-desktop.webp" alt="A desktop wallpaper in pale celadon: one combed current of green and rose strands crossing the screen" width="1600" height="900" loading="lazy" decoding="async" /><span class="desk-bar" aria-hidden="true"></span><span class="desk-dock" aria-hidden="true"></span></div><div class="desk-stand" aria-hidden="true"></div></div>
-          <figcaption>Desktop, 3840 × 2160. Flow, from the date 21.09.2019.</figcaption>
-        </figure>
-        <figure class="lv lv-phone">
-          <div class="phone"><img src="/art3/live-phone.webp" alt="A phone lock screen with a dark wallpaper: a glowing knot of amber strands below the clock" width="645" height="1398" loading="lazy" decoding="async" /><span class="ph-time" aria-hidden="true">9:41</span><span class="ph-date" aria-hidden="true">Saturday 14 June</span></div>
-          <figcaption>Phone, 1290 × 2796. Flow, from the word “ines”.</figcaption>
-        </figure>
-        <figure class="lv lv-print">
-          <div class="framed"><img src="/art2/print-lullaby-indigo.webp" srcset="/art2/print-lullaby-indigo-sm.webp 800w, /art2/print-lullaby-indigo.webp 1600w" sizes="(max-width: 760px) 80vw, 30vw" width="1600" height="2000" loading="lazy" decoding="async" alt="A framed print in indigo and slate: a current of fine lines curling into two eddies" /></div>
-          <img class="loupe" src="/art2/print-detail.webp" width="600" height="600" loading="lazy" decoding="async" alt="Detail of the same print at full size: individual hair-fine lines overlapping like silk" />
-          <figcaption>Print, 16 × 20 in at 300 ppi. Flow, from a 28-second synthetic lullaby demo. The circle shows it at actual size.</figcaption>
-        </figure>
-        <figure class="lv lv-post">
-          <div class="post"><img src="/art3/live-post.webp" alt="A square post: a ring of indigo dots and amber ticks on pale paper" width="1080" height="1080" loading="lazy" decoding="async" /></div>
-          <figcaption>Square post, 2160 × 2160. Echo, from the word “rosa”.</figcaption>
-        </figure>
-      </div>
+    <section class="bt-band" aria-labelledby="h-kinds">
+      <h2 id="h-kinds">Bring almost anything.</h2>
+      <ul class="bt-kinds">
+        <li><strong>Photos</strong><span>PNG, JPEG, WebP or GIF. The colours and where the light gathers shape the piece.</span></li>
+        <li><strong>Music and voice</strong><span>MP3, WAV, M4A, OGG. How the sound rises and falls shapes the piece.</span></li>
+        <li><strong>Writing</strong><span>Paste a letter or a poem, or open a text file. Rhythm and repetition shape the piece.</span></li>
+        <li><strong>Numbers</strong><span>A CSV or a pasted list. The rise and fall of the series shapes the piece.</span></li>
+        <li><strong>Anything else</strong><span>Any other file becomes a pattern drawn from its bytes. A fingerprint, not an interpretation: Imprint doesn’t read what’s inside.</span></li>
+      </ul>
     </section>
 
-    <section class="begin" aria-labelledby="begin-h">
-      <h2 id="begin-h">Start with whatever you have</h2>
-      <dl class="begin-list">
-        <div><dt>A feeling</dt><dd>Six to choose from, each with its own colour, pace and movement. Set how strong it is. Ready the moment the Studio opens.</dd></div>
-        <div><dt>A sound</dt><dd>A song you own, a voice note, or a few seconds played out loud to your microphone. Its loudness, pitch and rhythm become the shape. Analysed on your device, never uploaded.</dd></div>
-        <div><dt>A moment</dt><dd>A date that matters. Its digits, in order, become the swells of the piece.</dd></div>
-        <div><dt>A word</dt><dd>A name, initials or a word. Its letters become the line.</dd></div>
-      </dl>
-      <p class="begin-note">Imprint doesn’t guess what your inputs mean. Each one has one fixed, visible rule, shown next to the artwork. The same choices always give the same composition.</p>
+    <section class="bt-band" id="private" aria-labelledby="h-priv">
+      <h2 id="h-priv">Your things stay yours.</h2>
+      <p>Imprint measures your input inside this browser tab. Nothing is uploaded, nothing is saved, and there are no accounts. Close the tab and it’s gone.</p>
+      <p>Only simple measurements shape the art, such as rhythm, colour, loudness and repetition. Imprint doesn’t read or understand your input, and the artwork can’t be turned back into it. It can still show patterns that are really there, so think before you share a piece made from something private.</p>
+      <p>The same input and settings always give the same composition. Different browsers can differ by a few pixels.</p>
     </section>
 
-    <section class="close" aria-labelledby="close-h">
-      <div>
-        <h2 id="close-h">Made on your device</h2>
-        <p>There is no account and no upload. When you bring a sound, Imprint measures it in your browser, keeps about 1,700 numbers and forgets the audio. The artwork can’t be played back. Every format is free to download while Imprint is a prototype; prints are not for sale yet.</p>
-      </div>
-      <a class="btn btn-ink" href="/studio/">Open the Studio</a>
+    <section class="bt-band" aria-labelledby="h-beta">
+      <h2 id="h-beta">This is an early private beta.</h2>
+      <p>You’re one of the first to try it. Something confusing, missing or lovely? Tell the person who sent you this link. There is no tracking on this page, so they only know what you tell them.</p>
     </section>
+    <footer class="bt-foot"><span>Imprint · private beta</span><span>Made on your device. Free to try during the beta.</span></footer>
+    </div>
   </main>
-  <footer class="foot"><span class="mark">Imprint</span><span>Prototype · <a href="/creative-lab/">Creative lab</a></span></footer>
-
-  <script>
-    import { mountExhibit } from '../scripts/exhibit.ts';
-    mountExhibit(document.querySelector<HTMLElement>('.exhibit')!);
-  </script>
-  <script>
-    // Hero depth: three layers drift with the pointer (or touch) and a raking light follows it across the strands.
-    const hero = document.querySelector<HTMLElement>('.hero')!;
-    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches || new URLSearchParams(location.search).get('motion') === 'reduce';
-    if (!reduce) {
-      let tx = 0.7, ty = 0.45, x = tx, y = ty, raf = 0, idle = true, t0 = performance.now();
-      const tick = (now: number) => {
-        // without a pointer, the light wanders slowly along the current
-        if (idle) { const k = (now - t0) / 9000; tx = 0.68 + 0.16 * Math.sin(k * 2 * Math.PI); ty = 0.45 + 0.12 * Math.sin(k * 4 * Math.PI + 1); }
-        x += (tx - x) * 0.06; y += (ty - y) * 0.06;
-        hero.style.setProperty('--lx', (x * 100).toFixed(2) + '%');
-        hero.style.setProperty('--ly', (y * 100).toFixed(2) + '%');
-        hero.style.setProperty('--px', (x - 0.5).toFixed(4));
-        hero.style.setProperty('--py', (y - 0.5).toFixed(4));
-        raf = requestAnimationFrame(tick);
-      };
-      const move = (e: PointerEvent) => { const r = hero.getBoundingClientRect(); idle = false; tx = (e.clientX - r.left) / r.width; ty = (e.clientY - r.top) / r.height; };
-      hero.addEventListener('pointermove', move, { passive: true });
-      hero.addEventListener('pointerdown', move, { passive: true });
-      hero.addEventListener('pointerleave', () => { idle = true; t0 = performance.now(); });
-      new IntersectionObserver((e) => { cancelAnimationFrame(raf); if (e[0].isIntersecting) raf = requestAnimationFrame(tick); }).observe(hero);
-    }
-  </script>
-
-  <style is:global>
-    :root {
-      --night: #11161C; --paper: #F2EDE3; --ink: #17171A; --ink-2: #4B4843; --mist: #B9B3A7; --gold: #D2A866; --gold-ink: #7A5A2A;
-      --display: 'Instrument Serif', 'Times New Roman', serif; --text: 'Geist Variable', system-ui, sans-serif;
-    }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: auto; }
-    body { margin: 0; background: var(--night); color: var(--paper); font: 400 1rem/1.55 var(--text); -webkit-font-smoothing: antialiased; }
-    a { color: inherit; }
-    :focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; border-radius: 2px; }
-    em { font-style: italic; }
-    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-    .skip { position: absolute; left: 1rem; top: -4rem; z-index: 50; background: var(--paper); color: var(--ink); padding: .6rem 1rem; }
-    .skip:focus { top: 1rem; }
-    .btn { display: inline-flex; align-items: center; min-height: 48px; padding: 0 1.5rem; border-radius: 999px; font: 500 1rem var(--text); text-decoration: none; transition: transform .25s ease, background-color .25s ease, color .25s ease; }
-    .btn:hover { transform: translateY(-1px); }
-    .btn.small { min-height: 40px; padding: 0 1.1rem; font-size: .92rem; }
-    .btn-paper { background: var(--paper); color: var(--ink); }
-    .btn-paper:hover { background: #fff; }
-    .btn-ghost { color: var(--paper); box-shadow: inset 0 0 0 1px rgb(242 237 227 / .38); }
-    .btn-ghost:hover { box-shadow: inset 0 0 0 1px var(--paper); }
-    .btn-line { color: var(--paper); box-shadow: inset 0 0 0 1px rgb(242 237 227 / .38); }
-    .btn-ink { background: var(--ink); color: var(--paper); }
-    .btn-ink:focus-visible { outline-color: var(--gold-ink); }
-    @media (prefers-reduced-motion: reduce) { .btn, .sg-step { transition: none !important; } .h-near img { animation: none !important; } }
-  </style>
-
-  <style>
-    .nav { position: absolute; z-index: 20; inset: 0 0 auto 0; display: flex; justify-content: space-between; align-items: center; padding: 1.4rem clamp(1.5rem, 4vw, 3.5rem); }
-    .mark { font: 400 1.7rem/1 var(--display); text-decoration: none; letter-spacing: -.01em; }
-    .nav nav { display: flex; gap: 1.8rem; align-items: center; font-size: .95rem; }
-    .nav nav > a:not(.btn) { text-decoration: none; color: var(--mist); }
-    .nav nav > a:not(.btn):hover { color: var(--paper); }
-
-    /* Hero: the artwork is the room */
-    .hero { position: relative; min-height: 100vh; min-height: 100svh; overflow: hidden; display: grid; align-items: end; isolation: isolate; }
-    .h-art { position: absolute; inset: 0; z-index: -1; }
-    .h-art picture, .h-art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 70% 50%; display: block; }
-    .h-far img { filter: blur(22px) saturate(1.2); opacity: .55; transform: scale(1.12) translate(calc(var(--px, 0) * -18px), calc(var(--py, 0) * -12px)); }
-    .h-near img { transform: scale(1.04) translate(calc(var(--px, 0) * -26px), calc(var(--py, 0) * -16px)); animation: settle 1.6s cubic-bezier(.2,.7,.2,1) backwards; }
-    @keyframes settle { from { opacity: 0; transform: scale(1.09); } }
-    .h-light { position: absolute; inset: 0; mix-blend-mode: soft-light; background: radial-gradient(circle at var(--lx, 70%) var(--ly, 45%), rgb(255 232 196 / .75), rgb(255 232 196 / 0) 32%), radial-gradient(circle at var(--lx, 70%) var(--ly, 45%), rgb(0 0 0 / 0) 40%, rgb(0 0 0 / .45) 95%); }
-    .hero::after { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(90deg, rgb(17 22 28 / .82) 0%, rgb(17 22 28 / .45) 34%, rgb(17 22 28 / 0) 58%), linear-gradient(0deg, rgb(17 22 28 / .7), rgb(17 22 28 / 0) 40%); }
-    .h-copy { padding: 0 clamp(1.5rem, 4vw, 3.5rem) clamp(3rem, 9vh, 6rem); max-width: 64rem; }
-    .h-copy h1 { font: 400 clamp(3.6rem, min(9.2vw, 15vh), 10.5rem)/.88 var(--display); letter-spacing: -.025em; margin: 0 0 1.6rem; max-width: 11ch; text-wrap: balance; }
-    .h-copy h1 em { color: var(--gold); }
-    .lede { font-size: clamp(1.08rem, 1.3vw, 1.25rem); line-height: 1.55; max-width: 34rem; color: #DDD7CB; margin: 0 0 2rem; }
-    .actions { display: flex; gap: .8rem; flex-wrap: wrap; }
-    .h-label { position: absolute; right: clamp(1.5rem, 4vw, 3.5rem); bottom: clamp(3rem, 9vh, 6rem); margin: 0; font-size: .82rem; color: var(--mist); text-align: right; line-height: 1.5; }
-    .h-label span { display: block; color: var(--paper); }
-
-
-    h2 { text-wrap: balance; }
-    :root { --h2: clamp(2.6rem, 4.6vw, 4.8rem); }
-    .sec-h { font: 400 clamp(2.6rem, 5.4vw, 5.4rem)/.95 var(--display); letter-spacing: -.02em; margin: 0 0 1.4rem; }
-
-    /* Exhibition: one word, three mediums, drawn live */
-    .exhibit { display: grid; grid-template-columns: minmax(18rem, 26rem) minmax(0, 1fr); gap: clamp(2rem, 4vw, 4.5rem); align-items: center; padding: clamp(5rem, 13vh, 9rem) clamp(1.5rem, 4vw, 3.5rem); }
-    .ex-copy h2 { font: 400 var(--h2)/.95 var(--display); letter-spacing: -.02em; margin: 0 0 1.3rem; }
-    .ex-copy > p { color: #DDD7CB; font-size: 1.05rem; line-height: 1.6; margin: 0 0 1.8rem; max-width: 26rem; }
-    .ex-copy em { font-family: var(--display); font-size: 1.15em; color: var(--gold); }
-    .ex-field input { width: 100%; background: transparent; border: 0; border-bottom: 1px solid rgb(242 237 227 / .4); color: var(--paper); font: 400 clamp(2.6rem, 4vw, 3.6rem)/1.1 var(--display); padding: .2rem 0 .4rem; border-radius: 0; }
-    .ex-field input:focus { outline: none; border-bottom-color: var(--gold); }
-    .ex-score { display: block; width: 100%; height: 3.6rem; margin: 1rem 0 1.2rem; }
-    .ex-moods { display: flex; flex-wrap: wrap; gap: .1rem .95rem; }
-    .ex-mood { background: none; border: 0; padding: 0; min-height: 44px; color: var(--mist); font: 400 1.3rem/1 var(--display); cursor: pointer; border-bottom: 1px solid transparent; transition: color .2s, border-color .2s; }
-    .ex-mood:hover { color: var(--paper); }
-    .ex-mood[aria-pressed='true'] { color: var(--paper); border-bottom-color: var(--gold); }
-    .ex-status { font-size: .85rem; color: var(--mist); margin: 1.2rem 0 0; min-height: 1.4em; }
-    .ex-wall { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(.8rem, 1.6vw, 1.6rem); align-items: start; }
-    .ex-piece { margin: 0; }
-    .ex-piece:nth-child(2) { margin-top: clamp(2rem, 6vh, 4.5rem); }
-    .ex-piece:nth-child(3) { margin-top: clamp(1rem, 3vh, 2.2rem); }
-    .ex-frame { position: relative; aspect-ratio: 4 / 5; background: #0D1115; box-shadow: 0 30px 60px -34px rgb(0 0 0 / .9); overflow: hidden; }
-    .ex-frame img, .ex-frame canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-    .ex-frame canvas { opacity: 0; transition: opacity .5s ease; }
-    .ex-piece[data-live='true'] canvas { opacity: 1; }
-    .ex-piece[data-fresh='a'] canvas { animation: ex-in-a .6s cubic-bezier(.2,.7,.2,1); }
-    .ex-piece[data-fresh='b'] canvas { animation: ex-in-b .6s cubic-bezier(.2,.7,.2,1); }
-    @keyframes ex-in-a { from { opacity: .4; filter: blur(8px); } }
-    @keyframes ex-in-b { from { opacity: .4; filter: blur(8px); } }
-    .ex-piece[data-unavailable='true'] canvas { display: none; }
-    .ex-piece figcaption { margin-top: .9rem; font-size: .9rem; line-height: 1.5; color: var(--mist); }
-    .ex-piece strong { display: block; font: 400 1.6rem/1.1 var(--display); color: var(--paper); margin-bottom: .2rem; }
-    .ex-open { display: inline-block; margin-top: .3rem; color: var(--paper); text-underline-offset: .25em; }
-
-    /* Where it lives: on paper */
-    .lives { background: var(--paper); color: var(--ink); padding: clamp(5rem, 13vh, 9rem) clamp(1.5rem, 5vw, 5rem); }
-    .lives h2 { font: 400 var(--h2)/.95 var(--display); letter-spacing: -.02em; margin: 0 0 1.2rem; max-width: 14ch; }
-    .lives-lede { color: var(--ink-2); font-size: 1.08rem; line-height: 1.6; max-width: 34rem; margin: 0 0 clamp(3rem, 7vh, 5rem); }
-    .lives-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: clamp(1.5rem, 3vw, 3rem) clamp(1rem, 2vw, 2rem); align-items: end; }
-    .lv { margin: 0; }
-    .lv figcaption { margin-top: 1rem; font-size: .88rem; color: var(--ink-2); line-height: 1.5; max-width: 26rem; }
-    .lv img { display: block; width: 100%; height: auto; }
-    .lv-desk { grid-column: 1 / 9; }
-    .lv-phone { grid-column: 9 / 13; justify-self: center; width: min(100%, 15rem); }
-    .lv-print { grid-column: 2 / 7; position: relative; margin-top: clamp(1rem, 4vh, 3rem); }
-    .lv-post { grid-column: 8 / 12; }
-    .desk-screen { position: relative; border: clamp(6px, .8vw, 12px) solid #1B1C1E; border-radius: 10px 10px 4px 4px; overflow: hidden; background: #1B1C1E; box-shadow: 0 40px 70px -40px rgb(40 30 20 / .6); }
-    .desk-bar { position: absolute; inset: 0 0 auto 0; height: 2.8%; background: rgb(255 255 255 / .35); backdrop-filter: blur(6px); }
-    .desk-dock { position: absolute; left: 32%; right: 32%; bottom: 2.5%; height: 6%; border-radius: 10px; background: rgb(255 255 255 / .38); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .5); }
-    .desk-stand { width: 18%; height: clamp(1.4rem, 3vw, 2.6rem); margin: 0 auto; background: linear-gradient(#cfcac0, #b9b3a7); clip-path: polygon(20% 0, 80% 0, 100% 100%, 0 100%); }
-    .phone { position: relative; border: 7px solid #111214; border-radius: 2.4rem; overflow: hidden; background: #111; box-shadow: 0 40px 60px -34px rgb(40 30 20 / .7); }
-    .phone img { aspect-ratio: 1290 / 2796; }
-    .ph-time { position: absolute; left: 0; right: 0; top: 11%; text-align: center; font: 300 clamp(2.6rem, 4.4vw, 3.6rem)/1 var(--text); color: rgb(255 248 236 / .92); letter-spacing: -.02em; }
-    .ph-date { position: absolute; left: 0; right: 0; top: 8%; text-align: center; font: 500 .72rem/1 var(--text); color: rgb(255 248 236 / .85); }
-    .framed { background: #FBF8F2; padding: clamp(1rem, 2.4vw, 2.2rem); box-shadow: 0 0 0 1px rgb(40 30 20 / .08), 0 40px 70px -36px rgb(40 30 20 / .55); }
-    .loupe { position: absolute; right: 1rem; bottom: 4.5rem; width: clamp(7.5rem, 12vw, 11rem) !important; border-radius: 50%; box-shadow: 0 0 0 6px var(--paper), 0 24px 40px -20px rgb(40 30 20 / .6); }
-    .post { background: #fff; padding: .8rem .8rem 2.6rem; box-shadow: 0 0 0 1px rgb(40 30 20 / .1), 0 30px 50px -36px rgb(40 30 20 / .5); position: relative; }
-    .post::after { content: ''; position: absolute; left: .8rem; bottom: 1rem; width: 4.2rem; height: .55rem; border-radius: 4px; background: rgb(23 23 26 / .14); box-shadow: 5rem 0 0 rgb(23 23 26 / .08); }
-
-    /* Begin with: an editorial list, not cards */
-    .begin { background: var(--paper); color: var(--ink); padding: 0 clamp(1.5rem, 5vw, 5rem) clamp(5rem, 12vh, 8rem); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: 1rem clamp(2rem, 6vw, 6rem); border-top: 1px solid rgb(23 23 26 / .1); padding-top: clamp(4rem, 10vh, 7rem); }
-    .begin h2 { font: 400 var(--h2)/.95 var(--display); letter-spacing: -.02em; margin: 0; max-width: 11ch; }
-    .begin-list { margin: 0; }
-    .begin-list div { display: grid; grid-template-columns: 11rem 1fr; gap: 1.5rem; padding: 1.1rem 0; border-bottom: 1px solid rgb(23 23 26 / .14); }
-    .begin-list div:first-child { border-top: 1px solid rgb(23 23 26 / .14); }
-    .begin-list dt { font: 400 1.9rem/1 var(--display); }
-    .begin-list dd { margin: 0; color: var(--ink-2); line-height: 1.55; }
-    .begin-note { grid-column: 2; color: var(--ink-2); font-size: .95rem; margin: 1.2rem 0 0; max-width: 38rem; }
-
-    .close { background: var(--paper); color: var(--ink); display: flex; justify-content: space-between; align-items: end; gap: 2rem; padding: clamp(3rem, 8vh, 5rem) clamp(1.5rem, 5vw, 5rem) clamp(4rem, 10vh, 7rem); border-top: 1px solid rgb(23 23 26 / .1); }
-    .close h2 { font: 400 var(--h2)/.95 var(--display); letter-spacing: -.02em; margin: 0 0 1rem; }
-    .close p { color: var(--ink-2); font-size: 1.02rem; max-width: 40rem; margin: 0; line-height: 1.6; }
-    .foot { background: var(--paper); color: var(--ink-2); display: flex; justify-content: space-between; padding: 1.6rem clamp(1.5rem, 5vw, 5rem) 2.4rem; border-top: 1px solid rgb(23 23 26 / .1); font-size: .9rem; }
-    .foot .mark { color: var(--ink); font-size: 1.4rem; }
-
-    @media (max-width: 1000px) {
-      .exhibit { grid-template-columns: 1fr; }
-      .ex-copy > p { max-width: 34rem; }
-    }
-    @media (max-width: 760px) {
-      .nav nav > a:not(.btn) { display: none; }
-      .h-art img { object-position: 50% 0; }
-      .hero::after { background: linear-gradient(0deg, rgb(17 22 28 / .95) 0%, rgb(17 22 28 / .75) 38%, rgb(17 22 28 / 0) 62%); }
-      .h-copy h1 { font-size: clamp(3.2rem, 15vw, 4.6rem); margin-bottom: 1.2rem; }
-      .lede { margin-bottom: 1.5rem; }
-      .h-label { display: none; }
-      .ex-wall { grid-template-columns: repeat(3, 72vw); overflow-x: auto; scroll-snap-type: x mandatory; margin: 0 calc(-1 * clamp(1.5rem, 4vw, 3.5rem)); padding: 0 clamp(1.5rem, 4vw, 3.5rem) 1rem; }
-      .ex-piece { scroll-snap-align: center; margin-top: 0 !important; }
-      .lives-grid { grid-template-columns: 1fr 1fr; }
-      .lv-desk { grid-column: 1 / -1; }
-      .lv-phone { grid-column: 1; width: 100%; }
-      .lv-post { grid-column: 2; align-self: center; }
-      .lv-print { grid-column: 1 / -1; margin-right: 2rem; }
-      .loupe { right: .8rem; bottom: 5.5rem; }
-      .begin { grid-template-columns: 1fr; }
-      .begin-list div { grid-template-columns: 1fr; gap: .4rem; }
-      .begin-note { grid-column: 1; }
-      .close { flex-direction: column; align-items: flex-start; }
-    }
-  </style>
 </body>
 </html>
